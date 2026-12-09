@@ -1,7 +1,7 @@
 <?php
 /**
  * CHO MARAWI PORTAL - NIP QUARTERLY BARANGAY TALLY & REPORTS
- * Location: frontend/pages/NIP/quarterly-reports/index.php
+ * Location: frontend/pages/NIP/quarterly/index.php
  */
 
 declare(strict_types=1);

@@ -27,6 +27,7 @@ class NavigationHighlighter {
     const isNip2Population = path.includes('/nip2/newborns');
     const isNipDashboard = path.includes('/nip/dashboard');
     const isNipPopulation = path.includes('/nip/population');
+    const isNipReports = path.includes('/nip/quarterly');
     const isMainHome = (path.includes('/dashboard') && !path.includes('/nip') && !path.includes('/nip2')) ||
       path.endsWith('/cho-system') ||
       path.endsWith('/cho-system/');
@@ -36,6 +37,7 @@ class NavigationHighlighter {
       { match: isNip2Population, linkId: 'cho-sidebar-link-nip-population2', iconId: 'cho-sidebar-icon-nip-population2' },
       { match: isNipDashboard, linkId: 'cho-sidebar-link-nip-dash', iconId: 'cho-sidebar-icon-nip-dash' },
       { match: isNipPopulation, linkId: 'cho-sidebar-link-nip-population', iconId: 'cho-sidebar-icon-nip-population' },
+      { match: isNipReports, linkId: 'cho-sidebar-link-nip-reports', iconId: 'cho-sidebar-icon-nip-reports' },
       { match: isMainHome, linkId: 'cho-sidebar-link-dashboard', iconId: 'cho-sidebar-icon-dashboard' }
     ];
 
