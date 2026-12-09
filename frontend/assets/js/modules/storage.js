@@ -356,6 +356,25 @@ export const Storage = {
   },
   // END - NipPopulationCache
 
+  // START - NipQuarterlyCache: Persists Q1-Q4 monthly raw Male/Female tallies & barangay roster
+  nipQuarterlyCache: {
+    CACHE_KEY: 'cho_nip_quarterly_cache',
+
+    save(qData) {
+      if (!qData) return;
+      Storage.local.set(this.CACHE_KEY, qData);
+    },
+
+    get() {
+      return Storage.local.get(this.CACHE_KEY, null);
+    },
+
+    clear() {
+      Storage.local.remove(this.CACHE_KEY);
+    }
+  },
+  // END - NipQuarterlyCache
+
   // START - NipResyncState: Tracks whether an Excel edit/add is pending user Resync & Refresh
   nipResyncState: {
     STATE_KEY: 'cho_nip_pending_resync',

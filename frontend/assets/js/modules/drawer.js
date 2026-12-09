@@ -18,6 +18,8 @@ import { Notifications } from './notifications.js';
 import { Charts } from './charts.js';
 import { Storage } from './storage.js';
 import { AppAnimations } from './animations.js';
+import { MOCK_NIP_DASHBOARD, MOCK_NIP_POPULATION } from './nipMockData.js';
+import { NipExcelMysqlSyncModal } from './nipSyncComparator.js';
 import { initTooltips } from 'flowbite';
 
 // =============================================================================
@@ -198,24 +200,31 @@ export class NipLoadDrawer extends BaseDrawerController {
     this.activeFile = null;
     this.filesList = [];
     this.popResolver = new NipPopWorksheetResolver();
+    this.syncComparator = new NipExcelMysqlSyncModal();
   }
 
-  // START - init: Mounts drawer triggers, dropzone handlers, and restores cached Excel dashboard if present
+  // START - init: Mounts drawer triggers, dropzone handlers, sync comparator, and hydrates dashboard immediately from DB/Mock
   init() {
     super.init();
     if (!this.drawerEl) return;
 
+    this.syncComparator.init();
     this.bindActionHandlers();
     this.bindDropzoneHandlers();
     this.renderStoredWorkbooks();
 
     const cached = Storage.nipDashboardCache?.get();
-    if (cached && cached.source_file && cached.stats) {
-      this.activeFile = cached.source_file || this.activeFile;
-      this.applyDashboardData(cached);
-    } else {
-      this.resetDashboardToSkeleton();
+    const initialData = (cached && cached.source_file && cached.stats) ? cached : MOCK_NIP_DASHBOARD;
+
+    if (!cached || !cached.stats) {
+      Storage.nipDashboardCache?.save(MOCK_NIP_DASHBOARD);
     }
+    if (!Storage.nipPopulationCache?.get()?.rows?.length) {
+      Storage.nipPopulationCache?.save(MOCK_NIP_POPULATION);
+    }
+
+    this.activeFile = initialData.source_file || this.activeFile;
+    this.applyDashboardData(initialData);
   }
   // END - init
 
@@ -581,33 +590,37 @@ export class NipLoadDrawer extends BaseDrawerController {
         return;
       }
 
-      setSubmitLoading(true, 'Processing Workbook...');
+      setSubmitLoading(true, 'Comparing with Database...');
       try {
-        // Yield a frame so the Flowbite spinner renders before heavy ExcelJS parsing
-        await new Promise((resolve) => setTimeout(resolve, 450));
+        // Yield a frame so the Flowbite spinner renders before ExcelJS parsing
+        await new Promise((resolve) => setTimeout(resolve, 350));
 
-        Storage.nipWorkbooks.saveUploadedWorkbook(file);
-        this.activeFile = file.name;
-        await this.parseWorkbookDashboardStats(file);
-        this.renderStoredWorkbooks();
+        const candidate = await this.syncComparator.parseWorkbookCandidate(file, this.popResolver);
+        const comparison = await this.syncComparator.compareWithDatabase(candidate);
 
-        if (feedbackBox) {
-          feedbackBox.classList.remove('hidden');
-          feedbackBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 text-emerald-800 border border-emerald-200';
-          feedbackBox.textContent = `Loaded '${file.name}' into workspace.`;
-        }
+        // Reset file input so the same file can be re-selected if needed
+        dropzoneInput.value = '';
+        const filenameDisplay = document.getElementById('nip-load-dropzone-filename');
+        if (filenameDisplay) filenameDisplay.classList.add('hidden');
 
-        if (Drawers.gate) {
-          Drawers.gate.revealSystemsGrid();
-        }
+        // Temporarily hide #drawer-nip-load before presenting the comparison modal
+        this.hide();
 
-        if (typeof Notifications.success === 'function') {
-          Notifications.success(`NIP Excel "${file.name}" loaded successfully.`);
-        }
-
-        setTimeout(() => {
-          this.hide();
-        }, 300);
+        this.syncComparator.openComparisonModal(comparison, {
+          onApplied: (appliedDash) => {
+            this.activeFile = appliedDash.source_file;
+            this.applyDashboardData(appliedDash);
+            this.renderStoredWorkbooks();
+            if (feedbackBox) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 text-emerald-800 border border-emerald-200';
+              feedbackBox.textContent = `Synced '${file.name}' into workspace.`;
+            }
+          }
+        });
+      } catch (err) {
+        console.error('[NipLoadDrawer] Sync compare error:', err);
+        Notifications.error?.('Could not read the uploaded Excel workbook. Please verify its format.');
       } finally {
         setSubmitLoading(false);
       }
@@ -887,46 +900,6 @@ export class NipLoadDrawer extends BaseDrawerController {
     }
   }
   // END - parseWorkbookDashboardStats
-
-  // START - resetDashboardToSkeleton: Restores Flowbite skeleton loaders and hides charts when no Excel is loaded
-  resetDashboardToSkeleton() {
-    const chartsContainer = document.getElementById('cho-nip-charts-container');
-    const chartsSkeleton = document.getElementById('cho-nip-charts-skeleton');
-    const canvasPlaceholder = document.getElementById('cho-nip-canvas-card');
-
-    if (chartsContainer) chartsContainer.classList.add('hidden');
-    if (chartsSkeleton) chartsSkeleton.classList.add('hidden');
-    if (canvasPlaceholder) canvasPlaceholder.classList.remove('hidden');
-
-    if (Drawers.gate) {
-      Drawers.gate.lockSystemsGrid();
-    }
-
-    const skeletonHtml = (widthClass = 'w-28') => `
-      <div role="status" class="animate-pulse py-1.5">
-        <div class="h-8 bg-white/30 rounded-md ${widthClass}"></div>
-        <span class="sr-only">Loading...</span>
-      </div>
-    `;
-
-    const cardSpecs = [
-      { valId: 'cho-stat-val-barangays', subId: 'cho-stat-sub-barangays', width: 'w-28' },
-      { valId: 'cho-stat-val-infants', subId: 'cho-stat-sub-infants', width: 'w-28' },
-      { valId: 'cho-stat-val-childrens', subId: 'cho-stat-sub-childrens', width: 'w-28' },
-      { valId: 'cho-stat-val-coverage', subId: 'cho-stat-sub-coverage', width: 'w-24' }
-    ];
-
-    cardSpecs.forEach(({ valId, subId, width }) => {
-      const valEl = document.getElementById(valId);
-      const subEl = document.getElementById(subId);
-      if (valEl) valEl.innerHTML = skeletonHtml(width);
-      if (subEl) subEl.textContent = 'Awaiting Excel Upload';
-    });
-
-    const fileCodeEl = document.getElementById('cho-nip-active-file-code');
-    if (fileCodeEl) fileCodeEl.textContent = 'None';
-  }
-  // END - resetDashboardToSkeleton
 
   // START - applyDashboardData: Populates stat cards, charts, filename indicator, and reveals #cho-systems-grid
   applyDashboardData(kpiData) {
@@ -1480,35 +1453,23 @@ export class NipWorkspaceGate {
   }
   // END - constructor
 
-  // START - init: Ensures #cho-systems-grid starts hidden only on NIP Dashboard (where #cho-nip-canvas-card exists)
+  // START - init: Ensures #cho-systems-grid is immediately visible without Excel-first gating
   init() {
     this.gridEl = document.getElementById('cho-systems-grid');
     this.canvasCardEl = document.getElementById('cho-nip-canvas-card');
-    if (!this.canvasCardEl) return;
-    this.lockSystemsGrid();
+    if (this.gridEl) {
+      this.revealSystemsGrid();
+    }
   }
   // END - init
 
-  // START - lockSystemsGrid: Hides #cho-systems-grid and expands #cho-nip-canvas-card
-  lockSystemsGrid() {
-    if (this.gridEl) {
-      this.gridEl.classList.add('hidden');
-    }
-    if (this.canvasCardEl) {
-      this.canvasCardEl.classList.remove('min-h-[44vh]');
-      this.canvasCardEl.classList.add('min-h-[65vh]');
-    }
-  }
-  // END - lockSystemsGrid
-
-  // START - revealSystemsGrid: Reveals #cho-systems-grid once valid NIP Excel is loaded
+  // START - revealSystemsGrid: Reveals #cho-systems-grid and keeps placeholder canvas hidden
   revealSystemsGrid() {
     if (this.gridEl) {
       this.gridEl.classList.remove('hidden');
     }
     if (this.canvasCardEl) {
-      this.canvasCardEl.classList.remove('min-h-[65vh]');
-      this.canvasCardEl.classList.add('min-h-[44vh]');
+      this.canvasCardEl.classList.add('hidden');
     }
   }
   // END - revealSystemsGrid

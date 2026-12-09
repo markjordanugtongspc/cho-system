@@ -36,6 +36,7 @@ import { Components } from './modules/components.js';
 import { AppAnimations } from './modules/animations.js';
 import { Drawers, Drawer } from './modules/drawer.js';
 import { Tables } from './modules/tables.js';
+import { NipQuarterlyModule } from './modules/nipQuarterly.js';
 
 // 3) Expose global namespace for PHP inline helpers or console debugging
 window.CHO = {
@@ -50,6 +51,7 @@ window.CHO = {
   Drawer,
   Drawers,
   Tables,
+  Quarterly: NipQuarterlyModule,
   Animations: AppAnimations,
   version: '1.0.0'
 };
@@ -107,6 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Flowbite + ExcelJS Data Tables
   Tables.init();
+
+  // Initialize NIP Quarterly Barangay Tally & Auto-Calculated Reports
+  NipQuarterlyModule.init();
 
   // Initialize UI micro-interactions & hover animations
   AppAnimations.init();

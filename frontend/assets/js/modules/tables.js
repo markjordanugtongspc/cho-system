@@ -12,6 +12,7 @@ import { Api } from './api.js';
 import { Notifications } from './notifications.js';
 import { Storage } from './storage.js';
 import { AppAnimations } from './animations.js';
+import { MOCK_NIP_POPULATION } from './nipMockData.js';
 
 // =============================================================================
 // PARENT CLASS: BaseExcelTable
@@ -211,39 +212,31 @@ export class MarawiPopulationTable extends BaseExcelTable {
   }
   // END - bindControls
 
-  // START - loadFromStorage: Reads MARAWI POP 2024 data uploaded via #drawer-nip-load from Storage.nipPopulationCache
+  // START - loadFromStorage: Reads MARAWI POP 2024 data from Storage.nipPopulationCache or hydrates from MOCK_NIP_POPULATION
   loadFromStorage() {
-    const cachedPop = Storage.nipPopulationCache?.get?.();
+    let cachedPop = Storage.nipPopulationCache?.get?.();
     const workbookBadgeName = document.getElementById('cho-nip-pop-active-workbook-name');
     const workbookBadgeDot = document.getElementById('cho-nip-pop-active-dot');
     const sourceStatus = document.getElementById('cho-nip-pop-source-status');
     const countStatus = document.getElementById('cho-nip-pop-count-status');
 
     if (!cachedPop || !Array.isArray(cachedPop.rows) || cachedPop.rows.length === 0) {
+      cachedPop = MOCK_NIP_POPULATION;
+      Storage.nipPopulationCache?.save?.(MOCK_NIP_POPULATION);
+    }
+
+    if (!cachedPop || !Array.isArray(cachedPop.rows) || cachedPop.rows.length === 0) {
       this.rows = [];
       this.filteredRows = [];
       this.citySummary = { totalPop: 0, householdPop: 0, households: 0 };
 
-      if (workbookBadgeName) workbookBadgeName.textContent = 'No Workbook Uploaded';
+      if (workbookBadgeName) workbookBadgeName.textContent = 'No Data Available';
       if (workbookBadgeDot) {
         workbookBadgeDot.classList.remove('bg-emerald-500');
         workbookBadgeDot.classList.add('bg-slate-400');
       }
-      if (sourceStatus) sourceStatus.textContent = 'Source: None (Upload via NIP Dashboard)';
+      if (sourceStatus) sourceStatus.textContent = 'Source: Database Unavailable';
       if (countStatus) countStatus.textContent = 'Showing 0 of 0 records';
-
-      this.tbodyEl.innerHTML = `
-        <tr>
-          <td colspan="9" class="px-4 py-12 text-center text-slate-500">
-            <div class="space-y-1.5">
-              <p class="text-sm font-semibold text-slate-700">No Excel workbook uploaded yet</p>
-              <p class="text-xs text-slate-500">
-                Go to <a href="../dashboard/" class="text-cho-blue-700 font-semibold hover:underline">NIP Dashboard</a> and upload a workbook using <strong>Load Active Excel Sheet</strong> to populate this table.
-              </p>
-            </div>
-          </td>
-        </tr>
-      `;
       return;
     }
 
