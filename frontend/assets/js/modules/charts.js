@@ -313,8 +313,8 @@ export const Charts = {
 
   // START - initNip2DashboardCharts: Database-driven NIP2 charts & expandable stats grid
   async initNip2DashboardCharts() {
-    const chartsContainer = document.getElementById('cho-nip-charts-container2');
-    const antigensEl = document.getElementById('cho-nip-antigens-chart2');
+    const chartsContainer = document.getElementById('cho-nip-charts-container2') || document.getElementById('cho-nip-charts-container');
+    const antigensEl = document.getElementById('cho-nip-antigens-chart2') || document.getElementById('cho-nip-antigens-chart');
     if (!chartsContainer && !antigensEl) return;
 
     this.bindNip2SeeMoreToggle();
@@ -355,8 +355,8 @@ export const Charts = {
     this.lastNip2Data = activeData;
     this.applyNip2ChartPeriod();
 
-    const canvasPlaceholder = document.getElementById('cho-nip-canvas-card2');
-    const chartsSkeleton = document.getElementById('cho-nip-charts-skeleton2');
+    const canvasPlaceholder = document.getElementById('cho-nip-canvas-card2') || document.getElementById('cho-nip-canvas-card');
+    const chartsSkeleton = document.getElementById('cho-nip-charts-skeleton2') || document.getElementById('cho-nip-charts-skeleton');
     if (canvasPlaceholder) canvasPlaceholder.classList.add('hidden');
 
     if (chartsSkeleton && chartsContainer) {
@@ -483,8 +483,10 @@ export const Charts = {
     };
 
     this.applyNip2StatCards(merged);
-    this.renderNipAntigenChart(merged.antigens, 'cho-nip-antigens-chart2', 'nipAntigens2');
-    this.renderNipCatchmentChart(merged.catchments, merged.fic_accomplished, '2');
+    const antigensId = document.getElementById('cho-nip-antigens-chart2') ? 'cho-nip-antigens-chart2' : 'cho-nip-antigens-chart';
+    const catchSuffix = document.getElementById('cho-nip-catchments-chart2') ? '2' : '';
+    this.renderNipAntigenChart(merged.antigens, antigensId, antigensId === 'cho-nip-antigens-chart2' ? 'nipAntigens2' : 'nipAntigens');
+    this.renderNipCatchmentChart(merged.catchments, merged.fic_accomplished, catchSuffix);
   },
 
   // START - buildNip2DatasetFromTcl: Computes live antigens & catchment charts directly from NIP2/newborns TCL records
@@ -1162,9 +1164,11 @@ export const Charts = {
       this.renderNipAntigenChart(this.lastNipData.antigens || []);
       this.renderNipCatchmentChart(this.lastNipData.catchments || [], this.lastNipData.stats?.ficAccomplished || 0);
     }
-    if (this.lastNip2Data && document.getElementById('cho-nip-antigens-chart2')) {
-      this.renderNipAntigenChart(this.lastNip2Data.antigens || [], 'cho-nip-antigens-chart2', 'nipAntigens2');
-      this.renderNipCatchmentChart(this.lastNip2Data.catchments || [], this.lastNip2Data.fic_accomplished || 0, '2');
+    if (this.lastNip2Data && (document.getElementById('cho-nip-antigens-chart2') || document.getElementById('cho-nip-antigens-chart'))) {
+      const antigensId = document.getElementById('cho-nip-antigens-chart2') ? 'cho-nip-antigens-chart2' : 'cho-nip-antigens-chart';
+      const catchSuffix = document.getElementById('cho-nip-catchments-chart2') ? '2' : '';
+      this.renderNipAntigenChart(this.lastNip2Data.antigens || [], antigensId, antigensId === 'cho-nip-antigens-chart2' ? 'nipAntigens2' : 'nipAntigens');
+      this.renderNipCatchmentChart(this.lastNip2Data.catchments || [], this.lastNip2Data.fic_accomplished || 0, catchSuffix);
     }
   }
 };

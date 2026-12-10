@@ -88,23 +88,23 @@
             </a>
          </li>
 
-         <!-- NIP Program System Multi-level Dropdown (Role Based) -->
+         <!-- NIP Program Info Multi-level Dropdown (Role Based) -->
          <li id="cho-sidebar-item-nip-system">
-            <button type="button" id="cho-nip-dropdown-btn" data-collapse-toggle="cho-nip-dropdown-menu" aria-controls="cho-nip-dropdown-menu" aria-expanded="false" class="flex items-center justify-between w-full px-3 py-2 text-white/95 rounded-base hover:bg-white/10 hover:text-white group transition-colors cursor-pointer">
-               <div class="flex items-center">
+            <button type="button" id="cho-nip-dropdown-btn" data-collapse-toggle="cho-nip-dropdown-menu" aria-controls="cho-nip-dropdown-menu" aria-expanded="false" class="flex items-center justify-between gap-2 w-full px-3 py-2 text-white/95 rounded-base hover:bg-white/10 hover:text-white group transition-colors cursor-pointer">
+               <div class="flex items-center min-w-0">
                   <svg id="cho-sidebar-icon-nip" class="shrink-0 w-5 h-5 text-white/90 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/>
                   </svg>
-                  <span class="ms-3 text-sm font-semibold whitespace-nowrap">NIP Program System</span>
+                  <span class="ms-3 text-[13px] sm:text-sm font-semibold truncate">NIP Program Info</span>
                </div>
-               <svg id="cho-nip-dropdown-chevron" class="w-4 h-4 transition-transform duration-200 cho-dropdown-chevron group-aria-expanded:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+               <svg id="cho-nip-dropdown-chevron" class="shrink-0 w-4 h-4 transition-transform duration-200 cho-dropdown-chevron group-aria-expanded:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
                </svg>
             </button>
 
             <!-- NIP Submenu Items -->
             <ul id="cho-nip-dropdown-menu" class="hidden py-1 pl-6 space-y-1">
-               <li id="cho-sidebar-subitem-nip-dash" data-sidebar-parent="NIP Program System">
+               <li id="cho-sidebar-subitem-nip-dash" data-sidebar-parent="NIP Program Info">
                   <a href="<?= url('/frontend/pages/NIP/dashboard/') ?>" id="cho-sidebar-link-nip-dash" data-tooltip-target="cho-sidebar-tip-nip-dash" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
                      <svg id="cho-sidebar-icon-nip-dash" class="w-4 h-4 me-2 text-white/85 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"/>
@@ -112,7 +112,7 @@
                      Dashboard
                   </a>
                </li>
-               <li id="cho-sidebar-subitem-nip-population" data-sidebar-parent="NIP Program System">
+               <li id="cho-sidebar-subitem-nip-population" data-sidebar-parent="NIP Program Info">
                   <a href="<?= url('/frontend/pages/NIP/population/') ?>" id="cho-sidebar-link-nip-population" data-tooltip-target="cho-sidebar-tip-nip-population" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
                      <svg id="cho-sidebar-icon-nip-population" class="w-4 h-4 me-2 text-white/85 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
@@ -121,7 +121,7 @@
                      Marawi Population
                   </a>
                </li>
-               <li id="cho-sidebar-subitem-nip-reports" data-sidebar-parent="NIP Program System">
+               <li id="cho-sidebar-subitem-nip-reports" data-sidebar-parent="NIP Program Info">
                   <a href="<?= url('/frontend/pages/NIP/quarterly/') ?>" id="cho-sidebar-link-nip-reports" data-tooltip-target="cho-sidebar-tip-nip-reports" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
                      <svg id="cho-sidebar-icon-nip-reports" class="w-4 h-4 me-2 text-white/85 transition duration-75 group-hover:text-white" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -129,7 +129,7 @@
                      Quarterly Reports
                   </a>
                </li>
-               <li id="cho-sidebar-subitem-nip-stock" data-sidebar-parent="NIP Program System">
+               <li id="cho-sidebar-subitem-nip-stock" data-sidebar-parent="NIP Program Info">
                   <a href="#" id="cho-sidebar-link-nip-stock" data-tooltip-target="cho-sidebar-tip-nip-stock" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
                      <svg class="w-4 h-4 me-2 text-white/85 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
@@ -140,32 +140,27 @@
             </ul>
          </li>
 
-         <!-- NIP Program System 2 Multi-level Dropdown (Database-Driven) -->
+         <!-- NIP Program Inputs Multi-level Dropdown (Database-Driven) -->
          <li id="cho-sidebar-item-nip-system2">
-            <button type="button" id="cho-nip-dropdown-btn2" data-collapse-toggle="cho-nip-dropdown-menu2" aria-controls="cho-nip-dropdown-menu2" aria-expanded="false" class="flex items-center justify-between w-full px-3 py-2 text-white/95 rounded-base hover:bg-white/10 hover:text-white group transition-colors cursor-pointer">
-               <div class="flex items-center">
-                  <svg id="cho-sidebar-icon-nip2" class="shrink-0 w-5 h-5 text-white/90 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/>
+            <button type="button" id="cho-nip-dropdown-btn2" data-collapse-toggle="cho-nip-dropdown-menu2" aria-controls="cho-nip-dropdown-menu2" aria-expanded="false" class="flex items-center justify-between gap-2 w-full px-3 py-2 text-white/95 rounded-base hover:bg-white/10 hover:text-white group transition-colors cursor-pointer">
+               <div class="flex items-center min-w-0">
+                  <svg id="cho-sidebar-icon-nip2" class="shrink-0 w-5 h-5 text-white/90 transition duration-75 group-hover:hidden group-aria-expanded:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 6c0 1.657-3.134 3-7 3S5 7.657 5 6m14 0c0-1.657-3.134-3-7-3S5 4.343 5 6m14 0v6M5 6v6m0 0c0 1.657 3.134 3 7 3s7-1.343 7-3M5 12v6c0 1.657 3.134 3 7 3s7-1.343 7-3v-6"/>
                   </svg>
-                  <span class="ms-3 text-sm font-semibold whitespace-nowrap">NIP Program System 2</span>
+                  <svg id="cho-sidebar-icon-nip2-active" class="hidden shrink-0 w-5 h-5 text-white transition duration-75 group-hover:block group-aria-expanded:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                     <path d="M12 7.205c4.418 0 8-1.165 8-2.602C20 3.165 16.418 2 12 2S4 3.165 4 4.603c0 1.437 3.582 2.602 8 2.602ZM12 22c4.963 0 8-1.686 8-2.603v-4.404c-.052.032-.112.06-.165.09a7.75 7.75 0 0 1-.745.387c-.193.088-.394.173-.6.253-.063.024-.124.05-.189.073a18.934 18.934 0 0 1-6.3.998c-2.135.027-4.26-.31-6.3-.998-.065-.024-.126-.05-.189-.073a10.143 10.143 0 0 1-.852-.373 7.75 7.75 0 0 1-.493-.267c-.053-.03-.113-.058-.165-.09v4.404C4 20.315 7.037 22 12 22Zm7.09-13.928a9.91 9.91 0 0 1-.6.253c-.063.025-.124.05-.189.074a18.935 18.935 0 0 1-6.3.998c-2.135.027-4.26-.31-6.3-.998-.065-.024-.126-.05-.189-.074a10.163 10.163 0 0 1-.852-.372 7.816 7.816 0 0 1-.493-.268c-.055-.03-.115-.058-.167-.09V12c0 .917 3.037 2.603 8 2.603s8-1.686 8-2.603V7.596c-.052.031-.112.059-.165.09a7.816 7.816 0 0 1-.745.386Z"/>
+                  </svg>
+                  <span class="ms-3 text-[13px] sm:text-sm font-semibold truncate">NIP Program Inputs</span>
                </div>
-               <svg id="cho-nip-dropdown-chevron2" class="w-4 h-4 transition-transform duration-200 cho-dropdown-chevron group-aria-expanded:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+               <svg id="cho-nip-dropdown-chevron2" class="shrink-0 w-4 h-4 transition-transform duration-200 cho-dropdown-chevron group-aria-expanded:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
                </svg>
             </button>
 
             <!-- NIP2 Submenu Items -->
             <ul id="cho-nip-dropdown-menu2" class="hidden py-1 pl-6 space-y-1">
-               <li id="cho-sidebar-subitem-nip-dash2" data-sidebar-parent="NIP Program System 2">
-                  <a href="<?= url('/frontend/pages/NIP2/dashboard/') ?>" id="cho-sidebar-link-nip-dash2" data-tooltip-target="cho-sidebar-tip-nip-dash2" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
-                     <svg id="cho-sidebar-icon-nip-dash2" class="w-4 h-4 me-2 text-white/85 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"/>
-                     </svg>
-                     Dashboard
-                  </a>
-               </li>
-               <li id="cho-sidebar-subitem-nip-population2" data-sidebar-parent="NIP Program System 2">
-                  <a href="<?= url('/frontend/pages/NIP2/newborns/') ?>" id="cho-sidebar-link-nip-population2" data-tooltip-target="cho-sidebar-tip-nip-population2" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
+               <li id="cho-sidebar-subitem-nip-population2" data-sidebar-parent="NIP Program Inputs">
+                  <a href="<?= url('/frontend/pages/NIP/newborns/') ?>" id="cho-sidebar-link-nip-population2" data-tooltip-target="cho-sidebar-tip-nip-population2" data-tooltip-placement="right" class="flex items-center p-2 text-xs font-semibold text-white/90 rounded-base hover:bg-white/10 hover:text-white transition-colors group">
                      <svg id="cho-sidebar-icon-nip-population2" class="w-4 h-4 me-2 shrink-0 text-white/85 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
                         <path d="M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
@@ -251,27 +246,23 @@
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
    <div id="cho-sidebar-tip-nip-dash" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-      NIP Program System &rarr; Dashboard
+      NIP Program Info &rarr; Dashboard
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
    <div id="cho-sidebar-tip-nip-population" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-      NIP Program System &rarr; Marawi Population
+      NIP Program Info &rarr; Marawi Population
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
    <div id="cho-sidebar-tip-nip-reports" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-      NIP Program System &rarr; Quarterly Reports
+      NIP Program Info &rarr; Quarterly Reports
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
    <div id="cho-sidebar-tip-nip-stock" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-      NIP Program System &rarr; Vaccine Stock Log
-      <div class="tooltip-arrow" data-popper-arrow></div>
-   </div>
-   <div id="cho-sidebar-tip-nip-dash2" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-      NIP Program System 2 &rarr; Dashboard
+      NIP Program Info &rarr; Vaccine Stock Log
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
    <div id="cho-sidebar-tip-nip-population2" role="tooltip" class="absolute z-50 invisible inline-block max-w-xs px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip">
-      NIP Program System 2 &rarr; Newborns Baby (TCL 0&ndash;12 Months)
+      NIP Program Inputs &rarr; Newborns Baby (TCL 0&ndash;12 Months)
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
 </aside>

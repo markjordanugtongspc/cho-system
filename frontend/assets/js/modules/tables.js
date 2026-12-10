@@ -73,21 +73,20 @@ export class BaseExcelTable {
   }
   // END - sortRows
 
-  // START - updateSortHeaders: Updates sort arrow indicators in the table header
+  // START - updateSortHeaders: Updates sort SVG icons in the table header
   updateSortHeaders(tableEl, activeKey, activeDir) {
     if (!tableEl) return;
     tableEl.querySelectorAll('thead th[data-sort-key]').forEach((th) => {
-      const icon = th.querySelector('.cho-sort-icon');
-      if (!icon) return;
-      if (th.dataset.sortKey === activeKey) {
-        icon.textContent = activeDir === 'asc' ? '▲' : '▼';
-        icon.classList.remove('text-white/60');
-        icon.classList.add('text-amber-300');
-      } else {
-        icon.textContent = '⇅';
-        icon.classList.remove('text-amber-300');
-        icon.classList.add('text-white/60');
-      }
+      const outline = th.querySelector('.cho-sort-icon-outline');
+      const solid = th.querySelector('.cho-sort-icon-solid');
+      if (!outline || !solid) return;
+
+      const isActive = th.dataset.sortKey === activeKey;
+      outline.classList.toggle('hidden', isActive);
+      solid.classList.toggle('hidden', !isActive);
+      solid.classList.toggle('text-amber-300', isActive);
+      solid.classList.toggle('text-white', !isActive);
+      th.dataset.sortDir = isActive ? activeDir : '';
     });
   }
   // END - updateSortHeaders
@@ -122,6 +121,7 @@ export class MarawiPopulationTable extends BaseExcelTable {
     super('cho-nip-pop-table');
     this.searchQuery = '';
     this.filterMode = 'all';
+    this.barangayFilter = '';
     this.activeWorkbook = 'MARAWI NIP DATA - UPGRADED.xlsx';
     this.citySummary = { totalPop: 0, households: 0, nipTarget: 0 };
   }
@@ -141,11 +141,26 @@ export class MarawiPopulationTable extends BaseExcelTable {
   }
   // END - init
 
-  // START - bindControls: Binds search input, filter dropdown, and sortable headers
+  // START - bindControls: Binds search input, multi-level filter dropdown, sort dropdown, and sortable headers
   bindControls() {
     const searchInput = document.getElementById('cho-nip-pop-search');
     const searchClear = document.getElementById('cho-nip-pop-search-clear');
-    const filterSelect = document.getElementById('cho-nip-pop-filter');
+    const filterDropdown = document.getElementById('cho-nip-pop-filter-dropdown');
+    const filterLabel = document.getElementById('cho-nip-pop-filter-label');
+    const brgySub = document.getElementById('cho-nip-pop-filter-brgy-sub');
+    const hhSub = document.getElementById('cho-nip-pop-filter-hh-sub');
+    const brgySearch = document.getElementById('cho-nip-pop-filter-brgy-search');
+    const sortDropdown = document.getElementById('cho-nip-pop-sort');
+    const sortLabel = document.getElementById('cho-nip-pop-sort-label');
+    const yearDropdown = document.getElementById('cho-nip-pop-year-dropdown');
+    const yearLabel = document.getElementById('cho-nip-pop-year-label');
+
+    const closeAllFilterMenus = () => {
+      filterDropdown?.classList.add('hidden');
+      brgySub?.classList.add('hidden');
+      hhSub?.classList.add('hidden');
+      document.getElementById('cho-nip-pop-filter-btn')?.setAttribute('aria-expanded', 'false');
+    };
 
     if (searchInput) {
       searchInput.addEventListener('input', () => {
@@ -167,9 +182,72 @@ export class MarawiPopulationTable extends BaseExcelTable {
       });
     }
 
-    if (filterSelect) {
-      filterSelect.addEventListener('change', () => {
-        this.filterMode = filterSelect.value || 'all';
+    if (filterDropdown) {
+      filterDropdown.addEventListener('click', (e) => {
+        const filterBtn = e.target.closest('[data-pop-filter]');
+        if (filterBtn) {
+          this.filterMode = filterBtn.dataset.popFilter || 'all';
+          this.barangayFilter = '';
+          if (filterLabel) {
+            filterLabel.textContent = this.filterMode === 'all' ? 'Filter' : `Filter (${filterBtn.textContent.trim()})`;
+          }
+          closeAllFilterMenus();
+          this.applyFilterAndSort();
+          return;
+        }
+
+        const brgyBtn = e.target.closest('[data-pop-brgy-filter]');
+        if (brgyBtn) {
+          this.barangayFilter = brgyBtn.dataset.popBrgyFilter || '';
+          this.filterMode = 'all';
+          if (filterLabel) {
+            filterLabel.textContent = this.barangayFilter ? `Filter (${this.barangayFilter})` : 'Filter';
+          }
+          closeAllFilterMenus();
+          this.applyFilterAndSort();
+        }
+      });
+    }
+
+    if (brgySearch) {
+      brgySearch.addEventListener('input', () => {
+        this.renderBarangayFilterList(brgySearch.value);
+      });
+    }
+
+    if (yearDropdown) {
+      yearDropdown.addEventListener('click', (e) => {
+        const yearBtn = e.target.closest('[data-pop-year]');
+        if (!yearBtn) return;
+        const yr = yearBtn.dataset.popYear || String(new Date().getFullYear());
+        const displayYear = yr === 'all' ? 'All Years' : yr;
+        if (yearLabel) {
+          yearLabel.textContent = displayYear;
+        }
+        const subtitleYear = document.getElementById('cho-nip-pop-subtitle-year');
+        if (subtitleYear) {
+          subtitleYear.textContent = displayYear;
+        }
+        yearDropdown.classList.add('hidden');
+        document.getElementById('cho-nip-pop-year-btn')?.setAttribute('aria-expanded', 'false');
+        this.applyFilterAndSort();
+      });
+    }
+
+    if (sortDropdown) {
+      sortDropdown.addEventListener('click', (e) => {
+        const sortBtn = e.target.closest('[data-pop-sort]');
+        if (!sortBtn) return;
+        const [key, dir] = String(sortBtn.dataset.popSort || 'row_index:asc').split(':');
+        this.sortKey = key || 'row_index';
+        this.sortDir = dir || 'asc';
+        if (sortLabel) {
+          sortLabel.textContent = this.sortKey === 'row_index' && this.sortDir === 'asc'
+            ? 'Sort'
+            : `Sort (${sortBtn.dataset.popSortLabel || sortBtn.textContent.trim()})`;
+        }
+        sortDropdown.classList.add('hidden');
+        document.getElementById('cho-nip-pop-sort-btn')?.setAttribute('aria-expanded', 'false');
         this.applyFilterAndSort();
       });
     }
@@ -205,6 +283,13 @@ export class MarawiPopulationTable extends BaseExcelTable {
         } else {
           this.sortKey = key;
           this.sortDir = 'asc';
+        }
+        if (sortLabel) {
+          const val = `${this.sortKey}:${this.sortDir}`;
+          const matchedOpt = sortDropdown?.querySelector(`[data-pop-sort="${val}"]`);
+          sortLabel.textContent = this.sortKey === 'row_index' && this.sortDir === 'asc'
+            ? 'Sort'
+            : `Sort (${matchedOpt?.dataset.popSortLabel || `${this.sortKey} ${this.sortDir.toUpperCase()}`})`;
         }
         this.applyFilterAndSort();
       });
@@ -249,12 +334,44 @@ export class MarawiPopulationTable extends BaseExcelTable {
       workbookBadgeDot.classList.remove('bg-slate-400');
       workbookBadgeDot.classList.add('bg-emerald-500');
     }
-    if (sourceStatus) sourceStatus.textContent = `Source: ${this.activeWorkbook} • Sheet: ${cachedPop.sheet_name || 'MARAWI POP 2024'}`;
+    if (sourceStatus) sourceStatus.textContent = `Source: ${this.activeWorkbook} • Sheet: ${cachedPop.sheet_name || 'MARAWI POPULATION'}`;
 
+    this.renderBarangayFilterList();
     this.updateSummaryCards();
     this.applyFilterAndSort();
   }
   // END - loadFromStorage
+
+  // START - renderBarangayFilterList: Populates the Barangay multi-dropdown submenu from table rows
+  renderBarangayFilterList(query = '') {
+    const listEl = document.getElementById('cho-nip-pop-filter-brgy-list');
+    if (!listEl) return;
+    const q = query.trim().toLowerCase();
+    const names = [...new Set(this.rows.map((r) => r.barangay).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const filtered = q ? names.filter((n) => n.toLowerCase().includes(q)) : names;
+
+    const allBtn = `
+      <li>
+        <button type="button" data-pop-brgy-filter="" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left font-semibold text-cho-blue-800">
+          <span>All Barangays</span>
+          <span class="text-[10px] text-slate-400">${names.length}</span>
+        </button>
+      </li>
+    `;
+
+    const items = filtered.length
+      ? filtered.map((name) => `
+          <li>
+            <button type="button" data-pop-brgy-filter="${this.escapeHtml(name)}" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+              ${this.escapeHtml(name)}
+            </button>
+          </li>
+        `).join('')
+      : `<li class="px-2 py-2 text-slate-400 text-center">No matching barangay</li>`;
+
+    listEl.innerHTML = (q ? '' : allBtn) + items;
+  }
+  // END - renderBarangayFilterList
 
   // START - updateSummaryCards: Updates top 4 summary cards with MARAWI POP 2024 totals using MoneyCounterRunner
   updateSummaryCards() {
@@ -272,14 +389,19 @@ export class MarawiPopulationTable extends BaseExcelTable {
 
   // START - applyFilterAndSort: Filters rows by search/dropdown, sorts, and renders first batch
   applyFilterAndSort() {
+    if (!this.tbodyEl) return;
     const q = this.searchQuery;
     const mode = this.filterMode;
 
     const filtered = this.rows.filter((row) => {
+      if (this.barangayFilter && row.barangay !== this.barangayFilter) return false;
       if (mode === 'nip_only' && row.nip_pop <= 0) return false;
       if (mode === 'pop_high' && row.total_pop < 3000) return false;
       if (mode === 'pop_mid' && (row.total_pop < 1500 || row.total_pop >= 3000)) return false;
       if (mode === 'pop_low' && row.total_pop >= 1500) return false;
+      if (mode === 'hh_high' && row.households < 500) return false;
+      if (mode === 'hh_mid' && (row.households < 200 || row.households >= 500)) return false;
+      if (mode === 'hh_low' && row.households >= 200) return false;
 
       if (!q) return true;
       return (
@@ -329,14 +451,14 @@ export class MarawiPopulationTable extends BaseExcelTable {
         : '';
       return `
         <tr class="bg-white hover:bg-blue-50/70 transition-colors">
-          <td class="px-4 py-3 text-xs font-money font-semibold text-slate-400 whitespace-nowrap">${row.row_index}</td>
-          <td class="px-4 py-3 font-mono text-xs text-slate-600 whitespace-nowrap bg-slate-50/80">${this.escapeHtml(row.psgc10)}</td>
-          <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${this.escapeHtml(row.barangay)}</td>
-          <td class="px-4 py-3 text-right font-money font-bold text-slate-800 whitespace-nowrap bg-slate-50/80" ${rollAttr(row.total_pop)}>${isInitialBatch ? '0' : row.total_pop.toLocaleString()}</td>
-          <td class="px-4 py-3 text-right font-money text-slate-600 whitespace-nowrap" ${rollAttr(row.household_pop)}>${isInitialBatch ? '0' : row.household_pop.toLocaleString()}</td>
-          <td class="px-4 py-3 text-right font-money text-slate-600 whitespace-nowrap bg-slate-50/80" ${rollAttr(row.households)}>${isInitialBatch ? '0' : row.households.toLocaleString()}</td>
-          <td class="px-4 py-3 text-right font-money font-medium ${hasNip ? 'text-emerald-600' : 'text-slate-400'} whitespace-nowrap" ${hasNip ? rollAttr(row.nip_pop) : ''}>${hasNip ? (isInitialBatch ? '0' : row.nip_pop.toLocaleString()) : '—'}</td>
-          <td class="px-4 py-3 text-right font-money font-bold ${hasNip ? 'text-cho-blue-900' : 'text-slate-400'} whitespace-nowrap bg-slate-50/80" ${hasNip ? rollAttr(row.nip_target, 1) : ''}>${hasNip ? (isInitialBatch ? '0' : row.nip_target.toLocaleString()) : '—'}</td>
+          <td class="px-4 py-3 text-center text-xs font-money font-semibold text-slate-400 whitespace-nowrap">${row.row_index}</td>
+          <td class="px-4 py-3 text-center font-mono text-xs text-slate-600 whitespace-nowrap bg-slate-50/80">${this.escapeHtml(row.psgc10)}</td>
+          <td class="px-4 py-3 text-center font-semibold text-slate-900 whitespace-nowrap">${this.escapeHtml(row.barangay)}</td>
+          <td class="px-4 py-3 text-center font-money font-bold text-slate-800 whitespace-nowrap bg-slate-50/80" ${rollAttr(row.total_pop)}>${isInitialBatch ? '0' : row.total_pop.toLocaleString()}</td>
+          <td class="px-4 py-3 text-center font-money text-slate-600 whitespace-nowrap" ${rollAttr(row.household_pop)}>${isInitialBatch ? '0' : row.household_pop.toLocaleString()}</td>
+          <td class="px-4 py-3 text-center font-money text-slate-600 whitespace-nowrap bg-slate-50/80" ${rollAttr(row.households)}>${isInitialBatch ? '0' : row.households.toLocaleString()}</td>
+          <td class="px-4 py-3 text-center font-money font-medium ${hasNip ? 'text-emerald-600' : 'text-slate-400'} whitespace-nowrap" ${hasNip ? rollAttr(row.nip_pop) : ''}>${hasNip ? (isInitialBatch ? '0' : row.nip_pop.toLocaleString()) : '—'}</td>
+          <td class="px-4 py-3 text-center font-money font-bold ${hasNip ? 'text-cho-blue-900' : 'text-slate-400'} whitespace-nowrap bg-slate-50/80" ${hasNip ? rollAttr(row.nip_target, 1) : ''}>${hasNip ? (isInitialBatch ? '0' : row.nip_target.toLocaleString()) : '—'}</td>
           <td class="px-4 py-3 text-center whitespace-nowrap">
             <div class="inline-flex items-center justify-center gap-1">
               <button type="button"
@@ -391,124 +513,6 @@ export class MarawiPopulationTable extends BaseExcelTable {
 // END - MarawiPopulationTable
 
 // =============================================================================
-// SUBCHILD CLASS: NipPerBrgyQuarterSync
-// Syncs detected barangay total_pop values from MarawiPopulationTable into per brgy & Q1-Q4 (Jan-Dec)
-// =============================================================================
-// START - NipPerBrgyQuarterSync
-export class NipPerBrgyQuarterSync {
-  constructor() {
-    this.popTable = null;
-    this.btnId = 'cho-nip-pop-sync-per-brgy-btn';
-    this.isSyncing = false;
-  }
-
-  // START - init: Binds click handler on the clickable workbook sync button
-  init(popTable) {
-    this.popTable = popTable;
-    const btn = document.getElementById(this.btnId);
-    if (!btn || btn.dataset.syncBound === '1') return;
-
-    btn.dataset.syncBound = '1';
-    btn.addEventListener('click', () => this.syncToWorkbook());
-  }
-  // END - init
-
-  // START - normalizeName: Normalizes barangay names for case-insensitive matching
-  normalizeName(name) {
-    return String(name ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
-  }
-  // END - normalizeName
-
-  // START - setButtonLoading: Toggles spinner and disabled state on the sync button
-  setButtonLoading(loading) {
-    const btn = document.getElementById(this.btnId);
-    const label = document.getElementById('cho-nip-pop-active-workbook-name');
-    const icon = document.getElementById('cho-nip-pop-sync-icon');
-    if (!btn) return;
-
-    btn.disabled = loading;
-    if (icon) {
-      icon.classList.toggle('animate-spin', loading);
-    }
-    if (label) {
-      if (loading) {
-        label.dataset.prevText = label.textContent;
-        label.textContent = 'Syncing Q1–Q4...';
-      } else if (label.dataset.prevText) {
-        label.textContent = label.dataset.prevText;
-        delete label.dataset.prevText;
-      }
-    }
-  }
-  // END - setButtonLoading
-
-  // START - syncToWorkbook: Sends table barangay total_pop rows to backend openpyxl quarterly sync
-  async syncToWorkbook() {
-    if (this.isSyncing) return;
-
-    const cachedPop = Storage.nipPopulationCache?.get?.();
-    const rows = this.popTable?.rows?.length ? this.popTable.rows : (cachedPop?.rows || []);
-    const sourceFile = cachedPop?.source_file || Storage.nipWorkbooks?.getActiveWorkbook?.();
-
-    if (!sourceFile || !Array.isArray(rows) || rows.length === 0) {
-      if (typeof Notifications.warning === 'function') {
-        Notifications.warning('Please upload an Excel workbook via NIP Dashboard first before syncing Q1–Q4.');
-      }
-      return;
-    }
-
-    this.isSyncing = true;
-    this.setButtonLoading(true);
-
-    try {
-      const payloadRows = rows.map((r) => ({
-        barangay: r.barangay,
-        normalized: this.normalizeName(r.barangay),
-        total_pop: Number(r.total_pop || 0)
-      }));
-
-      const res = await Api.post('/api/v1/nip/population/sync-per-brgy', {
-        source_file: sourceFile,
-        rows: payloadRows
-      });
-
-      if (!res || !res.success) {
-        throw new Error(res?.message || 'Failed to sync quarterly barangay worksheets.');
-      }
-
-      const data = res.data || {};
-      const brgyCount = data.matched_barangays_count ?? 0;
-      const monthCount = Array.isArray(data.months_updated) ? data.months_updated.length : 12;
-      const cellCount = data.cells_updated ?? 0;
-
-      Storage.nipResyncState?.setPending?.(sourceFile);
-      window.CHO?.Drawers?.syncDownloadCardState?.();
-      window.CHO?.Drawers?.showResyncToast?.(sourceFile);
-      window.CHO?.Drawers?.showStatusToast?.(
-        true,
-        'Quarterly Sheets Synced',
-        `Updated ${brgyCount} matched barangays across ${monthCount} months (${cellCount} cells) in ${sourceFile}.`
-      );
-
-      if (typeof Notifications.success === 'function') {
-        Notifications.success(`Synced ${brgyCount} barangays across Jan–Dec (${cellCount} cells) in ${sourceFile}.`);
-      }
-    } catch (err) {
-      console.error('[NipPerBrgyQuarterSync] Sync error:', err);
-      window.CHO?.Drawers?.showStatusToast?.(false, 'Quarterly Sync Failed', err.message || 'Could not sync Q1–Q4 sheets.');
-      if (typeof Notifications.error === 'function') {
-        Notifications.error(err.message || 'Could not sync Q1–Q4 sheets.');
-      }
-    } finally {
-      this.isSyncing = false;
-      this.setButtonLoading(false);
-    }
-  }
-  // END - syncToWorkbook
-}
-// END - NipPerBrgyQuarterSync
-
-// =============================================================================
 // ORCHESTRATOR CLASS: TablesManager
 // Boots all table subchild instances on DOM ready
 // =============================================================================
@@ -516,13 +520,11 @@ export class NipPerBrgyQuarterSync {
 class TablesManager {
   constructor() {
     this.marawiPopulation = new MarawiPopulationTable();
-    this.perBrgySync = new NipPerBrgyQuarterSync();
   }
 
   // START - init: Initializes active page tables
   init() {
     this.marawiPopulation.init();
-    this.perBrgySync.init(this.marawiPopulation);
   }
   // END - init
 }

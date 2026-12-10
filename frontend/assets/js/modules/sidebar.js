@@ -23,17 +23,15 @@ class NavigationHighlighter {
     this.clearActive();
 
     const path = this.currentPath.replace(/\/$/, '');
-    const isNip2Dashboard = path.includes('/nip2/dashboard');
-    const isNip2Population = path.includes('/nip2/newborns');
+    const isNip2Population = path.includes('/nip/newborns');
     const isNipDashboard = path.includes('/nip/dashboard');
     const isNipPopulation = path.includes('/nip/population');
     const isNipReports = path.includes('/nip/quarterly');
-    const isMainHome = (path.includes('/dashboard') && !path.includes('/nip') && !path.includes('/nip2')) ||
+    const isMainHome = (path.includes('/dashboard') && !path.includes('/nip')) ||
       path.endsWith('/cho-system') ||
       path.endsWith('/cho-system/');
 
     const routeMap = [
-      { match: isNip2Dashboard, linkId: 'cho-sidebar-link-nip-dash2', iconId: 'cho-sidebar-icon-nip-dash2' },
       { match: isNip2Population, linkId: 'cho-sidebar-link-nip-population2', iconId: 'cho-sidebar-icon-nip-population2' },
       { match: isNipDashboard, linkId: 'cho-sidebar-link-nip-dash', iconId: 'cho-sidebar-icon-nip-dash' },
       { match: isNipPopulation, linkId: 'cho-sidebar-link-nip-population', iconId: 'cho-sidebar-icon-nip-population' },
@@ -233,8 +231,8 @@ class DropdownManager {
    */
   initDropdownPersistence() {
     const currentPath = window.location.pathname.toLowerCase();
-    const isNipRoute = currentPath.includes('/nip/');
-    const isNip2Route = currentPath.includes('/nip2/');
+    const isNip2Route = currentPath.includes('/nip/newborns');
+    const isNipRoute = currentPath.includes('/nip/') && !isNip2Route;
 
     // Query all dropdown toggle buttons with data-collapse-toggle attribute
     const dropdownTriggers = document.querySelectorAll('[data-collapse-toggle]');
@@ -450,8 +448,8 @@ class SidebarSearch {
           const saved = Storage.userPreferences.getDropdownState(submenuId, false);
           const path = window.location.pathname.toLowerCase();
           const forceOpen =
-            (submenuId === 'cho-nip-dropdown-menu' && path.includes('/nip/')) ||
-            (submenuId === 'cho-nip-dropdown-menu2' && path.includes('/nip2/'));
+            (submenuId === 'cho-nip-dropdown-menu' && path.includes('/nip/') && !path.includes('/nip/newborns')) ||
+            (submenuId === 'cho-nip-dropdown-menu2' && path.includes('/nip/newborns'));
           Sidebar.dropdown.applyState(trigger, submenu, saved || forceOpen);
           return;
         }

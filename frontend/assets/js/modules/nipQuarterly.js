@@ -587,12 +587,16 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
       ];
     }
 
-    this.theadEl.innerHTML = `<tr>${cols.map((c) => {
-      const alignCls = c.align === 'right' ? 'text-right' : (c.align === 'center' ? 'text-center' : 'text-left');
+    this.theadEl.innerHTML = `<tr>${cols.map((c, idx) => {
+      const isSorted = c.key && c.key === this.sortKey;
+      const stripeCls = idx % 2 === 1 ? 'bg-cho-blue-950/35 hover:bg-cho-blue-800/80' : 'hover:bg-cho-blue-800/70';
       const icon = c.key
-        ? `<span class="cho-sort-icon text-[10px] ${c.key === this.sortKey ? 'text-amber-300' : 'text-white/60'}">${c.key === this.sortKey ? (this.sortDir === 'asc' ? '▲' : '▼') : '⇅'}</span>`
+        ? `<span class="cho-sort-icon inline-flex items-center">
+             <svg class="cho-sort-icon-outline w-4 h-4 text-white/60 group-hover:hidden ${isSorted ? 'hidden' : ''}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 10 4-6 4 6H8Zm8 4-4 6-4-6h8Z"/></svg>
+             <svg class="cho-sort-icon-solid w-4 h-4 ${isSorted ? 'text-amber-300' : 'hidden text-white group-hover:block'}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.832 3.445a1 1 0 0 0-1.664 0l-4 6A1 1 0 0 0 8 11h8a1 1 0 0 0 .832-1.555l-4-6Zm-1.664 17.11a1 1 0 0 0 1.664 0l4-6A1 1 0 0 0 16 13H8a1 1 0 0 0-.832 1.555l4 6Z" clip-rule="evenodd"/></svg>
+           </span>`
         : '';
-      return `<th scope="col" ${c.key ? `data-sort-key="${c.key}"` : ''} class="px-4 py-3.5 font-bold whitespace-nowrap ${alignCls} ${c.key ? 'cursor-pointer select-none hover:bg-cho-blue-800/70' : ''} transition-colors">${this.escapeHtml(c.label)} ${icon}</th>`;
+      return `<th scope="col" ${c.key ? `data-sort-key="${c.key}"` : ''} class="group px-4 py-3.5 font-bold whitespace-nowrap text-center ${c.key ? `cursor-pointer select-none ${stripeCls}` : (idx % 2 === 1 ? 'bg-cho-blue-950/35' : '')} transition-colors"><div class="flex items-center justify-center gap-1.5"><span>${this.escapeHtml(c.label)}</span>${icon}</div></th>`;
     }).join('')}</tr>`;
 
     this.theadEl.querySelectorAll('th[data-sort-key]').forEach((th) => {
@@ -630,15 +634,15 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     const html = slice.map((r) => {
       if (this.activeTab === 'monthly') {
         return `
-          <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors">
-            <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.row_index}</td>
-            <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">${this.escapeHtml(r.barangay)}</td>
-            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-700">${r.target.toFixed(1)}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.male.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.female.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money font-bold text-cho-blue-900">${r.total.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.pct)}</td>
+          <tr class="bg-white border-b border-slate-100 hover:bg-blue-50/70 transition-colors">
+            <td class="px-4 py-3 text-center font-mono text-xs text-slate-500">${r.row_index}</td>
+            <td class="px-4 py-3 text-center font-bold text-slate-900 whitespace-nowrap bg-slate-50/80">${this.escapeHtml(r.barangay)}</td>
+            <td class="px-4 py-3 text-center text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-700 bg-slate-50/80">${r.target.toFixed(1)}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800">${r.male.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800 bg-slate-50/80">${r.female.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money font-bold text-cho-blue-900">${r.total.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center bg-slate-50/80">${this.formatCoverageBadge(r.pct)}</td>
             <td class="px-4 py-3 text-center">
               <button type="button" data-q-edit-brgy="${r.barangay_id}" data-q-edit-quarter="${r.quarter}" data-q-edit-month="${r.month}"
                       class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-cho-blue-900 bg-sky-50 hover:bg-sky-100 rounded-lg cursor-pointer transition-colors">
@@ -651,16 +655,16 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
 
       if (this.activeTab === 'top') {
         return `
-          <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors">
-            <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.row_index}</td>
-            <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">${this.escapeHtml(r.barangay)}</td>
-            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-700">${r.total_pop.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-700">${r.q_target.toFixed(1)}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.male.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.female.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money font-bold text-cho-blue-900">${r.total.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.pct)}</td>
+          <tr class="bg-white border-b border-slate-100 hover:bg-blue-50/70 transition-colors">
+            <td class="px-4 py-3 text-center font-mono text-xs text-slate-500">${r.row_index}</td>
+            <td class="px-4 py-3 text-center font-bold text-slate-900 whitespace-nowrap bg-slate-50/80">${this.escapeHtml(r.barangay)}</td>
+            <td class="px-4 py-3 text-center text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-700 bg-slate-50/80">${r.total_pop.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-700">${r.q_target.toFixed(1)}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800 bg-slate-50/80">${r.male.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800">${r.female.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money font-bold text-cho-blue-900 bg-slate-50/80">${r.total.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center">${this.formatCoverageBadge(r.pct)}</td>
           </tr>
         `;
       }
@@ -670,30 +674,30 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
           ? 'bg-emerald-100 text-emerald-800'
           : (r.badgeTone === 'amber' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
         return `
-          <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors">
-            <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.row_index}</td>
-            <td class="px-4 py-3 font-bold text-slate-900">${this.escapeHtml(r.indicator)}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-700">${r.eligible_pop.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.male.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money text-slate-800">${r.female.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right font-money font-bold text-cho-blue-900">${r.total.toLocaleString()}</td>
-            <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.pct)}</td>
-            <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-semibold ${badgeCls}">${this.escapeHtml(r.interpretation)}</span></td>
+          <tr class="bg-white border-b border-slate-100 hover:bg-blue-50/70 transition-colors">
+            <td class="px-4 py-3 text-center font-mono text-xs text-slate-500">${r.row_index}</td>
+            <td class="px-4 py-3 text-center font-bold text-slate-900 bg-slate-50/80">${this.escapeHtml(r.indicator)}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-700">${r.eligible_pop.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800 bg-slate-50/80">${r.male.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money text-slate-800">${r.female.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center font-money font-bold text-cho-blue-900 bg-slate-50/80">${r.total.toLocaleString()}</td>
+            <td class="px-4 py-3 text-center">${this.formatCoverageBadge(r.pct)}</td>
+            <td class="px-4 py-3 text-center bg-slate-50/80"><span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-semibold ${badgeCls}">${this.escapeHtml(r.interpretation)}</span></td>
           </tr>
         `;
       }
 
       return `
-        <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors">
-          <td class="px-4 py-3 font-mono text-xs font-bold text-slate-600">#${r.row_index}</td>
-          <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">${this.escapeHtml(r.barangay)}</td>
-          <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
-          <td class="px-4 py-3 text-right font-money text-slate-700">${r.q_target.toFixed(1)}</td>
-          <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.dpt1_pct)}</td>
-          <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.dpt3_pct)}</td>
-          <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.mcv1_pct)}</td>
-          <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.mcv2_pct)}</td>
-          <td class="px-4 py-3 text-right">${this.formatCoverageBadge(r.fic_pct)}</td>
+        <tr class="bg-white border-b border-slate-100 hover:bg-blue-50/70 transition-colors">
+          <td class="px-4 py-3 text-center font-mono text-xs font-bold text-slate-600">#${r.row_index}</td>
+          <td class="px-4 py-3 text-center font-bold text-slate-900 whitespace-nowrap bg-slate-50/80">${this.escapeHtml(r.barangay)}</td>
+          <td class="px-4 py-3 text-center text-xs text-slate-600 whitespace-nowrap">${this.escapeHtml(r.catchment)}</td>
+          <td class="px-4 py-3 text-center font-money text-slate-700 bg-slate-50/80">${r.q_target.toFixed(1)}</td>
+          <td class="px-4 py-3 text-center">${this.formatCoverageBadge(r.dpt1_pct)}</td>
+          <td class="px-4 py-3 text-center bg-slate-50/80">${this.formatCoverageBadge(r.dpt3_pct)}</td>
+          <td class="px-4 py-3 text-center">${this.formatCoverageBadge(r.mcv1_pct)}</td>
+          <td class="px-4 py-3 text-center bg-slate-50/80">${this.formatCoverageBadge(r.mcv2_pct)}</td>
+          <td class="px-4 py-3 text-center">${this.formatCoverageBadge(r.fic_pct)}</td>
         </tr>
       `;
     }).join('');
@@ -755,14 +759,76 @@ export class NipTallyEncodeDrawer {
   }
   // END - createBackdrop
 
-  // START - populateBarangaySelect: Fills the Barangay dropdown inside #drawer-nip-tally-encode
+  // START - populateBarangaySelect: Binds searchable Barangay dropdown inside #drawer-nip-tally-encode
   populateBarangaySelect() {
-    const brgySel = document.getElementById('nip-tally-brgy-select');
-    if (!brgySel) return;
+    const hiddenInput = document.getElementById('nip-tally-brgy-select');
+    const searchInput = document.getElementById('nip-tally-brgy-search');
+    const toggleBtn = document.getElementById('nip-tally-brgy-toggle');
+    const dropdown = document.getElementById('nip-tally-brgy-dropdown');
+    if (!hiddenInput || !searchInput || !dropdown) return;
+
     const data = this.tableController.loadFromStorage();
-    brgySel.innerHTML = (data.barangays || []).map(
-      (b) => `<option value="${b.id}">${this.tableController.escapeHtml(b.name)} (${this.tableController.escapeHtml(b.catchment)})</option>`
-    ).join('');
+    const barangays = data.barangays || [];
+
+    const renderList = (query = '') => {
+      const q = query.trim().toLowerCase();
+      const matches = q
+        ? barangays.filter((b) =>
+            b.name.toLowerCase().includes(q) || (b.catchment || '').toLowerCase().includes(q)
+          )
+        : barangays;
+
+      dropdown.innerHTML = matches.length
+        ? matches.map((b) => `
+            <button type="button" data-tally-brgy-id="${b.id}" data-tally-brgy-name="${this.tableController.escapeHtml(b.name)}"
+                    class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between cursor-pointer">
+              <span>${this.tableController.escapeHtml(b.name)}</span>
+              <span class="text-xs text-slate-400">${this.tableController.escapeHtml(b.catchment || 'Marawi City')}</span>
+            </button>
+          `).join('')
+        : `<div class="px-3.5 py-3 text-sm text-slate-400 text-center">No matching barangay found</div>`;
+
+      dropdown.querySelectorAll('[data-tally-brgy-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hiddenInput.value = btn.dataset.tallyBrgyId || '1';
+          searchInput.value = btn.dataset.tallyBrgyName || '';
+          dropdown.classList.add('hidden');
+          this.renderAntigenInputs();
+        });
+      });
+    };
+
+    searchInput.addEventListener('focus', () => {
+      renderList('');
+      dropdown.classList.remove('hidden');
+    });
+
+    searchInput.addEventListener('input', () => {
+      renderList(searchInput.value);
+      dropdown.classList.remove('hidden');
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      const isHidden = dropdown.classList.contains('hidden');
+      if (isHidden) {
+        renderList('');
+        dropdown.classList.remove('hidden');
+        searchInput.focus();
+      } else {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target) && e.target !== searchInput && !toggleBtn?.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    if (barangays.length > 0 && !searchInput.value) {
+      hiddenInput.value = String(barangays[0].id);
+      searchInput.value = barangays[0].name;
+    }
   }
   // END - populateBarangaySelect
 
@@ -801,6 +867,12 @@ export class NipTallyEncodeDrawer {
       e.preventDefault();
       this.saveTallies();
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.isOpen) {
+        this.hide();
+      }
+    });
   }
   // END - bindEvents
 
@@ -818,9 +890,14 @@ export class NipTallyEncodeDrawer {
   openForBarangay(barangayId, quarter = 'Q1', month = 'JANUARY') {
     const qSel = document.getElementById('nip-tally-quarter-select');
     const bSel = document.getElementById('nip-tally-brgy-select');
+    const bSearch = document.getElementById('nip-tally-brgy-search');
     if (qSel) qSel.value = quarter;
     this.syncDrawerMonthOptions(quarter, month);
     if (bSel) bSel.value = String(barangayId);
+    if (bSearch) {
+      const match = (this.tableController.data?.barangays || []).find((b) => String(b.id) === String(barangayId));
+      bSearch.value = match ? match.name : '';
+    }
     this.renderAntigenInputs();
     this.show();
   }
@@ -899,6 +976,21 @@ export class NipTallyEncodeDrawer {
   // START - show: Slides the encode drawer into view
   show() {
     if (!this.drawerEl) return;
+
+    document.querySelectorAll('[data-cho-nip-drawer]').forEach((el) => {
+      if (el.id !== this.drawerId) {
+        el.classList.add('translate-x-full');
+        el.classList.remove('transform-none');
+        el.setAttribute('aria-hidden', 'true');
+        el.removeAttribute('aria-modal');
+        const otherBackdrop = document.getElementById(`${el.id}-backdrop`);
+        if (otherBackdrop) {
+          otherBackdrop.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+          otherBackdrop.classList.remove('opacity-100');
+        }
+      }
+    });
+
     this.drawerEl.classList.remove('translate-x-full');
     this.drawerEl.classList.add('transform-none');
     this.drawerEl.removeAttribute('aria-hidden');

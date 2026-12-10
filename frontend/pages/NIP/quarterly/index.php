@@ -183,7 +183,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
         <!-- Infinite Scroll Table -->
         <div id="cho-nip-quarterly-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[62vh] bg-white">
-            <table id="cho-nip-quarterly-table" class="w-full text-sm text-left text-slate-600">
+            <table id="cho-nip-quarterly-table" class="w-full text-sm text-center text-slate-600">
                 <thead id="cho-nip-quarterly-thead" class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800"></thead>
                 <tbody id="cho-nip-quarterly-tbody"></tbody>
             </table>
@@ -201,29 +201,34 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
 <!-- RIGHT DRAWER: ENCODE MONTHLY BARANGAY TALLY (#drawer-nip-tally-encode) -->
 <div id="drawer-nip-tally-encode"
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 w-full sm:w-[500px] md:w-[540px] max-w-full shadow-2xl flex flex-col justify-between"
+     data-cho-nip-drawer
+     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-tally-label"
      aria-hidden="true">
 
     <div class="space-y-4">
-        <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-            <div>
-                <h5 id="drawer-nip-tally-label" class="text-base font-bold text-slate-900">
-                    Encode Monthly Barangay Tally
-                </h5>
-                <p class="text-[11px] text-slate-500">Input Male &amp; Female counts; TOP, FHSIS M1, and H-L recalculate automatically.</p>
-            </div>
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <h5 id="drawer-nip-tally-label" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
+                <svg class="w-5 h-5 text-cho-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Encode Monthly Barangay Tally
+            </h5>
             <button type="button"
                     data-cho-drawer-hide="drawer-nip-tally-encode"
                     aria-controls="drawer-nip-tally-encode"
-                    class="text-slate-400 hover:bg-slate-100 hover:text-slate-900 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
                 <span class="sr-only">Close drawer</span>
             </button>
         </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed">
+            Input Male &amp; Female counts; TOP, FHSIS M1, and H-L recalculate automatically.
+        </p>
 
         <form id="nip-drawer-tally-form" class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
@@ -242,9 +247,34 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
             </div>
 
-            <div>
-                <label for="nip-tally-brgy-select" class="block text-xs font-semibold text-slate-700 mb-1">Barangay</label>
-                <select id="nip-tally-brgy-select" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5"></select>
+            <!-- Searchable Marawi City Barangay with Flowbite Dropdown -->
+            <div class="relative">
+                <label for="nip-tally-brgy-search" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality (Marawi City)</label>
+                <input type="hidden" id="nip-tally-brgy-select" value="1" />
+                <div class="relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text"
+                           id="nip-tally-brgy-search"
+                           autocomplete="off"
+                           placeholder="Search Marawi City barangays..."
+                           required
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                    <button type="button"
+                            id="nip-tally-brgy-toggle"
+                            aria-label="Toggle barangay list"
+                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="nip-tally-brgy-dropdown"
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                </div>
             </div>
 
             <div class="grid grid-cols-12 gap-2 px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">

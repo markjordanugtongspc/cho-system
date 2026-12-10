@@ -1,7 +1,7 @@
 <?php
 /**
  * CHO MARAWI PORTAL - MARAWI POPULATION MASTER TABLE
- * Location: frontend/pages/NIP2/population/index.php
+ * Location: frontend/pages/NIP/newborns/index.php
  */
 
 declare(strict_types=1);

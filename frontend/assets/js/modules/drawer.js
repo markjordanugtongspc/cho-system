@@ -20,6 +20,8 @@ import { Storage } from './storage.js';
 import { AppAnimations } from './animations.js';
 import { MOCK_NIP_DASHBOARD, MOCK_NIP_POPULATION } from './nipMockData.js';
 import { NipExcelMysqlSyncModal } from './nipSyncComparator.js';
+import { NipPopulationCsvImporter } from './nipCsvImporter.js';
+import { NipPopulationReplacer } from './nipPopulationReplace.js';
 import { initTooltips } from 'flowbite';
 
 // =============================================================================
@@ -1007,202 +1009,21 @@ export class NipLoadDrawer extends BaseDrawerController {
 
 // =============================================================================
 // SUBCHILD CLASS 2: NipGenerateDrawer
-// Handles blank year creation (zeroing 26,418 raw cells, intact formulas)
+// Handles updating & replacing Marawi Population table via CSV/XLSX (#drawer-nip-generate)
 // =============================================================================
 export class NipGenerateDrawer extends BaseDrawerController {
   constructor() {
     super('drawer-nip-generate');
+    this.replacer = new NipPopulationReplacer();
   }
 
-  // START - init: Initializes form handlers for blank year generation
+  // START - init: Initializes population file replacer and diff confirmation
   init() {
     super.init();
     if (!this.drawerEl) return;
-
-    this.bindFormHandlers();
+    this.replacer.init();
   }
   // END - init
-
-  // START - bindFormHandlers: Attaches submit event listener to generate year form
-  bindFormHandlers() {
-    const formGenerate = document.getElementById('nip-drawer-generate-form') || document.getElementById('nip-form-generate-year');
-    if (formGenerate) {
-      formGenerate.addEventListener('submit', (e) => this.handleGenerateYear(e));
-    }
-  }
-  // END - bindFormHandlers
-
-  // START - handleGenerateYear: Executes blank year generation via API with period parameters
-  async handleGenerateYear(e) {
-    e.preventDefault();
-    const btnSubmit = document.getElementById('nip-btn-submit-generate');
-    const inputYear = document.getElementById('nip-input-generate-year') || document.getElementById('nip-gen-year');
-    const selectSource = document.getElementById('nip-gen-source-file') || document.getElementById('nip-select-active-file');
-    const feedbackBox = document.getElementById('nip-generate-feedback') || document.getElementById('nip-gen-feedback');
-
-    const payload = {
-      year: parseInt(inputYear?.value || '2027', 10),
-      source_file: selectSource?.value || 'MARAWI NIP DATA - UPGRADED.xlsx'
-    };
-
-    if (btnSubmit) {
-      btnSubmit.disabled = true;
-      btnSubmit.innerHTML = `
-        <svg class="w-4 h-4 animate-spin -ml-1 mr-2 text-white" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        Zeroing 26,418 cells...
-      `;
-    }
-
-    if (feedbackBox) {
-      feedbackBox.classList.remove('hidden');
-      feedbackBox.className = 'p-3 rounded-xl text-xs bg-slate-100 text-slate-800 border border-slate-200';
-      feedbackBox.textContent = `Cloning 29 sheets from ${payload.source_file} and initializing Year ${payload.year}...`;
-    }
-
-    try {
-      const res = await Api.request('/api/v1/nip/generate-year', {
-        method: 'POST',
-        body: payload
-      });
-
-      if (res && res.success) {
-        if (typeof Notifications.success === 'function') {
-          Notifications.success(res.message || `Clean Year ${payload.year} initialized with 8,500+ formulas intact.`);
-        }
-
-        if (feedbackBox) {
-          const generatedFile = res.data?.filename || `MARAWI NIP DATA - ${payload.year}.xlsx`;
-          const rawUrl = res.download_url || `/api/v1/nip/download?file=${encodeURIComponent(generatedFile)}`;
-          const downloadUrl = Api.resolveUrl(rawUrl);
-
-          feedbackBox.className = 'w-full';
-          feedbackBox.innerHTML = `
-            <div id="toast-generate-success" class="flex items-start w-full p-4 text-slate-700 bg-white rounded-xl shadow-xs border border-slate-200" role="alert">
-              <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-emerald-600 bg-emerald-100 rounded-lg">
-                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/></svg>
-                <span class="sr-only">Check icon</span>
-              </div>
-              <div class="ms-3 text-xs font-normal flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" id="nip-btn-save-as-generated" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline cursor-pointer">📥 Choose Folder & Save (.xlsx)</button>
-                  <button type="button" id="nip-btn-copy-generated-path" class="text-[11px] font-mono text-cho-blue-700 hover:underline cursor-pointer truncate">${generatedFile}</button>
-                </div>
-              </div>
-              <button type="button" onclick="document.getElementById('toast-generate-success')?.remove()" class="ms-auto flex items-center justify-center text-slate-400 hover:text-slate-700 bg-transparent border border-transparent hover:bg-slate-100 rounded-lg text-sm h-7 w-7 focus:outline-none cursor-pointer" aria-label="Close">
-                <span class="sr-only">Close</span>
-                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
-              </button>
-            </div>
-          `;
-
-          const saveBtn = document.getElementById('nip-btn-save-as-generated');
-          if (saveBtn) {
-            saveBtn.addEventListener('click', async () => {
-              try {
-                const fileRes = await fetch(downloadUrl, { credentials: 'same-origin' });
-                const blob = await fileRes.blob();
-                if (typeof window.showSaveFilePicker === 'function') {
-                  const handle = await window.showSaveFilePicker({
-                    suggestedName: generatedFile,
-                    types: [{
-                      description: 'Excel Workbook',
-                      accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
-                    }]
-                  });
-                  const writable = await handle.createWritable();
-                  await writable.write(blob);
-                  await writable.close();
-                  if (typeof Notifications.success === 'function') {
-                    Notifications.success(`Saved "${generatedFile}" to your chosen folder!`);
-                  }
-                } else {
-                  const a = document.createElement('a');
-                  a.href = URL.createObjectURL(blob);
-                  a.download = generatedFile;
-                  a.click();
-                  URL.revokeObjectURL(a.href);
-                }
-              } catch (saveErr) {
-                if (saveErr.name !== 'AbortError') {
-                  console.warn('[NipGenerateDrawer] Save As failed:', saveErr);
-                }
-              }
-            });
-          }
-
-          const copyBtn = document.getElementById('nip-btn-copy-generated-path');
-          if (copyBtn) {
-            copyBtn.addEventListener('click', async () => {
-              const fullPath = `d:/laragon/www/SHEETS/${generatedFile}`;
-              try {
-                await navigator.clipboard.writeText(fullPath);
-                if (typeof Notifications.success === 'function') {
-                  Notifications.success(`Copied path: ${fullPath}`);
-                }
-              } catch {
-                if (typeof Notifications.info === 'function') {
-                  Notifications.info(`Workbook path: ${fullPath}`);
-                }
-              }
-            });
-          }
-
-          // Show floating Flowbite toast at bottom-right while drawer is hidden
-          document.getElementById('cho-floating-generate-toast')?.remove();
-          const floatingToast = document.createElement('div');
-          floatingToast.id = 'cho-floating-generate-toast';
-          floatingToast.className = 'fixed bottom-5 right-5 z-[9999] flex items-center w-full max-w-sm p-4 text-slate-700 bg-white rounded-xl shadow-lg border border-slate-200';
-          floatingToast.setAttribute('role', 'alert');
-          floatingToast.innerHTML = `
-            <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-emerald-600 bg-emerald-100 rounded-lg">
-              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/></svg>
-              <span class="sr-only">Check icon</span>
-            </div>
-            <div class="ms-3 text-sm font-normal">Generated <strong>${generatedFile}</strong> successfully.</div>
-            <button type="button" onclick="this.parentElement.remove()" class="ms-auto flex items-center justify-center text-slate-400 hover:text-slate-700 bg-transparent border border-transparent hover:bg-slate-100 rounded-lg text-sm h-8 w-8 focus:outline-none cursor-pointer" aria-label="Close">
-              <span class="sr-only">Close</span>
-              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
-            </button>
-          `;
-          document.body.appendChild(floatingToast);
-
-          // Temporarily hide drawer, show bottom-right toast, then reopen drawer & trigger Choose Folder & Save
-          this.hide();
-          setTimeout(() => {
-            floatingToast.remove();
-            this.show();
-            saveBtn?.click();
-          }, 1800);
-        }
-
-        // Notify load drawer to reload available files
-        if (window.CHO?.Drawers?.load) {
-          window.CHO.Drawers.load.loadWorkbookList();
-        }
-      } else {
-        throw new Error(res?.message || 'Failed to generate workbook');
-      }
-    } catch (err) {
-      console.error('[NIP Generate Drawer] Generate year failed:', err);
-      if (typeof Notifications.error === 'function') {
-        Notifications.error(err.message || 'An error occurred while generating blank year sheet.');
-      }
-
-      if (feedbackBox) {
-        feedbackBox.className = 'p-3 rounded-xl text-xs bg-rose-50 text-rose-800 border border-rose-200';
-        feedbackBox.textContent = `Error: ${err.message}`;
-      }
-    } finally {
-      if (btnSubmit) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = 'Generate Pristine Workbook';
-      }
-    }
-  }
-  // END - handleGenerateYear
 }
 
 // =============================================================================
@@ -1483,18 +1304,33 @@ export class NipPopAddDrawer extends BaseDrawerController {
   // START - constructor
   constructor() {
     super('drawer-nip-pop-add');
+    this.csvImporter = new NipPopulationCsvImporter(() => this.syncSubmitState());
   }
   // END - constructor
 
-  // START - init: Binds add form submission
+  // START - syncSubmitState: Enables #nip-btn-submit-pop-add only when all required fields are valid
+  syncSubmitState() {
+    const form = document.getElementById('nip-pop-add-form');
+    const btnSubmit = document.getElementById('nip-btn-submit-pop-add');
+    if (!form || !btnSubmit) return;
+    btnSubmit.disabled = !form.checkValidity();
+  }
+  // END - syncSubmitState
+
+  // START - init: Binds searchable barangay dropdown, CSV importer, validation, and add form submission
   init() {
     super.init();
+    bindBarangayDropdown('nip-pop-add-barangay', 'nip-pop-add-brgy-toggle', 'nip-pop-add-brgy-dropdown');
+    this.csvImporter.init();
     const form = document.getElementById('nip-pop-add-form');
     if (form) {
+      form.addEventListener('input', () => this.syncSubmitState());
+      form.addEventListener('change', () => this.syncSubmitState());
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         this.handleAdd();
       });
+      this.syncSubmitState();
     }
   }
   // END - init
@@ -1510,6 +1346,7 @@ export class NipPopAddDrawer extends BaseDrawerController {
 
     const payload = {
       source_file: sourceFile,
+      year: document.getElementById('nip-pop-add-year')?.value || String(new Date().getFullYear()),
       psgc10: document.getElementById('nip-pop-add-psgc10')?.value.trim() || '',
       barangay: document.getElementById('nip-pop-add-barangay')?.value.trim() || '',
       total_pop: Number(document.getElementById('nip-pop-add-total-pop')?.value || 0),
@@ -1574,12 +1411,12 @@ export class NipPopAddDrawer extends BaseDrawerController {
       }
 
       document.getElementById('nip-pop-add-form')?.reset();
+      this.syncSubmitState();
       Drawers.drafts?.clearFormDraft('nip-pop-add-form');
       Storage.nipResyncState?.setPending(sourceFile);
       Drawers.drafts?.clearFormDraft('nip-pop-edit-form');
       Drawers.syncDownloadCardState();
       this.hide();
-      Drawers.showStatusToast(true, 'Entry Saved', `Added "${payload.barangay}" at Excel Row ${data.excel_row}.`);
       Drawers.showResyncToast(sourceFile);
     } catch (err) {
       if (Drawers.offline?.isNetworkError(err)) {
@@ -1609,6 +1446,7 @@ export class NipPopAddDrawer extends BaseDrawerController {
         Storage.nipPopulationCache?.save(current);
         window.CHO?.Tables?.marawiPopulation?.loadFromStorage();
         document.getElementById('nip-pop-add-form')?.reset();
+      this.syncSubmitState();
         this.hide();
         Drawers.offline.showOfflineToast(`"${payload.barangay}" saved locally in IndexedDB and queued for auto-sync.`);
         return;
@@ -1618,7 +1456,6 @@ export class NipPopAddDrawer extends BaseDrawerController {
         feedbackBox.className = 'p-3 rounded-xl text-xs bg-rose-50 text-rose-800 border border-rose-200';
         feedbackBox.textContent = `Error: ${err.message}`;
       }
-      Drawers.showStatusToast(false, 'Add Failed', err.message || 'Could not add row to Excel.');
       if (typeof Notifications.error === 'function') {
         Notifications.error(err.message || 'Could not add row to Excel.');
       }
@@ -1663,6 +1500,8 @@ export class NipPopEditDrawer extends BaseDrawerController {
     document.getElementById('nip-pop-edit-nip-row').value = row.nip_row || '';
     document.getElementById('nip-pop-edit-row-index').value = row.row_index;
     document.getElementById('nip-pop-edit-psgc10').value = row.psgc10 === '-' ? '' : row.psgc10;
+    const editYearEl = document.getElementById('nip-pop-edit-year');
+    if (editYearEl) editYearEl.value = row.year || String(new Date().getFullYear());
     document.getElementById('nip-pop-edit-barangay').value = row.barangay || '';
     document.getElementById('nip-pop-edit-total-pop').value = row.total_pop ?? 0;
     document.getElementById('nip-pop-edit-household-pop').value = row.household_pop ?? 0;
@@ -1696,6 +1535,7 @@ export class NipPopEditDrawer extends BaseDrawerController {
       source_file: sourceFile,
       excel_row: excelRow,
       nip_row: nipRowVal ? Number(nipRowVal) : null,
+      year: document.getElementById('nip-pop-edit-year')?.value || String(new Date().getFullYear()),
       psgc10: document.getElementById('nip-pop-edit-psgc10')?.value.trim() || '',
       barangay: document.getElementById('nip-pop-edit-barangay')?.value.trim() || '',
       total_pop: Number(document.getElementById('nip-pop-edit-total-pop')?.value || 0),
@@ -1776,7 +1616,6 @@ export class NipPopEditDrawer extends BaseDrawerController {
         if (typeof Notifications.success === 'function') {
           Notifications.success(`Updated "${payload.barangay}" in ${sourceFile}.`);
         }
-        Drawers.showStatusToast(true, 'Excel Updated', `Updated "${payload.barangay}" (Row ${excelRow}) in ${sourceFile}.`);
         Drawers.showResyncToast(sourceFile);
       } catch (err) {
         if (Drawers.offline?.isNetworkError(err)) {
@@ -1789,7 +1628,6 @@ export class NipPopEditDrawer extends BaseDrawerController {
           Drawers.offline.showOfflineToast(`"${payload.barangay}" edit saved locally in IndexedDB and queued for auto-sync.`);
           return;
         }
-        Drawers.showStatusToast(false, 'Update Failed', err.message || 'Could not update Excel cells.');
         if (typeof Notifications.error === 'function') {
           Notifications.error(err.message || 'Could not update Excel cells.');
         }
@@ -1915,9 +1753,6 @@ export class NipPopDeleteModal {
       Drawers.drafts?.clearFormDraft('nip-pop-edit-form');
       Drawers.syncDownloadCardState();
 
-      const preservedCount = res.data?.preserved_formulas ?? 0;
-      const formulaNote = preservedCount > 0 ? ` (${preservedCount} formula${preservedCount > 1 ? 's' : ''} preserved)` : '';
-      Drawers.showStatusToast(true, 'Data Deleted', `Removed "${barangayName}" (Row ${excelRow})${formulaNote}.`);
       Drawers.showResyncToast(sourceFile);
     } catch (err) {
       // Rollback optimistic removal on failure
@@ -1927,7 +1762,6 @@ export class NipPopDeleteModal {
           window.CHO.Tables.marawiPopulation.loadFromStorage();
         }
       }
-      Drawers.showStatusToast(false, 'Delete Failed', err.message || 'Could not delete row data from Excel.');
       if (typeof Notifications.error === 'function') {
         Notifications.error(err.message || 'Could not delete row data from Excel.');
       }
@@ -2530,8 +2364,6 @@ export class NipPopAddDrawer2 extends BaseDrawerController {
     Drawers.drafts?.clearFormDraft('nip-pop-edit-form2');
     if (!Drawers.offline?.isOnline) {
       Drawers.offline.showOfflineToast(`"${record.child}" saved locally in IndexedDB and queued for auto-sync.`);
-    } else {
-      Drawers.showStatusToast(true, 'Child Record Added', `"${record.child}" (${record.barangay}) has been added to the Target Client List.`);
     }
   }
   // END - handleAdd
@@ -2574,12 +2406,10 @@ export class NipPopEditDrawer2 extends BaseDrawerController {
           const tr = delBtn.closest('tr');
           if (tr) {
             const parsed = JSON.parse(tr.dataset.tclRecord || '{}');
-            const name = parsed.child || 'Record';
             const rowId = parsed.id || tr.dataset.rowId;
             tr.remove();
             window.CHO_TCL_REFRESH_TABLE2?.();
             Storage.offlineSync?.deleteTclRecord(rowId).catch(() => {});
-            Drawers.showStatusToast(true, 'Record Removed', `"${name}" has been removed from the Target Client List.`);
           }
         }
       });
@@ -2671,8 +2501,6 @@ export class NipPopEditDrawer2 extends BaseDrawerController {
     Drawers.drafts?.clearFormDraft('nip-pop-edit-form2');
     if (!Drawers.offline?.isOnline) {
       Drawers.offline.showOfflineToast(`"${updated.child}" changes saved locally in IndexedDB and queued for auto-sync.`);
-    } else {
-      Drawers.showStatusToast(true, 'Child Record Updated', `"${updated.child}" has been updated.`);
     }
   }
   // END - handleEdit
@@ -2769,9 +2597,6 @@ export class OfflineSyncMonitor {
     try {
       const pending = await Storage.offlineSync.getPending();
       if (!Array.isArray(pending) || pending.length === 0) {
-        if (showReconnectToast) {
-          Drawers.showStatusToast(true, 'Back Online', 'Internet connection is stable.');
-        }
         return;
       }
 
@@ -2791,8 +2616,8 @@ export class OfflineSyncMonitor {
         }
       }
 
-      if (synced > 0) {
-        Drawers.showStatusToast(true, 'Offline Queue Synced', `Auto-pushed ${synced} queued record(s) to the server.`);
+      if (synced > 0 && typeof Notifications.success === 'function') {
+        Notifications.success(`Auto-pushed ${synced} queued record(s) to the server.`);
       }
     } finally {
       this.isFlushing = false;
@@ -3066,58 +2891,6 @@ export const Drawers = {
     }
   },
   // END - syncDownloadCardState
-
-  // START - showStatusToast: Bottom-right auto-hiding Flowbite toast (if success -> emerald, else -> rose error)
-  showStatusToast(isSuccess, title, message) {
-    const existing = document.getElementById('cho-nip-status-toast');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.id = 'cho-nip-status-toast';
-    toast.setAttribute('role', 'alert');
-
-    if (isSuccess) {
-      toast.className = 'fixed bottom-5 right-5 z-50 flex items-center w-full max-w-md p-4 text-slate-700 bg-white border border-emerald-200 rounded-xl shadow-lg transition-all';
-      toast.innerHTML = `
-        <div class="inline-flex items-center justify-center shrink-0 w-9 h-9 text-emerald-600 bg-emerald-50 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-          </svg>
-        </div>
-        <div class="ms-3 text-sm flex-1 min-w-0">
-          <p class="font-bold text-slate-900">${title}</p>
-          <p class="text-slate-600 mt-0.5 text-xs sm:text-sm">${message}</p>
-        </div>
-        <button type="button" id="cho-nip-status-toast-close" aria-label="Close" class="ms-2 text-slate-400 hover:text-slate-700 rounded-lg p-1.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
-        </button>
-      `;
-    } else {
-      toast.className = 'fixed bottom-5 right-5 z-50 flex items-center w-full max-w-md p-4 text-slate-700 bg-white border border-rose-200 rounded-xl shadow-lg transition-all';
-      toast.innerHTML = `
-        <div class="inline-flex items-center justify-center shrink-0 w-9 h-9 text-rose-600 bg-rose-50 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </div>
-        <div class="ms-3 text-sm flex-1 min-w-0">
-          <p class="font-bold text-rose-700">${title}</p>
-          <p class="text-slate-600 mt-0.5 text-xs sm:text-sm break-words">${message}</p>
-        </div>
-        <button type="button" id="cho-nip-status-toast-close" aria-label="Close" class="ms-2 text-slate-400 hover:text-slate-700 rounded-lg p-1.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
-        </button>
-      `;
-    }
-
-    document.body.appendChild(toast);
-    document.getElementById('cho-nip-status-toast-close')?.addEventListener('click', () => toast.remove());
-
-    setTimeout(() => {
-      if (toast.isConnected) toast.remove();
-    }, isSuccess ? 4000 : 6000);
-  },
-  // END - showStatusToast
 
   // START - showResyncToast: Wided top-center news banner globally on NIP pages with Resync & Refresh + emerald Save .xlsx buttons
   showResyncToast(sourceFile) {
