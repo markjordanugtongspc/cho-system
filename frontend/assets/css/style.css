@@ -89,18 +89,27 @@ body {
 html[data-font-size="sm"] {
   font-size: 14px;
 }
+
 html[data-font-size="md"] {
   font-size: 16px;
 }
+
 html[data-font-size="lg"] {
   font-size: 18px;
 }
+
 html[data-font-size="xl"] {
   font-size: 20px;
 }
 
 /* Heading font styling */
-h1, h2, h3, h4, h5, h6, .font-heading {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
   font-family: var(--font-heading);
   letter-spacing: -0.015em;
 }
@@ -110,19 +119,24 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background-color: rgba(15, 59, 130, 0.2);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(15, 59, 130, 0.4);
 }
+
 .dark ::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.15);
 }
+
 .dark ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.3);
 }
@@ -156,15 +170,26 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 /* Smooth badge glow animation */
 @keyframes choPulseSubtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.02); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
 }
+
 .cho-pulse-subtle {
   animation: choPulseSubtle 4s ease-in-out infinite;
 }
 
 /* CHO Exports Print Layout */
 @media print {
+
   aside,
   nav,
   #drawer-exports-config,
@@ -191,8 +216,8 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) thead th[scope="col"],
 html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) tbody tr,
 html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) tbody tr td,
-html[data-cho-hover-zoom="on"] #nip-tally-view-stats > div,
-html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div,
+html[data-cho-hover-zoom="on"] #nip-tally-view-stats>div,
+html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats>div,
 html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap thead th,
 html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr,
 html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr td {
@@ -223,21 +248,21 @@ html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr:hover td {
   font-size: 0.95rem !important;
 }
 
-html[data-cho-hover-zoom="on"] #nip-tally-view-stats > div:hover,
-html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div:hover {
+html[data-cho-hover-zoom="on"] #nip-tally-view-stats>div:hover,
+html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats>div:hover {
   position: relative;
   z-index: 15;
   transform: scale(1.07);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
 }
 
-html[data-cho-hover-zoom="on"] #nip-tally-view-stats > div:hover div,
-html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div:hover div {
+html[data-cho-hover-zoom="on"] #nip-tally-view-stats>div:hover div,
+html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats>div:hover div {
   font-weight: 900 !important;
 }
 
-html[data-cho-hover-zoom="on"] #nip-tally-view-stats > div:hover [id^="nip-tally-view-stat-"],
-html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div:hover [id^="nip-tally-cmp-"] {
+html[data-cho-hover-zoom="on"] #nip-tally-view-stats>div:hover [id^="nip-tally-view-stat-"],
+html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats>div:hover [id^="nip-tally-cmp-"] {
   font-size: 1.45rem !important;
 }
 
@@ -250,8 +275,8 @@ html[data-cho-hover-zoom="on"] #cho-exports-main-container table tbody tr:hover 
 
 html[data-cho-hover-zoom="off"] table thead th[scope="col"]:hover,
 html[data-cho-hover-zoom="off"] table tbody tr:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-stats > div:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-compare-stats > div:hover,
+html[data-cho-hover-zoom="off"] #nip-tally-view-stats>div:hover,
+html[data-cho-hover-zoom="off"] #nip-tally-view-compare-stats>div:hover,
 html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap thead th:hover,
 html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap tbody tr:hover {
   transform: none !important;
@@ -263,6 +288,7 @@ html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap tbody tr:hover {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .cho-no-scrollbar::-webkit-scrollbar {
   display: none;
   width: 0;
@@ -270,23 +296,27 @@ html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap tbody tr:hover {
 }
 
 /* Keep carousel wrapper static; apply hover zoom to individual antigen slides */
-html[data-cho-hover-zoom="on"] #nip-tally-view-stats > div:hover {
+html[data-cho-hover-zoom="on"] #nip-tally-view-stats>div:hover {
   transform: none;
   box-shadow: none;
 }
+
 html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide {
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
+
 html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
   position: relative;
   z-index: 20;
   transform: scale(1.04);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
 }
+
 html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover .nip-tally-slide-total {
   font-size: 1.45rem !important;
   font-weight: 900 !important;
 }
+
 html[data-cho-hover-zoom="off"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
   transform: none !important;
   box-shadow: none !important;

@@ -1,7 +1,7 @@
 /**
  * CHO MARAWI PORTAL - INTERNATIONALIZATION (i18next) MODULE
  * Lightweight ES-module wrapper around i18next using editable JSON locale files.
- * Supported: English (en, default), Maranao (mrw, enabled), Filipino (fil, soon), Cebuano (ceb, soon).
+ * Supported: English (en, default), Maranao (mrw), Filipino (fil), Cebuano (ceb).
  *
  * Architecture: OOP Subchild Pattern with explicit START / END comments.
  */
@@ -11,6 +11,9 @@ import en from '../../locales/en.json';
 import mrw from '../../locales/mrw.json';
 import fil from '../../locales/fil.json';
 import ceb from '../../locales/ceb.json';
+
+// Temporary master toggle: set to `true` (default) to enable i18n, or `false` to disable completely.
+export const I18N_ENABLED = true;
 
 const STORAGE_KEY = 'cho_app_lang';
 const TOAST_COLLAPSED_KEY = 'cho_lang_toast_collapsed';
@@ -358,8 +361,12 @@ class I18nManager {
     this.switcher = new LanguageToastSwitcher(this.engine);
   }
 
-  // START - init: Boots i18next engine, smart text fitter, and floating language toast
+  // START - init: Boots i18next engine, smart text fitter, and floating language toast when I18N_ENABLED is true
   init() {
+    if (!I18N_ENABLED) {
+      document.documentElement.setAttribute('lang', 'en');
+      return;
+    }
     this.engine.init();
     this.fitter.init();
     this.switcher.init();
@@ -369,20 +376,24 @@ class I18nManager {
   // END - init
 
   t(key, options) {
+    if (!I18N_ENABLED) return options?.defaultValue ?? key;
     return this.engine.t(key, options);
   }
 
   setLanguage(code) {
+    if (!I18N_ENABLED) return false;
     const ok = this.engine.setLanguage(code);
     if (ok) this.fitter.fitAll();
     return ok;
   }
 
   getLanguage() {
+    if (!I18N_ENABLED) return 'en';
     return this.engine.getLanguage();
   }
 
   applyTranslations(root) {
+    if (!I18N_ENABLED) return;
     this.engine.applyTranslations(root);
     this.fitter.fitAll(root);
   }
