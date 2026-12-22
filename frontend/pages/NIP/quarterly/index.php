@@ -14,15 +14,15 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-quarterly-main-container" class="p-4 sm:ml-72 transition-all space-y-6">
+<div id="cho-nip-quarterly-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
-    <div id="cho-nip-quarterly-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <div id="cho-nip-quarterly-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
         <div id="cho-nip-quarterly-header-title-wrap">
-            <h1 id="cho-nip-quarterly-title" data-i18n="nip.quarterly.title" class="text-2xl sm:text-3xl font-black font-heading tracking-tight text-cho-blue-900">
+            <h1 id="cho-nip-quarterly-title" data-i18n="nip.quarterly.title" class="text-[21px] leading-tight sm:text-3xl font-black font-heading tracking-tight text-[#0b2a5b] dark:text-sky-300 sm:text-cho-blue-900">
                 Quarterly Barangay Tally &amp; Reports
             </h1>
-            <p id="cho-nip-quarterly-subtitle" data-i18n="nip.quarterly.subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            <p id="cho-nip-quarterly-subtitle" data-i18n="nip.quarterly.subtitle" class="text-[11.5px] sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 Monthly tallies &amp; auto-calculated NIP reports.
             </p>
         </div>
@@ -31,7 +31,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     id="cho-nip-q-btn-encode"
                     data-cho-drawer-target="drawer-nip-tally-encode"
                     aria-controls="drawer-nip-tally-encode"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#0c2854] hover:bg-[#091e40] sm:bg-cho-blue-900 sm:hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-full sm:rounded-xl shadow-xs transition-colors cursor-pointer cho-pressable">
                 <svg id="cho-nip-q-btn-encode-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -40,77 +40,77 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
     </div>
 
-    <!-- COMPACT SUMMARY STATS (Mirrors NIP Population #cho-nip-pop-stats-grid) -->
-    <div id="cho-nip-q-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- COMPACT SUMMARY STATS -->
+    <div id="cho-nip-q-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
         <!-- Card 1: Active Month / Barangays -->
-        <div id="cho-nip-q-stat-card1" class="group relative overflow-hidden rounded-none p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-q-stat-card1" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img id="cho-nip-q-stat-card1-img" loading="lazy" decoding="async" src="<?= asset('images/nip/nip1.webp') ?>" alt="Active Month"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
             <div id="cho-nip-q-stat-card1-body" class="relative z-10">
                 <div id="cho-nip-q-stat-card1-top" class="flex items-center justify-between">
-                    <span id="cho-nip-q-stat-card1-label" data-i18n="nip.quarterly.activeMonth" class="text-[11px] font-bold uppercase tracking-wider text-white/90">Active Month</span>
-                    <span id="cho-nip-q-stat-card1-num" class="text-xs font-black tracking-widest text-white/60">01</span>
+                    <span id="cho-nip-q-stat-card1-label" data-i18n="nip.quarterly.activeMonth" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Active Month</span>
+                    <span id="cho-nip-q-stat-card1-num" class="hidden sm:inline text-xs font-black tracking-widest text-white/60">01</span>
                 </div>
-                <div id="cho-nip-q-stat-brgys-val" class="font-money text-2xl sm:text-3xl font-black text-white tracking-tight mt-1 uppercase">JANUARY</div>
-                <div id="cho-nip-q-stat-card1-divider" class="w-full border-t border-white/20 my-2.5"></div>
+                <div id="cho-nip-q-stat-brgys-val" class="font-money text-[21px] leading-tight sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1 uppercase truncate">JANUARY</div>
+                <div id="cho-nip-q-stat-card1-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card1-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card1-sub" class="text-[11px] font-medium text-white/80">74 Barangays &bull; 8 Catchments</span>
-                    <span id="cho-nip-q-stat-card1-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white">✓ Monthly Fetch</span>
+                    <span id="cho-nip-q-stat-card1-sub" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">74 Barangays &bull; 8 Catchments</span>
+                    <span id="cho-nip-q-stat-card1-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white">✓ Monthly Fetch</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 2: Active Catchment Scope -->
-        <div id="cho-nip-q-stat-card2" class="group relative overflow-hidden rounded-none p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-q-stat-card2" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img id="cho-nip-q-stat-card2-img" loading="lazy" decoding="async" src="<?= asset('images/nip/nip2.webp') ?>" alt="Active Catchment"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
             <div id="cho-nip-q-stat-card2-body" class="relative z-10">
                 <div id="cho-nip-q-stat-card2-top" class="flex items-center justify-between">
-                    <span id="cho-nip-q-stat-card2-label" data-i18n="nip.quarterly.catchmentScope" class="text-[11px] font-bold uppercase tracking-wider text-white/90">Catchment Scope</span>
-                    <span id="cho-nip-q-stat-card2-num" class="text-xs font-black tracking-widest text-white/60">02</span>
+                    <span id="cho-nip-q-stat-card2-label" data-i18n="nip.quarterly.catchmentScope" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Catchment Scope</span>
+                    <span id="cho-nip-q-stat-card2-num" class="hidden sm:inline text-xs font-black tracking-widest text-white/60">02</span>
                 </div>
-                <div id="cho-nip-q-stat-catchment-val" class="font-money text-2xl sm:text-3xl font-black text-white tracking-tight mt-1 truncate">All (8 CHO)</div>
-                <div id="cho-nip-q-stat-card2-divider" class="w-full border-t border-white/20 my-2.5"></div>
+                <div id="cho-nip-q-stat-catchment-val" class="font-money text-[21px] leading-tight sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1 truncate">All (8 CHO)</div>
+                <div id="cho-nip-q-stat-card2-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card2-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card2-sub" class="text-[11px] font-medium text-white/80">Target: -</span>
-                    <span id="cho-nip-q-stat-card2-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white">📍 Catchment Filter</span>
+                    <span id="cho-nip-q-stat-card2-sub" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Target: -</span>
+                    <span id="cho-nip-q-stat-card2-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white">📍 Catchment Filter</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 3: All Ages Local Pop (Populated on Row Hover) -->
-        <div id="cho-nip-q-stat-card3" class="group relative overflow-hidden rounded-none p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-q-stat-card3" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img id="cho-nip-q-stat-card3-img" loading="lazy" decoding="async" src="<?= asset('images/nip/nip3.webp') ?>" alt="All Ages Local Pop"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
             <div id="cho-nip-q-stat-card3-body" class="relative z-10">
                 <div id="cho-nip-q-stat-card3-top" class="flex items-center justify-between">
-                    <span id="cho-nip-q-stat-card3-label" data-i18n="nip.quarterly.allAgesLocalPop" class="text-[11px] font-bold uppercase tracking-wider text-white/90">All Ages Local Pop</span>
-                    <span id="cho-nip-q-stat-card3-num" class="text-xs font-black tracking-widest text-white/60">03</span>
+                    <span id="cho-nip-q-stat-card3-label" data-i18n="nip.quarterly.allAgesLocalPop" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">All Ages Local Pop</span>
+                    <span id="cho-nip-q-stat-card3-num" class="hidden sm:inline text-xs font-black tracking-widest text-white/60">03</span>
                 </div>
-                <div id="cho-nip-q-stat-fic-val" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">&mdash;</div>
-                <div id="cho-nip-q-stat-card3-divider" class="w-full border-t border-white/20 my-2.5"></div>
+                <div id="cho-nip-q-stat-fic-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
+                <div id="cho-nip-q-stat-card3-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card3-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card3-sub" data-i18n="nip.common.hoverRow" class="text-[11px] font-medium text-white/80 truncate">Hover a barangay row</span>
-                    <span id="cho-nip-q-stat-card3-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👥 Local Pop</span>
+                    <span id="cho-nip-q-stat-card3-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Hover a barangay row</span>
+                    <span id="cho-nip-q-stat-card3-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👥 Local Pop</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 4: Under 1 Local Pop (Populated on Row Hover) -->
-        <div id="cho-nip-q-stat-card4" class="group relative overflow-hidden rounded-none p-5 bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-q-stat-card4" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img id="cho-nip-q-stat-card4-img" loading="lazy" decoding="async" src="<?= asset('images/nip/nip4.webp') ?>" alt="Under 1 Local Pop"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
             <div id="cho-nip-q-stat-card4-body" class="relative z-10">
                 <div id="cho-nip-q-stat-card4-top" class="flex items-center justify-between">
-                    <span id="cho-nip-q-stat-card4-label" data-i18n="nip.quarterly.under1LocalPop" class="text-[11px] font-bold uppercase tracking-wider text-white/90">Under 1 Local Pop</span>
-                    <span id="cho-nip-q-stat-card4-num" class="text-xs font-black tracking-widest text-white/60">04</span>
+                    <span id="cho-nip-q-stat-card4-label" data-i18n="nip.quarterly.under1LocalPop" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Under 1 Local Pop</span>
+                    <span id="cho-nip-q-stat-card4-num" class="hidden sm:inline text-xs font-black tracking-widest text-white/60">04</span>
                 </div>
-                <div id="cho-nip-q-stat-cov-val" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">&mdash;</div>
-                <div id="cho-nip-q-stat-card4-divider" class="w-full border-t border-white/20 my-2.5"></div>
+                <div id="cho-nip-q-stat-cov-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
+                <div id="cho-nip-q-stat-card4-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card4-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card4-sub" data-i18n="nip.common.hoverRow" class="text-[11px] font-medium text-white/80 truncate">Hover a barangay row</span>
-                    <span id="cho-nip-q-stat-card4-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👶 Under 1</span>
+                    <span id="cho-nip-q-stat-card4-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Hover a barangay row</span>
+                    <span id="cho-nip-q-stat-card4-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👶 Under 1</span>
                 </div>
             </div>
         </div>
@@ -118,7 +118,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- YEAR & VIEW SWITCHER -->
-    <div id="cho-nip-q-switcher-bar" class="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-xs flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+    <div id="cho-nip-q-switcher-bar" class="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl p-3 sm:p-3.5 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 sm:gap-3">
         <!-- Year Selector (Quarter pills removed from header — Monthly & Year drive default view) -->
         <div id="cho-nip-q-year-wrap" class="flex flex-wrap items-center gap-2">
             <label for="cho-nip-q-year-filter" data-i18n="nip.quarterly.yearLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Year:</label>
@@ -135,7 +135,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- View Mode Tabs -->
-        <div id="cho-nip-q-view-tabs" class="flex flex-wrap items-center gap-1.5 overflow-x-auto">
+        <div id="cho-nip-q-view-tabs" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto cho-no-scrollbar pb-0.5 sm:pb-0">
             <button type="button" id="cho-nip-q-btn-tab-monthly" data-nip-tab-btn="monthly" data-i18n="nip.quarterly.tabMonthly" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">1. Monthly Tally Input</button>
             <button type="button" id="cho-nip-q-btn-tab-top" data-nip-tab-btn="top" data-i18n="nip.quarterly.tabTop" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all cursor-pointer whitespace-nowrap">2. Quarterly TOP</button>
             <button type="button" id="cho-nip-q-btn-tab-annual" data-nip-tab-btn="annual" data-i18n="nip.quarterly.tabAnnual" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all cursor-pointer whitespace-nowrap">3. Annual (Jan&ndash;Dec)</button>
@@ -144,7 +144,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- TABLE CARD -->
-    <div id="cho-nip-quarterly-table-card" class="relative bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
+    <div id="cho-nip-quarterly-table-card" class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-hidden">
 
         <!-- Toolbar: Search + Month + Catchment + Antigen Filters -->
         <div id="cho-nip-q-toolbar" class="p-4 border-b border-slate-200/90 bg-white flex flex-col xl:flex-row xl:items-center gap-3">
@@ -182,7 +182,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Infinite Scroll Table -->
-        <div id="cho-nip-quarterly-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[62vh] bg-white">
+        <div id="cho-nip-quarterly-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
             <table id="cho-nip-quarterly-table" class="w-full text-sm text-center text-slate-600">
                 <thead id="cho-nip-quarterly-thead" class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800"></thead>
                 <tbody id="cho-nip-quarterly-tbody"></tbody>
@@ -202,7 +202,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- RIGHT DRAWER: VIEW BARANGAY ANTIGEN TALLY DETAILS (#drawer-nip-tally-view) -->
 <div id="drawer-nip-tally-view"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[540px] md:w-[600px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[540px] md:w-[600px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-tally-view-label"
      aria-hidden="true">
@@ -363,7 +363,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <span>Antigen Breakdown</span>
                 <span id="nip-tally-view-antigen-count" class="text-sky-200 font-semibold">0 antigens</span>
             </div>
-            <div class="overflow-x-auto max-h-[52vh] overflow-y-auto bg-white">
+            <div class="overflow-x-auto max-h-[50dvh] sm:max-h-[52dvh] overflow-y-auto bg-white">
                 <table class="w-full text-xs text-center border-collapse">
                     <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-bold sticky top-0 border-b border-slate-200">
                         <tr>
@@ -397,7 +397,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- RIGHT DRAWER: ENCODE MONTHLY BARANGAY TALLY (#drawer-nip-tally-encode) -->
 <div id="drawer-nip-tally-encode"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-all duration-300 translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[600px] md:w-[680px] lg:w-[740px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-all duration-300 translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[600px] md:w-[680px] lg:w-[740px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-tally-label"
      aria-hidden="true">
@@ -593,7 +593,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div id="nip-tally-col-pct" class="col-span-2 text-right">%</div>
             </div>
 
-            <div id="nip-tally-antigens-list" class="space-y-2 max-h-[44vh] overflow-y-auto pr-1"></div>
+            <div id="nip-tally-antigens-list" class="space-y-2 max-h-[42dvh] sm:max-h-[44dvh] overflow-y-auto pr-1"></div>
 
             <button type="submit"
                     id="nip-tally-submit-btn"

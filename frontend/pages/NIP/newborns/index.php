@@ -14,15 +14,15 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-population-main-container2" class="p-4 sm:ml-72 transition-all space-y-6">
+<div id="cho-nip-population-main-container2" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
-    <div id="cho-nip-population-header2" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <div id="cho-nip-population-header2" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
         <div>
-            <h1 id="cho-nip-population-title2" class="text-lg sm:text-2xl font-black font-heading tracking-tight text-cho-blue-900">
+            <h1 id="cho-nip-population-title2" class="text-[17px] leading-snug sm:text-2xl font-black font-heading tracking-tight text-[#0b2a5b] dark:text-sky-300 sm:text-cho-blue-900">
                 TARGET CLIENT LIST FOR CHILD HEALTH CARE NEWBORN AND INFANTS AGE 0-12 MONTHS OLD
             </h1>
-            <p id="cho-nip-population-subtitle2" data-i18n="nip.newborns.subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            <p id="cho-nip-population-subtitle2" data-i18n="nip.newborns.subtitle" class="text-[11.5px] sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 Child Health Care &bull; Newborn &amp; Infants (0&ndash;12 Months) Client Registry
             </p>
         </div>
@@ -32,7 +32,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-pop-add2"
                     data-drawer-placement="right"
                     aria-controls="drawer-nip-pop-add2"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#0c2854] hover:bg-[#091e40] sm:bg-cho-blue-900 sm:hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-full sm:rounded-xl shadow-xs transition-colors cursor-pointer cho-pressable">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -41,43 +41,43 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
     </div>
 
-    <!-- COMPACT SUMMARY STATS (Copied from NIP Dashboard #cho-nip-stats-grid) -->
-    <div id="cho-nip-pop-stats-grid2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- COMPACT SUMMARY STATS -->
+    <div id="cho-nip-pop-stats-grid2" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
-        <!-- Card 1: Barangay Records (Blue Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-records2" class="group relative overflow-hidden rounded-none p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <!-- Card 1: Fully Completed -->
+        <div id="cho-nip-pop-stat-records2" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip1.webp') ?>"
                  alt="Barangays Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 511.117 511.117" aria-hidden="true">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 511.117 511.117" aria-hidden="true">
                 <g transform="translate(1 1)">
                     <path d="M507.469,64.324L444.793,1.648c-3.531-3.531-8.828-3.531-12.359,0c-3.531,3.531-3.531,8.828,0,12.359l6.179,6.179l-56.938,56.938l-31.338-31.338c-3.531-3.531-8.828-3.531-12.359,0l-24.717,24.717c-1.766,1.766-2.648,3.531-2.648,6.179c0,2.648,0.883,4.414,2.648,6.179l6.647,6.595l-49.902,49.902l-118.29,118.29c-18.354,19.152-20.112,48.402-5.282,68.841L127,345.924c-0.934,0.934-1.613,1.872-2.053,2.936l-24.43,24.43c-7.685,7.685-9.282,18.685-4.803,27.754L1.648,495.11c-3.531,3.531-3.531,8.828,0,12.359c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,4.414-0.883,6.179-2.648l93.421-93.421c3.938,2.707,8.664,4.262,13.393,4.262c7.062,0,12.359-2.648,16.772-7.945l26.483-26.483c0.934-0.934,1.613-1.872,2.053-2.936l17.283-17.283c8.671,6.407,19.113,9.626,30.098,9.626c14.124,0,27.366-5.297,37.959-15.89l118.29-118.29l50.293-50.293l6.203,6.155c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,5.297-2.648l24.717-24.717c1.766-1.766,2.648-3.531,2.648-6.179c0-2.648-0.883-4.414-2.648-6.179l-31.338-31.338l56.938-56.938l7.062,7.062c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,6.179-2.648C511,73.152,511,67.855,507.469,64.324z M288.545,145.538l44.138-43.255l12.8,12.8l-43.697,43.697L288.545,145.538z M313.262,170.255l43.697-43.697l24.717,24.717l-43.697,43.697L313.262,170.255z M157.897,338.862l12.359,12.359l-12.359,12.359l-12.359-12.359L157.897,338.862z M125.234,398.007c-1.766,2.648-6.179,2.648-8.828,0l-3.531-3.531c-2.648-1.766-2.648-6.179,0-8.828l20.303-20.303l12.359,12.359L125.234,398.007z M238.228,344.159c-6.179,7.062-15.007,10.593-24.717,10.593c-8.828,0-17.655-3.531-24.717-10.593l-24.717-24.717c-14.124-13.241-14.124-35.31,0-49.434l24.717-24.717l24.717,24.717c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,5.297-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-24.717-24.717l18.979-18.979l25.159,25.159c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-25.159-25.159l18.538-18.538l25.159,25.159c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,4.414-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-25.159-25.159l12.8-12.8l19.421,19.421l37.076,37.076l17.655,17.655L238.228,344.159z M363.579,220.572l-12.359-12.359l43.697-43.697l12.8,12.8L363.579,220.572z M432.434,176.435l-6.178-6.178c0,0,0-0.001-0.001-0.001l-24.716-24.716c0,0-0.001-0.001-0.001-0.001l-37.076-37.076c0,0-0.001,0-0.001-0.001l-31.778-31.779l12.359-12.359l30.897,30.897l37.959,37.959l30.897,30.897L432.434,176.435z M419.193,113.759l-24.717-24.717l56.497-55.614l24.717,24.717L419.193,113.759z"/>
                 </g>
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span data-i18n="nip.newborns.fullyCompleted" class="text-[11px] font-bold uppercase tracking-wider text-white/90">Fully Completed</span>
-                    <span class="text-xs font-black tracking-widest text-white/60">01</span>
+                    <span data-i18n="nip.newborns.fullyCompleted" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Fully Completed</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60">01</span>
                 </div>
-                <div id="cho-nip-pop-stat-records-val2" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-20"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-records-val2" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-16 sm:w-20"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">100% All Doses Injected</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>✓</span> Fully Immunized</span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">100% All Doses Injected</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>✓</span> Fully Immunized</span>
                 </div>
             </div>
         </div>
 
-        <!-- Card 2: City Total Pop 2024 - C4 (Orange Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-total2" class="group relative overflow-hidden rounded-none p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <!-- Card 2: Total Male Infants -->
+        <div id="cho-nip-pop-stat-total2" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip2.webp') ?>"
                  alt="City Total Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                 <path d="M19 5l-5.4 5.4" />
                 <path d="M19 5h-5" />
@@ -85,68 +85,68 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span data-i18n="nip.newborns.totalMaleInfants" class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Male Infants</span>
-                    <span class="text-xs font-black tracking-widest text-white/60">02</span>
+                    <span data-i18n="nip.newborns.totalMaleInfants" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Total Male Infants</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60">02</span>
                 </div>
-                <div id="cho-nip-pop-stat-total-val2" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-28"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-total-val2" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-16 sm:w-28"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">Male Gender Total</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>♂</span> Male Cohort</span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Male Gender Total</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>♂</span> Male Cohort</span>
                 </div>
             </div>
         </div>
 
-        <!-- Card 3: Household Population Estimates 2024 - D4 (Emerald Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-households2" class="group relative overflow-hidden rounded-none p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <!-- Card 3: Total Female Infants -->
+        <div id="cho-nip-pop-stat-households2" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip3.webp') ?>"
                  alt="Household Population Estimates"
-                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-2 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="hidden sm:block absolute right-2 bottom-2 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                 <path d="M12 14v7" />
                 <path d="M9 18h6" />
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span data-i18n="nip.newborns.totalFemaleInfants" class="text-[11px] font-bold uppercase tracking-wider text-white/90 truncate pr-2">Total Female Infants</span>
-                    <span class="text-xs font-black tracking-widest text-white/60 shrink-0">03</span>
+                    <span data-i18n="nip.newborns.totalFemaleInfants" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Total Female Infants</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60 shrink-0">03</span>
                 </div>
-                <div id="cho-nip-pop-stat-households-val2" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-28"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-households-val2" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-16 sm:w-28"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">Female Gender Total</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>♀</span> Female Cohort</span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Female Gender Total</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>♀</span> Female Cohort</span>
                 </div>
             </div>
         </div>
 
-        <!-- Card 4: Number of Households Estimates 2024 - E4 (Crimson Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-target2" class="group relative overflow-hidden rounded-none p-5 bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <!-- Card 4: Not Yet Completed -->
+        <div id="cho-nip-pop-stat-target2" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip4.webp') ?>"
                  alt="Number of Households Estimates 2024"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 9L9.50038 19.5C8.11966 20.8807 5.88109 20.8807 4.50038 19.5C3.11967 18.1193 3.11967 15.8807 4.50038 14.5L15 4M14.0004 3L21.0004 10M7 12H17" />
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span data-i18n="nip.newborns.notYetCompleted" class="text-[11px] font-bold uppercase tracking-wider text-white/90 truncate pr-2">Not Yet Completed</span>
-                    <span class="text-xs font-black tracking-widest text-white/60 shrink-0">04</span>
+                    <span data-i18n="nip.newborns.notYetCompleted" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Not Yet Completed</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60 shrink-0">04</span>
                 </div>
-                <div id="cho-nip-pop-stat-target-val2" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-24"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-target-val2" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-16 sm:w-24"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">Pending ≥1 Dose</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>⏳</span> <span data-i18n="nip.newborns.needsFollowUp">Needs Follow-up</span></span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Pending ≥1 Dose</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>⏳</span> <span data-i18n="nip.newborns.needsFollowUp">Needs Follow-up</span></span>
                 </div>
             </div>
         </div>
@@ -156,7 +156,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <!-- FLOWBITE TABLE CARD: Striped Columns + Hover State + Sortable Head + Wided Search + Filter + Infinite Scroll -->
     <div id="cho-nip-population-table-card2"
          data-sheets-base-url="<?= e(url('/SHEETS/')) ?>"
-         class="relative bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-visible">
+         class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-visible">
 
         <!-- Table Toolbar: Wided Search + Table Filter + Database Status -->
         <div id="cho-nip-pop-toolbar2" class="p-4 border-b border-slate-200/90 bg-white rounded-t-xl flex flex-col lg:flex-row lg:items-center gap-3">
@@ -424,7 +424,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-pop-scroll-container2" class="relative overflow-x-auto overflow-y-auto max-h-[62vh] bg-white">
+        <div id="cho-nip-pop-scroll-container2" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
             <table id="cho-nip-pop-table2" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -1128,7 +1128,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-add2"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-add-label2"
      aria-hidden="true">
@@ -1593,7 +1593,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-edit2"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-edit-label2"
      aria-hidden="true">
@@ -2093,7 +2093,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-tcl-infant2"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[500px] md:w-[540px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[500px] md:w-[540px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="tcl-drawer-child-name2"
      aria-hidden="true">

@@ -14,13 +14,13 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-population-main-container" data-pop-scope="regional" class="p-4 sm:ml-72 transition-all space-y-6">
+<div id="cho-nip-population-main-container" data-pop-scope="regional" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
-    <div id="cho-nip-population-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <div id="cho-nip-population-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
         <div>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <h1 id="cho-nip-population-title" data-i18n="nip.population.regionTitle" class="text-2xl sm:text-3xl font-black font-heading tracking-tight text-cho-blue-900">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <h1 id="cho-nip-population-title" data-i18n="nip.population.regionTitle" class="text-[21px] leading-tight sm:text-3xl font-black font-heading tracking-tight text-[#0b2a5b] dark:text-sky-300 sm:text-cho-blue-900">
                     Marawi Regional Population
                 </h1>
                 <button type="button"
@@ -50,7 +50,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-pop-add"
                     data-drawer-placement="right"
                     aria-controls="drawer-nip-pop-add"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#0c2854] hover:bg-[#091e40] sm:bg-cho-blue-900 sm:hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-full sm:rounded-xl shadow-xs transition-colors cursor-pointer cho-pressable">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -59,105 +59,105 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
     </div>
 
-    <!-- COMPACT SUMMARY STATS (Copied from NIP Dashboard #cho-nip-stats-grid) -->
-    <div id="cho-nip-pop-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- COMPACT SUMMARY STATS -->
+    <div id="cho-nip-pop-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
         <!-- Card 1: Barangay Records (Blue Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-records" class="group relative overflow-hidden rounded-none p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-records" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip1.webp') ?>"
                  alt="Barangays Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-white/90">Barangay Records</span>
-                    <span class="text-xs font-black tracking-widest text-white/60">01</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">Barangay Records</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60">01</span>
                 </div>
-                <div id="cho-nip-pop-stat-records-val" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-20"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-records-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-16 sm:w-20"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">Marawi City Census</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>↑</span> Active Registry</span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Marawi City Census</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>↑</span> Active Registry</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 2: City Total Pop - C4 (Orange Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-total" class="group relative overflow-hidden rounded-none p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-total" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip2.webp') ?>"
                  alt="City Total Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-white/90">City Total Pop</span>
-                    <span class="text-xs font-black tracking-widest text-white/60">02</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate">City Total Pop</span>
+                    <span class="hidden sm:inline text-xs font-black tracking-widest text-white/60">02</span>
                 </div>
-                <div id="cho-nip-pop-stat-total-val" class="font-money text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1.5"><div class="h-8 bg-white/30 rounded-md w-28"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-total-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1.5"><div class="h-7 sm:h-8 bg-white/30 rounded-md w-20 sm:w-28"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2.5"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[11px] font-medium text-white/80">PSA Master Census</span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>👥</span> Master Pop</span>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">PSA Master Census</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white"><span>👥</span> Master Pop</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 3: Eligible Pop (Local Barangays) (Emerald Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-regional-records" class="group relative overflow-hidden rounded-none p-4 self-end bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-regional-records" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip3.webp') ?>"
                  alt="Regional Total Barangays"
-                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-3 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="hidden sm:block absolute right-2 bottom-3 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
                 <path d="m12.75 20.66 6.184-7.098c2.677-2.884 2.559-6.506.754-8.705-.898-1.095-2.206-1.816-3.72-1.855-1.293-.034-2.652.43-3.963 1.442-1.315-1.012-2.678-1.476-3.973-1.442-1.515.04-2.825.76-3.724 1.855-1.806 2.201-1.915 5.823.772 8.706l6.183 7.097c.19.216.46.34.743.34a.985.985 0 0 0 .743-.34Z"/>
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate pr-2">Regional Total Barangays</span>
-                    <span class="text-[11px] font-black tracking-widest text-white/60 shrink-0">03</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Regional Total Barangays</span>
+                    <span class="hidden sm:inline text-[11px] font-black tracking-widest text-white/60 shrink-0">03</span>
                 </div>
-                <div id="cho-nip-pop-stat-regional-records-val" class="font-money text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1"><div class="h-7 bg-white/30 rounded-md w-24"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-regional-records-val" class="font-money text-[24px] leading-none sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1"><div class="h-7 bg-white/30 rounded-md w-16 sm:w-24"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[10px] font-medium text-white/80">Local Eligible Barangays</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>✓</span> Local</span>
+                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate">Local Eligible Barangays</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>✓</span> Local</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 4: Eligible Pop (Local Total) (Crimson Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-regional-total" class="group relative overflow-hidden rounded-none p-4 self-end bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-regional-total" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip4.webp') ?>"
                  alt="Regional City Total Pop"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate pr-2">Regional City Total Pop</span>
-                    <span class="text-[11px] font-black tracking-widest text-white/60 shrink-0">04</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Regional City Total Pop</span>
+                    <span class="hidden sm:inline text-[11px] font-black tracking-widest text-white/60 shrink-0">04</span>
                 </div>
-                <div id="cho-nip-pop-stat-regional-total-val" class="font-money text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
-                    <div role="status" class="animate-pulse py-1"><div class="h-7 bg-white/30 rounded-md w-24"></div><span class="sr-only">Loading...</span></div>
+                <div id="cho-nip-pop-stat-regional-total-val" class="font-money text-[24px] leading-none sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1">
+                    <div role="status" class="animate-pulse py-1"><div class="h-7 bg-white/30 rounded-md w-20 sm:w-24"></div><span class="sr-only">Loading...</span></div>
                 </div>
-                <div class="w-full border-t border-white/20 my-2"></div>
+                <div class="w-full border-t border-white/25 sm:border-white/20 my-2"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[10px] font-medium text-white/80">Local Eligible Pop</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>📊</span> Local</span>
+                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate">Local Eligible Pop</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>📊</span> Local</span>
                 </div>
             </div>
         </div>
@@ -167,7 +167,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <!-- FLOWBITE TABLE CARD: Striped Columns + Hover State + Sortable Head + Wided Search + Filter + Infinite Scroll -->
     <div id="cho-nip-population-table-card"
          data-sheets-base-url="<?= e(url('/SHEETS/')) ?>"
-         class="relative bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
+         class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-hidden">
 
         
         <div class="px-4 pt-3 pb-0 flex items-center gap-2">
@@ -388,7 +388,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-pop-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[62vh] bg-white">
+        <div id="cho-nip-pop-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
             <table id="cho-nip-pop-table" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -499,7 +499,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- UNDER 1 (BABIES) Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-under1-scroll-container" class="hidden relative overflow-x-auto overflow-y-auto max-h-[62vh] bg-white">
+        <div id="cho-nip-under1-scroll-container" class="hidden relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
             <table id="cho-nip-under1-table" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -623,7 +623,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-view"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-view-label"
      aria-hidden="true">
@@ -806,7 +806,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-add"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-add-label"
      aria-hidden="true">
@@ -995,7 +995,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-edit"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-edit-label"
      aria-hidden="true">
