@@ -179,10 +179,33 @@ function copyStaticAssetsPlugin() {
   };
 }
 
+/**
+ * Sets immutable cache headers on versioned static assets served by Vite dev server
+ * (`?v=<filemtime>` emitted by `asset()` in backend/helpers.php).
+ */
+function staticAssetCachePlugin() {
+  return {
+    name: 'cho-static-asset-cache',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = req.url || '';
+        if (/^\/frontend\/assets\/(images|icons|sounds)\//.test(url) && /[?&]v=/.test(url)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+        next();
+      });
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
+  optimizeDeps: {
+    include: ['flowbite', 'i18next']
+  },
   plugins: [
     tailwindcss(),
+    staticAssetCachePlugin(),
     hotFilePlugin(),
     phpDevServerPlugin(),
     phpFullReloadPlugin(),
@@ -193,8 +216,11 @@ export default defineConfig({
     port: 5180, // distinct custom port avoiding 5173
     strictPort: false,
     cors: true,
+    warmup: {
+      clientFiles: ['./frontend/assets/css/style.css', './frontend/assets/js/main.js']
+    },
     proxy: {
-      // Proxy PHP pages, API routes, and static media to the PHP dev server; keep Vite HMR/modules local
+      // Proxy PHP pages, API routes, and root media to the PHP dev server; keep Vite HMR/modules and frontend/assets local
       '/': {
         target: PHP_ORIGIN,
         changeOrigin: false,
@@ -202,7 +228,7 @@ export default defineConfig({
         bypass(req) {
           const url = req.url || '';
           if (
-            /^\/(@vite|@fs|@id|__vite_ping|node_modules\/|frontend\/assets\/(js|css|locales)\/)/.test(url) ||
+            /^\/(@vite|@fs|@id|__vite_ping|node_modules\/|frontend\/assets\/)/.test(url) ||
             /[?&](import|raw|url|inline|worker|sharedworker)(?:[=&]|$)/.test(url)
           ) {
             return url;
