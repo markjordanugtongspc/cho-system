@@ -777,8 +777,10 @@ export class MarawiPopulationTable extends BaseExcelTable {
 
     const filterBadge = document.getElementById('cho-nip-pop-filter-badge');
     if (filterBadge) {
-      filterBadge.textContent = hasFilter ? '1' : '';
-      filterBadge.classList.toggle('hidden', !hasFilter);
+      const showMobileBadge = hasFilter && window.innerWidth < 640;
+      filterBadge.textContent = showMobileBadge ? '1' : '';
+      filterBadge.classList.toggle('hidden', !showMobileBadge);
+      filterBadge.classList.toggle('inline-flex', showMobileBadge);
     }
 
     const chipsEl = document.getElementById('cho-nip-pop-active-chips');

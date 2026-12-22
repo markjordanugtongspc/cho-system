@@ -259,8 +259,14 @@ export class FlowbiteSelectDropdown {
       this.closeAll(menu);
       if (isHidden) {
         syncMenu();
-        menu.classList.remove('hidden');
+        menu.classList.remove('hidden', 'left-auto', 'right-0');
+        menu.classList.add('left-0');
         button.setAttribute('aria-expanded', 'true');
+        const rect = menu.getBoundingClientRect();
+        if (rect.right > window.innerWidth - 12) {
+          menu.classList.remove('left-0');
+          menu.classList.add('left-auto', 'right-0');
+        }
       } else {
         menu.classList.add('hidden');
         button.setAttribute('aria-expanded', 'false');

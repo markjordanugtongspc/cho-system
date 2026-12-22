@@ -91,7 +91,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div id="cho-nip-q-stat-fic-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
                 <div id="cho-nip-q-stat-card3-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card3-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card3-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline">Hover a barangay row</span></span>
+                    <span id="cho-nip-q-stat-card3-sub" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline" data-i18n="nip.common.hoverRow">Hover a barangay row</span></span>
                     <span id="cho-nip-q-stat-card3-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👥 Local Pop</span>
                 </div>
             </div>
@@ -109,7 +109,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div id="cho-nip-q-stat-cov-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
                 <div id="cho-nip-q-stat-card4-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card4-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card4-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline">Hover a barangay row</span></span>
+                    <span id="cho-nip-q-stat-card4-sub" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline" data-i18n="nip.common.hoverRow">Hover a barangay row</span></span>
                     <span id="cho-nip-q-stat-card4-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👶 Under 1</span>
                 </div>
             </div>

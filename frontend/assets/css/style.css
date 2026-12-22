@@ -234,6 +234,14 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   padding-bottom: 0;
 }
 
+/* Suppress duplicate native clear icon when paired with a custom clear button */
+#cho-nip-pop-mobile-brgy-search::-webkit-search-cancel-button,
+#cho-nip-pop-mobile-brgy-search2::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .cho-mobile-sheet-backdrop {
   transition: opacity 200ms var(--cho-ease-out);
 }

@@ -566,10 +566,11 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     const elU1Sub = document.getElementById('cho-nip-q-stat-card4-sub');
 
     if (!brgyName) {
+      const resetHint = '<span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline" data-i18n="nip.common.hoverRow">Hover a barangay row</span>';
       if (elAllVal) elAllVal.textContent = '—';
-      if (elAllSub) elAllSub.textContent = window.innerWidth < 640 ? 'Tap a barangay row' : 'Hover a barangay row';
+      if (elAllSub) elAllSub.innerHTML = resetHint;
       if (elU1Val) elU1Val.textContent = '—';
-      if (elU1Sub) elU1Sub.textContent = window.innerWidth < 640 ? 'Tap a barangay row' : 'Hover a barangay row';
+      if (elU1Sub) elU1Sub.innerHTML = resetHint;
       return;
     }
 
