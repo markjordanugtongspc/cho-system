@@ -512,13 +512,21 @@ class ChartSlidebarAnimator {
       this.expandBtn.setAttribute('aria-label', expanded ? 'Switch back to 2x1 grid view' : 'Enlarge chart to full-width view');
       this.expandBtn.setAttribute('title', expanded ? 'Back to 2x1 Grid' : 'Enlarge Chart');
       this.expandBtn.classList.toggle('bg-white', !expanded);
+      this.expandBtn.classList.toggle('dark:bg-slate-800', !expanded);
       this.expandBtn.classList.toggle('hover:bg-slate-50', !expanded);
-      this.expandBtn.classList.toggle('text-slate-700', !expanded);
+      this.expandBtn.classList.toggle('dark:hover:bg-slate-700', !expanded);
+      this.expandBtn.classList.toggle('text-[#0c254a]', !expanded);
+      this.expandBtn.classList.toggle('dark:text-slate-100', !expanded);
+      this.expandBtn.classList.toggle('sm:text-slate-700', !expanded);
       this.expandBtn.classList.toggle('border-slate-300', !expanded);
-      this.expandBtn.classList.toggle('bg-slate-800', expanded);
-      this.expandBtn.classList.toggle('hover:bg-slate-900', expanded);
+      this.expandBtn.classList.toggle('dark:border-slate-600', !expanded);
+      this.expandBtn.classList.toggle('bg-[#0c254a]', expanded);
+      this.expandBtn.classList.toggle('hover:bg-[#081a36]', expanded);
+      this.expandBtn.classList.toggle('sm:bg-slate-800', expanded);
+      this.expandBtn.classList.toggle('sm:hover:bg-slate-900', expanded);
       this.expandBtn.classList.toggle('text-white', expanded);
-      this.expandBtn.classList.toggle('border-slate-800', expanded);
+      this.expandBtn.classList.toggle('border-[#0c254a]', expanded);
+      this.expandBtn.classList.toggle('sm:border-slate-800', expanded);
     }
 
     if (this.expandIcon) this.expandIcon.classList.toggle('hidden', expanded);

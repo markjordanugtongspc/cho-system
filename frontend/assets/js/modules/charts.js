@@ -933,17 +933,56 @@ export const Charts = {
   },
   // END - applyNip2StatCards
 
-  // START - initNip2Card4Toggle: Binds click handler on Card 4 next icon to toggle Fully Injected vs Not Yet Completed
+  // START - initNip2Card4Toggle: Binds Card 4 toggle (desktop button + mobile card tap) and mobile KPI card navigation
   initNip2Card4Toggle() {
     const toggleBtn = document.getElementById('cho-stat-toggle-coverage2');
-    if (!toggleBtn || toggleBtn.dataset.bound === '1') return;
-    toggleBtn.dataset.bound = '1';
+    const card4 = document.getElementById('cho-stat-card-coverage2');
     this.nip2Card4Mode = this.nip2Card4Mode || 'completed';
 
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.nip2Card4Mode = this.nip2Card4Mode === 'completed' ? 'pending' : 'completed';
-      this.renderNip2Card4();
+    if (toggleBtn && toggleBtn.dataset.bound !== '1') {
+      toggleBtn.dataset.bound = '1';
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.nip2Card4Mode = this.nip2Card4Mode === 'completed' ? 'pending' : 'completed';
+        this.renderNip2Card4();
+      });
+    }
+
+    if (card4 && card4.dataset.mobileToggleBound !== '1') {
+      card4.dataset.mobileToggleBound = '1';
+      const toggleMobile = () => {
+        if (window.innerWidth >= 640) return;
+        this.nip2Card4Mode = this.nip2Card4Mode === 'completed' ? 'pending' : 'completed';
+        this.renderNip2Card4();
+      };
+      card4.addEventListener('click', toggleMobile);
+      card4.addEventListener('keydown', (e) => {
+        if (window.innerWidth >= 640) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleMobile();
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-mobile-href]').forEach((el) => {
+      if (el.dataset.mobileHrefBound === '1') return;
+      el.dataset.mobileHrefBound = '1';
+      el.setAttribute('role', 'link');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('click', (e) => {
+        if (window.innerWidth >= 640 || e.target.closest('button, a')) return;
+        const href = el.dataset.mobileHref;
+        if (href) window.location.href = href;
+      });
+      el.addEventListener('keydown', (e) => {
+        if (window.innerWidth >= 640) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const href = el.dataset.mobileHref;
+          if (href) window.location.href = href;
+        }
+      });
     });
   },
   // END - initNip2Card4Toggle
@@ -966,6 +1005,8 @@ export const Charts = {
     card.dataset.cardMode = mode;
     card.classList.toggle('bg-[#c00030]', isPending);
     card.classList.toggle('bg-[#0284c7]', !isPending);
+    card.classList.toggle('cho-kpi-crimson', isPending);
+    card.classList.toggle('cho-kpi-cyan', !isPending);
 
     valEl.textContent = Number(isPending ? stats.pending : stats.completed).toLocaleString();
     if (labelEl) labelEl.textContent = isPending ? 'Not Yet Completed' : 'Fully Injected';
@@ -1143,6 +1184,7 @@ export const Charts = {
     const chartHeight = Math.max(600, categories.length * Math.max(2, years.length) * 30);
 
     const isDark = this.isDark();
+    const isMobile = window.innerWidth < 640;
     const options = {
       series,
       colors: ['#007a64', '#005bf8', '#e66a00', '#4f46e5'],
@@ -1161,7 +1203,7 @@ export const Charts = {
         bar: {
           horizontal: true,
           barHeight: '82%',
-          borderRadius: 5,
+          borderRadius: isMobile ? 6 : 5,
           borderRadiusApplication: 'end',
           dataLabels: { position: 'bottom' }
         }
@@ -1185,7 +1227,7 @@ export const Charts = {
       dataLabels: {
         enabled: true,
         textAnchor: 'start',
-        offsetX: 12,
+        offsetX: isMobile ? 8 : 12,
         dropShadow: {
           enabled: true,
           top: 1,
@@ -1199,7 +1241,7 @@ export const Charts = {
         },
         style: {
           colors: ['#ffffff'],
-          fontSize: '13px',
+          fontSize: isMobile ? '11px' : '13px',
           fontWeight: 800
         }
       },
@@ -1209,7 +1251,7 @@ export const Charts = {
           formatter: (val) => Math.round(Number(val)).toLocaleString(),
           style: {
             colors: isDark ? '#94a3b8' : '#64748b',
-            fontSize: '11px',
+            fontSize: isMobile ? '10px' : '11px',
             fontWeight: 600
           }
         },
@@ -1218,10 +1260,10 @@ export const Charts = {
       },
       yaxis: {
         labels: {
-          maxWidth: 165,
+          maxWidth: isMobile ? 76 : 165,
           style: {
             colors: isDark ? '#cbd5e1' : '#334155',
-            fontSize: '11px',
+            fontSize: isMobile ? '10px' : '11px',
             fontWeight: 700
           }
         }
