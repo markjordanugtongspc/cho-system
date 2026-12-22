@@ -7,6 +7,12 @@
 declare(strict_types=1);
 
 $uriPath = rawurldecode((string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'));
+$rootDir = realpath(__DIR__);
+
+if (str_contains($uriPath, "\0")) {
+    http_response_code(403);
+    exit('Forbidden');
+}
 
 // 1) Block hidden files & folders (.env, .git, .htaccess, ...)
 if (preg_match('#(^|/)\.#', $uriPath)) {
@@ -29,10 +35,24 @@ if (
     exit('Forbidden');
 }
 
-// 4) Serve existing static files directly (images, icons, dist, etc.)
+// 4) Serve existing static files directly (images, icons, dist, etc.) and directory index.php
 $filePath = __DIR__ . str_replace('/', DIRECTORY_SEPARATOR, $uriPath);
 if ($uriPath !== '/' && is_file($filePath)) {
-    return false;
+    $realFile = realpath($filePath);
+    if ($realFile !== false && $rootDir !== false && str_starts_with($realFile, $rootDir . DIRECTORY_SEPARATOR)) {
+        return false;
+    }
+    http_response_code(403);
+    exit('Forbidden');
+}
+
+if ($uriPath !== '/' && is_dir($filePath)) {
+    $dirIndex = realpath(rtrim($filePath, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'index.php');
+    if ($dirIndex !== false && $rootDir !== false && str_starts_with($dirIndex, $rootDir . DIRECTORY_SEPARATOR)) {
+        $_SERVER['SCRIPT_NAME'] = '/' . ltrim(str_replace('\\', '/', substr($dirIndex, strlen($rootDir))), '/');
+        require $dirIndex;
+        return true;
+    }
 }
 
 // 5) API front controller: /api/v1/auth/login -> backend/api/index.php?route=v1/auth/login
@@ -50,11 +70,12 @@ if ($uriPath === '/' || $uriPath === '/index.php') {
     return true;
 }
 
-// 7) Clean page URLs: /dashboard -> frontend/pages/dashboard/index.php
-if (preg_match('#^/([a-zA-Z0-9\-]+)/?$#', $uriPath, $m)) {
-    $pageFile = __DIR__ . '/frontend/pages/' . $m[1] . '/index.php';
-    if (is_file($pageFile)) {
-        $_SERVER['SCRIPT_NAME'] = '/frontend/pages/' . $m[1] . '/index.php';
+// 7) Clean page URLs: /dashboard or /NIP/dashboard/ -> frontend/pages/<path>/index.php
+if (preg_match('#^/([a-zA-Z0-9\-]+(?:/[a-zA-Z0-9\-]+)*)/?$#', $uriPath, $m)) {
+    $pagesRoot = realpath(__DIR__ . '/frontend/pages');
+    $pageFile  = realpath(__DIR__ . '/frontend/pages/' . $m[1] . '/index.php');
+    if ($pagesRoot !== false && $pageFile !== false && $rootDir !== false && str_starts_with($pageFile, $pagesRoot . DIRECTORY_SEPARATOR)) {
+        $_SERVER['SCRIPT_NAME'] = '/' . ltrim(str_replace('\\', '/', substr($pageFile, strlen($rootDir))), '/');
         require $pageFile;
         return true;
     }
