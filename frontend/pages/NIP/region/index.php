@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-population-main-container" data-pop-scope="regional" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
+<div id="cho-nip-population-main-container" data-pop-scope="regional" class="overflow-x-clip px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
     <div id="cho-nip-population-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
@@ -29,19 +29,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         data-tooltip-target="cho-nip-pop-age-badge-tooltip"
                         data-tooltip-placement="right"
                         data-tooltip-trigger="hover"
-                        class="inline-flex items-center gap-1.5 px-3 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer">
+                        class="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer cho-pressable">
                     <svg id="cho-nip-pop-age-badge-icon" class="w-4 h-4 text-emerald-100 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M13 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM14 15a4 4 0 0 0-8 0v3h8v-3ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 18v-3a5.972 5.972 0 0 0-.75-2.906A3.005 3.005 0 0 1 19 15v3h-3ZM4.75 12.094A5.973 5.973 0 0 0 4 15v3H1v-3a3 3 0 0 1 3.75-2.906Z"/>
                     </svg>
                     <span id="cho-nip-pop-age-badge-text" data-i18n="nip.population.allAges">ALL AGES</span>
                 </button>
-                <div id="cho-nip-pop-age-badge-tooltip" role="tooltip" class="pointer-events-none absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
+                <div id="cho-nip-pop-age-badge-tooltip" role="tooltip" class="pointer-events-none absolute z-50 invisible hidden sm:inline-block px-3 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
                     <span id="cho-nip-pop-age-badge-tooltip-text" data-i18n="nip.population.ageTooltip">Click to switch to UNDER 1 (Babies) population</span>
                     <div class="tooltip-arrow" data-popper-arrow></div>
                 </div>
             </div>
-            <p id="cho-nip-population-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-                Census Year <span id="cho-nip-pop-subtitle-year" class="font-bold text-cho-blue-800"><?= e(date('Y')) ?></span> &bull; Barangay Population &amp; NIP Target Registry
+            <p id="cho-nip-population-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                Census Year <span id="cho-nip-pop-subtitle-year" class="font-bold text-cho-blue-800 dark:text-sky-300"><?= e(date('Y')) ?></span> &bull; Barangay Population &amp; NIP Target Registry
             </p>
         </div>
         <div id="cho-nip-pop-badge-wrap" class="flex items-center gap-2">
@@ -123,7 +123,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Regional Total Barangays</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2"><span class="sm:hidden">Local Brgys</span><span class="hidden sm:inline">Local Total Barangays</span></span>
                     <span class="hidden sm:inline text-[11px] font-black tracking-widest text-white/60 shrink-0">03</span>
                 </div>
                 <div id="cho-nip-pop-stat-regional-records-val" class="font-money text-[24px] leading-none sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1">
@@ -131,7 +131,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
                 <div class="w-full border-t border-white/25 sm:border-white/20 my-2"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate">Local Eligible Barangays</span>
+                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Local Registry</span><span class="hidden sm:inline">Local Eligible Barangays</span></span>
                     <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>✓</span> Local</span>
                 </div>
             </div>
@@ -148,7 +148,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </svg>
             <div class="relative z-10">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2">Regional City Total Pop</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/95 sm:text-white/90 truncate pr-1 sm:pr-2"><span class="sm:hidden">Local Total Pop</span><span class="hidden sm:inline">Local City Total Pop</span></span>
                     <span class="hidden sm:inline text-[11px] font-black tracking-widest text-white/60 shrink-0">04</span>
                 </div>
                 <div id="cho-nip-pop-stat-regional-total-val" class="font-money text-[24px] leading-none sm:text-3xl font-black text-white tracking-tight mt-2 sm:mt-1">
@@ -156,7 +156,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
                 <div class="w-full border-t border-white/25 sm:border-white/20 my-2"></div>
                 <div class="flex items-center justify-between text-xs text-white/90">
-                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate">Local Eligible Pop</span>
+                    <span class="text-[10px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Local Census</span><span class="hidden sm:inline">Local Eligible Pop</span></span>
                     <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cho-blue-900 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs"><span>📊</span> Local</span>
                 </div>
             </div>
@@ -167,7 +167,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <!-- FLOWBITE TABLE CARD: Striped Columns + Hover State + Sortable Head + Wided Search + Filter + Infinite Scroll -->
     <div id="cho-nip-population-table-card"
          data-sheets-base-url="<?= e(url('/SHEETS/')) ?>"
-         class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-hidden">
+         class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-visible">
 
         
         <div class="px-4 pt-3 pb-0 flex items-center gap-2">
@@ -180,7 +180,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Table Toolbar: Left Search + Right Filter/Sort/Year -->
-        <div id="cho-nip-pop-toolbar" class="p-4 border-b border-slate-200/90 bg-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div id="cho-nip-pop-toolbar" class="p-3.5 sm:p-4 border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
             <!-- Left Side: Table Search (Stretches to Filter button on desktop, responsive on mobile) -->
             <div class="relative w-full lg:flex-1 min-w-0">
                 <label for="cho-nip-pop-search" class="sr-only">Search Marawi Population</label>
@@ -192,12 +192,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <input type="text"
                        id="cho-nip-pop-search"
                        data-i18n-placeholder="nip.population.searchPlaceholder"
-                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
+                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl sm:rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
                        placeholder="Search barangay name, PSGC10 code, or population count..." />
                 <button type="button"
                         id="cho-nip-pop-search-clear"
                         data-i18n-title="nip.common.clearSearch"
-                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         title="Clear search">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -205,17 +205,17 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </button>
             </div>
 
-            <!-- Right Controls: Year, Filter, Sort, Options -->
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <!-- Right Controls: Year, Filter, Sort (3-col row on mobile), Options (desktop only) -->
+            <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 shrink-0">
                 <!-- Year Dropdown (Defaults to Current Year) -->
                 <?php $currentYear = date('Y'); ?>
-                <div class="relative">
+                <div class="relative min-w-0">
                     <button id="cho-nip-pop-year-btn"
                             data-dropdown-toggle="cho-nip-pop-year-dropdown"
                             type="button"
-                            class="group inline-flex items-center justify-between gap-2.5 min-w-[124px] sm:min-w-[136px] bg-slate-50 border border-slate-300 text-slate-700 hover:bg-cho-blue-50 hover:border-cho-blue-400 hover:text-cho-blue-900 aria-expanded:bg-cho-blue-50 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-lg px-4 py-2.5 transition-colors cursor-pointer">
-                        <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-600 group-hover:text-cho-blue-800 group-aria-expanded:text-cho-blue-800 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            class="group inline-flex w-full sm:w-auto items-center justify-between gap-1.5 sm:gap-2.5 min-w-0 sm:min-w-[136px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-cho-blue-50 dark:hover:bg-slate-700 hover:border-cho-blue-400 hover:text-cho-blue-900 dark:hover:text-white aria-expanded:bg-cho-blue-50 dark:aria-expanded:bg-slate-700 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 dark:aria-expanded:text-white focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-lg px-2.5 py-2.5 sm:px-4 transition-colors cursor-pointer cho-pressable">
+                        <span class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300 group-hover:text-cho-blue-800 dark:group-hover:text-sky-300 group-aria-expanded:text-cho-blue-800 dark:group-aria-expanded:text-sky-300 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/>
                             </svg>
                             <span id="cho-nip-pop-year-label" class="truncate"><?= e($currentYear) ?></span>
@@ -225,32 +225,32 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </button>
 
-                    <div id="cho-nip-pop-year-dropdown" class="z-30 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-48 max-w-[calc(100vw-2rem)]">
-                        <ul class="p-2 text-xs sm:text-sm text-slate-700 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-year-btn">
+                    <div id="cho-nip-pop-year-dropdown" class="z-30 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-48 max-w-[calc(100vw-2rem)]">
+                        <ul class="p-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-year-btn">
                             <li>
-                                <button type="button" data-pop-year="<?= e($currentYear) ?>" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left font-semibold text-cho-blue-900">
+                                <button type="button" data-pop-year="<?= e($currentYear) ?>" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left font-semibold text-cho-blue-900 dark:text-sky-300">
                                     <span><?= e($currentYear) ?></span>
-                                    <span class="text-[10px] font-bold uppercase text-cho-blue-600">Current</span>
+                                    <span class="text-[10px] font-bold uppercase text-cho-blue-600 dark:text-sky-400">Current</span>
                                 </button>
                             </li>
-                            <li><button type="button" data-pop-year="<?= e((string) ((int) $currentYear - 1)) ?>" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left"><?= e((string) ((int) $currentYear - 1)) ?></button></li>
-                            <li><button type="button" data-pop-year="<?= e((string) ((int) $currentYear - 2)) ?>" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left"><?= e((string) ((int) $currentYear - 2)) ?></button></li>
-                            <li><button type="button" data-pop-year="all" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left border-t border-slate-100 mt-1 pt-2">All Years</button></li>
+                            <li><button type="button" data-pop-year="<?= e((string) ((int) $currentYear - 1)) ?>" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left"><?= e((string) ((int) $currentYear - 1)) ?></button></li>
+                            <li><button type="button" data-pop-year="<?= e((string) ((int) $currentYear - 2)) ?>" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left"><?= e((string) ((int) $currentYear - 2)) ?></button></li>
+                            <li><button type="button" data-pop-year="all" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left border-t border-slate-100 dark:border-slate-800 mt-1 pt-2">All Years</button></li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Multi-level Filter Dropdown -->
-                <div class="relative">
+                <div class="relative min-w-0">
                     <button id="cho-nip-pop-filter-btn"
                             data-dropdown-toggle="cho-nip-pop-filter-dropdown"
                             type="button"
-                            class="group inline-flex items-center justify-between gap-2.5 min-w-[140px] sm:min-w-[156px] bg-slate-50 border border-slate-300 text-slate-700 hover:bg-cho-blue-50 hover:border-cho-blue-400 hover:text-cho-blue-900 aria-expanded:bg-cho-blue-50 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-lg px-4 py-2.5 transition-colors cursor-pointer">
-                        <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-600 group-hover:hidden group-aria-expanded:hidden shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            class="group inline-flex w-full sm:w-auto items-center justify-between gap-1.5 sm:gap-2.5 min-w-0 sm:min-w-[156px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-cho-blue-50 dark:hover:bg-slate-700 hover:border-cho-blue-400 hover:text-cho-blue-900 dark:hover:text-white aria-expanded:bg-cho-blue-50 dark:aria-expanded:bg-slate-700 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 dark:aria-expanded:text-white focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-lg px-2.5 py-2.5 sm:px-4 transition-colors cursor-pointer cho-pressable">
+                        <span class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300 group-hover:hidden group-aria-expanded:hidden shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z"/>
                             </svg>
-                            <svg class="hidden w-4 h-4 text-cho-blue-800 group-hover:block group-aria-expanded:block shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <svg class="hidden w-4 h-4 text-cho-blue-800 dark:text-sky-300 group-hover:block group-aria-expanded:block shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M5.05 3C3.291 3 2.352 5.024 3.51 6.317l5.422 6.059v4.874c0 .472.227.917.613 1.2l3.069 2.25c1.01.742 2.454.036 2.454-1.2v-7.124l5.422-6.059C21.647 5.024 20.708 3 18.95 3H5.05Z"/>
                             </svg>
                             <span id="cho-nip-pop-filter-label" data-i18n="buttons.filter" class="truncate">Filter</span>
@@ -261,42 +261,42 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </button>
 
                     <!-- Primary Filter Multi-Dropdown Menu -->
-                    <div id="cho-nip-pop-filter-dropdown" class="z-30 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
-                        <ul class="p-2 text-xs sm:text-sm text-slate-700 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-filter-btn">
+                    <div id="cho-nip-pop-filter-dropdown" class="z-30 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-[min(19rem,calc(100vw-2rem))] sm:w-64 max-h-[65dvh] overflow-y-auto sm:max-h-none sm:overflow-visible">
+                        <ul class="p-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-filter-btn">
                             <li>
-                                <button type="button" data-pop-filter="all" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+                                <button type="button" data-pop-filter="all" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">
                                     <span>All Records</span>
                                     <span class="text-[10px] font-bold uppercase text-slate-400">Default</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-pop-filter="nip_only" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+                                <button type="button" data-pop-filter="nip_only" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">
                                     73 Brgy + Shelter Only
                                 </button>
                             </li>
                             <li>
-                                <button id="cho-nip-pop-filter-brgy-btn" data-dropdown-toggle="cho-nip-pop-filter-brgy-sub" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+                                <button id="cho-nip-pop-filter-brgy-btn" data-dropdown-toggle="cho-nip-pop-filter-brgy-sub" data-dropdown-placement="right-start" type="button" aria-expanded="false" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">
                                     <span>Barangay</span>
-                                    <svg class="h-4 w-4 ms-auto rtl:rotate-180 text-slate-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+                                    <svg class="h-4 w-4 ms-auto rtl:rotate-180 text-slate-400 transition-transform duration-150 ease-out" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
                                 </button>
-                                <div id="cho-nip-pop-filter-brgy-sub" class="z-40 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-72 max-w-[calc(100vw-2rem)]">
-                                    <div class="p-2 border-b border-slate-100">
-                                        <input type="text" id="cho-nip-pop-filter-brgy-search" autocomplete="off" placeholder="Search barangay..." class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600" />
+                                <div id="cho-nip-pop-filter-brgy-sub" class="z-40 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-72 max-w-[calc(100vw-2rem)]">
+                                    <div class="p-2 border-b border-slate-100 dark:border-slate-800">
+                                        <input type="text" id="cho-nip-pop-filter-brgy-search" autocomplete="off" placeholder="Search barangay..." class="w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600" />
                                     </div>
-                                    <ul id="cho-nip-pop-filter-brgy-list" class="p-2 text-xs text-slate-700 font-medium max-h-56 overflow-y-auto space-y-0.5"></ul>
+                                    <ul id="cho-nip-pop-filter-brgy-list" class="p-2 text-xs text-slate-700 dark:text-slate-200 font-medium max-h-56 overflow-y-auto space-y-0.5"></ul>
                                 </div>
                             </li>
                             <li>
-                                <button id="cho-nip-pop-filter-hh-btn" data-dropdown-toggle="cho-nip-pop-filter-hh-sub" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+                                <button id="cho-nip-pop-filter-hh-btn" data-dropdown-toggle="cho-nip-pop-filter-hh-sub" data-dropdown-placement="right-start" type="button" aria-expanded="false" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">
                                     <span>Household</span>
-                                    <svg class="h-4 w-4 ms-auto rtl:rotate-180 text-slate-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+                                    <svg class="h-4 w-4 ms-auto rtl:rotate-180 text-slate-400 transition-transform duration-150 ease-out" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
                                 </button>
-                                <div id="cho-nip-pop-filter-hh-sub" class="z-40 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
-                                    <ul class="p-2 text-xs text-slate-700 font-medium space-y-0.5">
+                                <div id="cho-nip-pop-filter-hh-sub" class="z-40 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
+                                    <ul class="p-2 text-xs text-slate-700 dark:text-slate-200 font-medium space-y-0.5">
                                         <li class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">By Male Population</li>
-                                        <li><button type="button" data-pop-filter="pop_high" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Male &ge; 1,500</button></li>
-                                        <li><button type="button" data-pop-filter="pop_mid" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Male 750 &ndash; 1,499</button></li>
-                                        <li><button type="button" data-pop-filter="pop_low" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Male &lt; 750</button></li>
+                                        <li><button type="button" data-pop-filter="pop_high" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Male &ge; 1,500</button></li>
+                                        <li><button type="button" data-pop-filter="pop_mid" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Male 750 &ndash; 1,499</button></li>
+                                        <li><button type="button" data-pop-filter="pop_low" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Male &lt; 750</button></li>
                                     </ul>
                                 </div>
                             </li>
@@ -305,14 +305,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
 
                 <!-- Merged Sort Dropdown (Matches Filter Dropdown) -->
-                <div class="relative">
+                <div class="relative min-w-0">
                     <button id="cho-nip-pop-sort-btn"
                             data-dropdown-toggle="cho-nip-pop-sort"
                             data-dropdown-placement="bottom-end"
                             type="button"
-                            class="group inline-flex items-center justify-between gap-2.5 min-w-[140px] sm:min-w-[156px] bg-slate-50 border border-slate-300 text-slate-700 hover:bg-cho-blue-50 hover:border-cho-blue-400 hover:text-cho-blue-900 aria-expanded:bg-cho-blue-50 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-lg px-4 py-2.5 transition-colors cursor-pointer">
-                        <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-600 group-hover:text-cho-blue-800 group-aria-expanded:text-cho-blue-800 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                            class="group inline-flex w-full sm:w-auto items-center justify-between gap-1.5 sm:gap-2.5 min-w-0 sm:min-w-[156px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-cho-blue-50 dark:hover:bg-slate-700 hover:border-cho-blue-400 hover:text-cho-blue-900 dark:hover:text-white aria-expanded:bg-cho-blue-50 dark:aria-expanded:bg-slate-700 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 dark:aria-expanded:text-white focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-lg px-2.5 py-2.5 sm:px-4 transition-colors cursor-pointer cho-pressable">
+                        <span class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300 group-hover:text-cho-blue-800 dark:group-hover:text-sky-300 group-aria-expanded:text-cho-blue-800 dark:group-aria-expanded:text-sky-300 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.50" d="M10 14H2m6-4H2m4-4H2m10 12H2m17 2V4m0 16l3-3m-3 3l-3-3m3-13l3 3m-3-3l-3 3"/>
                             </svg>
                             <span id="cho-nip-pop-sort-label" data-i18n="buttons.sort" class="truncate">Sort</span>
@@ -322,33 +322,33 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </button>
 
-                    <div id="cho-nip-pop-sort" class="z-30 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
-                        <ul class="p-2 text-xs sm:text-sm text-slate-700 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-sort-btn">
+                    <div id="cho-nip-pop-sort" class="z-30 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
+                        <ul class="p-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium space-y-0.5" aria-labelledby="cho-nip-pop-sort-btn">
                             <li>
-                                <button type="button" data-pop-sort="row_index:asc" data-pop-sort-label="Default Order (#)" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">
+                                <button type="button" data-pop-sort="row_index:asc" data-pop-sort-label="Default Order (#)" class="inline-flex items-center justify-between w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">
                                     <span>Default Order (#)</span>
                                     <span class="text-[10px] font-bold uppercase text-slate-400">Default</span>
                                 </button>
                             </li>
-                            <li><button type="button" data-pop-sort="barangay:asc" data-pop-sort-label="Barangay (A → Z)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Barangay (A &rarr; Z)</button></li>
-                            <li><button type="button" data-pop-sort="barangay:desc" data-pop-sort-label="Barangay (Z → A)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Barangay (Z &rarr; A)</button></li>
-                            <li><button type="button" data-pop-sort="total_pop:desc" data-pop-sort-label="Male (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Male (High &rarr; Low)</button></li>
-                            <li><button type="button" data-pop-sort="total_pop:asc" data-pop-sort-label="Male (Low → High)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Male (Low &rarr; High)</button></li>
-                            <li><button type="button" data-pop-sort="household_pop:desc" data-pop-sort-label="Female (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Female (High &rarr; Low)</button></li>
-                            <li><button type="button" data-pop-sort="nip_target:desc" data-pop-sort-label="Annual Target (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 hover:text-cho-blue-900 rounded-lg cursor-pointer text-left">Annual Target (High &rarr; Low)</button></li>
+                            <li><button type="button" data-pop-sort="barangay:asc" data-pop-sort-label="Barangay (A → Z)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Barangay (A &rarr; Z)</button></li>
+                            <li><button type="button" data-pop-sort="barangay:desc" data-pop-sort-label="Barangay (Z → A)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Barangay (Z &rarr; A)</button></li>
+                            <li><button type="button" data-pop-sort="total_pop:desc" data-pop-sort-label="Male (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Male (High &rarr; Low)</button></li>
+                            <li><button type="button" data-pop-sort="total_pop:asc" data-pop-sort-label="Male (Low → High)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Male (Low &rarr; High)</button></li>
+                            <li><button type="button" data-pop-sort="household_pop:desc" data-pop-sort-label="Female (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Female (High &rarr; Low)</button></li>
+                            <li><button type="button" data-pop-sort="nip_target:desc" data-pop-sort-label="Annual Target (High → Low)" class="inline-flex items-center w-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cho-blue-900 dark:hover:text-sky-300 rounded-lg cursor-pointer text-left">Annual Target (High &rarr; Low)</button></li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Column Options Dropdown -->
-                <div class="relative">
+                <!-- Column Options Dropdown (Desktop table columns only) -->
+                <div class="hidden sm:block relative">
                     <button id="cho-nip-pop-options-btn"
                             data-dropdown-toggle="cho-nip-pop-options-dropdown"
                             data-dropdown-placement="bottom-end"
                             type="button"
-                            class="group inline-flex items-center justify-between gap-2.5 min-w-[132px] sm:min-w-[144px] bg-slate-50 border border-slate-300 text-slate-700 hover:bg-cho-blue-50 hover:border-cho-blue-400 hover:text-cho-blue-900 aria-expanded:bg-cho-blue-50 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-lg px-4 py-2.5 transition-colors cursor-pointer">
+                            class="group inline-flex items-center justify-between gap-2.5 min-w-[132px] sm:min-w-[144px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-cho-blue-50 dark:hover:bg-slate-700 hover:border-cho-blue-400 hover:text-cho-blue-900 dark:hover:text-white aria-expanded:bg-cho-blue-50 dark:aria-expanded:bg-slate-700 aria-expanded:border-cho-blue-500 aria-expanded:text-cho-blue-900 dark:aria-expanded:text-white focus:ring-2 focus:ring-cho-blue-300/40 text-xs sm:text-sm font-semibold rounded-lg px-4 py-2.5 transition-colors cursor-pointer">
                         <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-600 group-hover:text-cho-blue-800 group-aria-expanded:text-cho-blue-800 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300 group-hover:text-cho-blue-800 dark:group-hover:text-sky-300 group-aria-expanded:text-cho-blue-800 dark:group-aria-expanded:text-sky-300 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M5 13.17a3.001 3.001 0 0 0 0 5.66V20a1 1 0 1 0 2 0v-1.17a3.001 3.001 0 0 0 0-5.66V4a1 1 0 0 0-2 0v9.17ZM11 20v-9.17a3.001 3.001 0 0 1 0-5.66V4a1 1 0 1 1 2 0v1.17a3.001 3.001 0 0 1 0 5.66V20a1 1 0 1 1-2 0Zm6-1.17V20a1 1 0 1 0 2 0v-1.17a3.001 3.001 0 0 0 0-5.66V4a1 1 0 1 0-2 0v9.17a3.001 3.001 0 0 0 0 5.66Z"/>
                             </svg>
                             <span id="cho-nip-pop-options-label" data-i18n="buttons.options" class="truncate">Options</span>
@@ -358,26 +358,26 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </button>
 
-                    <div id="cho-nip-pop-options-dropdown" class="z-30 hidden bg-white border border-slate-200 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
+                    <div id="cho-nip-pop-options-dropdown" class="z-30 hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl w-64 max-w-[calc(100vw-2rem)]">
                         <div class="p-2 space-y-1">
                             <button type="button" id="cho-nip-pop-toggle-edit-cols"
-                                    class="inline-flex items-center justify-between w-full p-2 text-xs sm:text-sm font-semibold text-cho-blue-900 bg-cho-blue-50/70 hover:bg-cho-blue-100 rounded-lg cursor-pointer text-left transition-colors">
+                                    class="inline-flex items-center justify-between w-full p-2 text-xs sm:text-sm font-semibold text-cho-blue-900 dark:text-sky-200 bg-cho-blue-50/70 dark:bg-sky-950/60 hover:bg-cho-blue-100 dark:hover:bg-sky-900/60 rounded-lg cursor-pointer text-left transition-colors">
                                 <span class="inline-flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-cho-blue-700" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <svg class="w-4 h-4 text-cho-blue-700 dark:text-sky-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                         <path d="M13.586 3.586a2 2 0 1 1 2.828 2.828l-.793.793-2.828-2.828.793-.793ZM11.379 5.793 3 14.172V17h2.828l8.38-8.379-2.83-2.828Z"/>
                                     </svg>
                                     <span id="cho-nip-pop-edit-cols-text" data-i18n="nip.common.editTableColumns">Edit Table Columns</span>
                                 </span>
-                                <span id="cho-nip-pop-edit-cols-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">Off</span>
+                                <span id="cho-nip-pop-edit-cols-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Off</span>
                             </button>
-                            <div class="px-2 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-t border-slate-100">
+                            <div class="px-2 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-t border-slate-100 dark:border-slate-800">
                                 Visible Columns
                             </div>
-                            <ul id="cho-nip-pop-col-list" class="space-y-0.5 text-xs text-slate-700 font-medium max-h-56 overflow-y-auto"></ul>
-                            <div class="pt-1 border-t border-slate-100">
+                            <ul id="cho-nip-pop-col-list" class="space-y-0.5 text-xs text-slate-700 dark:text-slate-200 font-medium max-h-56 overflow-y-auto"></ul>
+                            <div class="pt-1 border-t border-slate-100 dark:border-slate-800">
                                 <button type="button" id="cho-nip-pop-reset-cols"
                                         data-i18n="nip.common.showAllColumns"
-                                        class="inline-flex items-center justify-center w-full p-2 text-xs font-semibold text-slate-600 hover:text-cho-blue-900 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+                                        class="inline-flex items-center justify-center w-full p-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-cho-blue-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer transition-colors">
                                     Show All Columns
                                 </button>
                             </div>
@@ -387,8 +387,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
         </div>
 
+        <!-- Desktop Table Views (>= 640px) -->
+        <div id="cho-nip-pop-desktop-tables" class="hidden sm:block">
         <!-- Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-pop-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
+        <div id="cho-nip-pop-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white dark:bg-slate-900">
             <table id="cho-nip-pop-table" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -472,7 +474,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </th>
                     </tr>
                 </thead>
-                <tbody id="cho-nip-pop-tbody" class="divide-y divide-slate-200/80 bg-white">
+                <tbody id="cho-nip-pop-tbody" class="divide-y divide-slate-200/80 dark:divide-slate-800 bg-white dark:bg-slate-900">
                     <?php for ($s = 0; $s < 6; $s++): ?>
                     <tr class="animate-pulse">
                         <td data-col-key="row_index" class="px-4 py-3.5"><div class="h-3 bg-slate-200 rounded-full w-6"></div></td>
@@ -499,7 +501,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- UNDER 1 (BABIES) Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-under1-scroll-container" class="hidden relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
+        <div id="cho-nip-under1-scroll-container" class="hidden relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white dark:bg-slate-900">
             <table id="cho-nip-under1-table" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -582,37 +584,66 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </th>
                     </tr>
                 </thead>
-                <tbody id="cho-nip-under1-tbody" class="divide-y divide-slate-200/80 bg-white"></tbody>
+                <tbody id="cho-nip-under1-tbody" class="divide-y divide-slate-200/80 dark:divide-slate-800 bg-white dark:bg-slate-900"></tbody>
             </table>
 
             <!-- Infinite Scroll Sentinel -->
             <div id="cho-nip-under1-scroll-sentinel" class="h-4 w-full"></div>
         </div>
+        </div>
+
+        <!-- Mobile Barangay Card List (< 640px) -->
+        <div id="cho-nip-pop-mobile-wrap" class="sm:hidden bg-[#f8fafd] dark:bg-slate-950/60">
+            <div id="cho-nip-pop-mobile-list" class="p-3 max-h-[60dvh] overflow-y-auto overscroll-contain">
+                <div id="cho-nip-pop-mobile-cards" class="space-y-2.5">
+                    <?php for ($mc = 0; $mc < 4; $mc++): ?>
+                    <div class="animate-pulse rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="h-5 w-8 rounded-lg bg-slate-200 dark:bg-slate-700"></div>
+                                <div class="h-4 w-32 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                            </div>
+                            <div class="h-4 w-4 rounded bg-slate-200 dark:bg-slate-700"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="h-12 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                            <div class="h-12 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                        </div>
+                    </div>
+                    <?php endfor; ?>
+                </div>
+                <div id="cho-nip-pop-mobile-sentinel" class="h-4 w-full"></div>
+            </div>
+            <div id="cho-nip-under1-mobile-list" class="hidden p-3 max-h-[60dvh] overflow-y-auto overscroll-contain">
+                <div id="cho-nip-under1-mobile-cards" class="space-y-2.5"></div>
+                <div id="cho-nip-under1-mobile-sentinel" class="h-4 w-full"></div>
+            </div>
+        </div>
 
         <!-- Column Header Hover Tooltips -->
-        <div id="cho-nip-pop-all-ages-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white normal-case transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
+        <div id="cho-nip-pop-all-ages-tooltip" role="tooltip" class="absolute z-50 invisible hidden sm:inline-block px-3 py-1.5 text-xs font-semibold text-white normal-case transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
             Total population across all ages (Male + Female)
             <div class="tooltip-arrow" data-popper-arrow></div>
         </div>
-        <div id="cho-nip-pop-annual-target-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white normal-case transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
+        <div id="cho-nip-pop-annual-target-tooltip" role="tooltip" class="absolute z-50 invisible hidden sm:inline-block px-3 py-1.5 text-xs font-semibold text-white normal-case transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
             Annual eligible target population (Under 1)
             <div class="tooltip-arrow" data-popper-arrow></div>
         </div>
 
         <!-- Top-Center Column Edit Mode Toast -->
-        <div id="cho-nip-pop-col-edit-toast" role="alert" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-amber-600 border border-amber-400 rounded-full shadow-xl">
+        <div id="cho-nip-pop-col-edit-toast" role="alert" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)] flex items-center gap-3 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-amber-600 border border-amber-400 rounded-full shadow-xl">
             <span class="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse shrink-0"></span>
-            <span>Column Edit Mode: Click any table header to hide it</span>
+            <span class="truncate">Column Edit Mode: Click any table header to hide it</span>
             <button type="button" id="cho-nip-pop-col-edit-done"
-                    class="px-2.5 py-1 text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 rounded-full cursor-pointer transition-colors">
+                    class="shrink-0 px-2.5 py-1 text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 rounded-full cursor-pointer transition-colors">
                 Done
             </button>
         </div>
 
         <!-- Table Footer Status -->
-        <div id="cho-nip-pop-footer" class="px-4 py-3 border-t border-slate-200/90 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+        <div id="cho-nip-pop-footer" class="px-4 pr-16 sm:pr-4 py-3 rounded-b-2xl sm:rounded-b-xl border-t border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span id="cho-nip-pop-count-status" class="font-medium">Awaiting workbook upload...</span>
-            <span id="cho-nip-pop-source-status" class="text-[11px] text-slate-400">Source: None (Upload via NIP Dashboard)</span>
+            <span id="cho-nip-pop-source-status" class="text-[11px] text-slate-400 dark:text-slate-500">Source: None (Upload via NIP Dashboard)</span>
         </div>
     </div>
 
