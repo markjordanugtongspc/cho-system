@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-dashboard-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
+<div id="cho-nip-dashboard-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-4 sm:space-y-6">
 
     <!-- =========================================================================
          PRESERVED BUTTON FUNCTIONALITY FROM PREVIOUS HEADER:
@@ -40,7 +40,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-dropdown-toggle="cho-nip2-period-dropdown"
                     data-dropdown-placement="bottom-end"
                     type="button"
-                    class="inline-flex items-center justify-between gap-1.5 sm:gap-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700 sm:border-slate-300 text-[#0b2a5b] dark:text-slate-100 sm:text-slate-800 text-[11px] sm:text-sm font-bold sm:font-semibold rounded-full sm:rounded-xl shadow-[0_3px_12px_rgba(11,42,91,0.08)] sm:shadow-xs focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-1.5 sm:px-3.5 sm:py-2.5 cursor-pointer transition-colors cho-pressable">
+                    class="inline-flex items-center justify-between gap-1.5 sm:gap-2.5 min-h-[44px] sm:min-h-0 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700 sm:border-slate-300 text-[#0b2a5b] dark:text-slate-100 sm:text-slate-800 text-[11px] sm:text-sm font-bold sm:font-semibold rounded-full sm:rounded-xl shadow-[0_3px_12px_rgba(11,42,91,0.08)] sm:shadow-xs focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3.5 py-2 sm:px-3.5 sm:py-2.5 cursor-pointer transition-colors duration-150 cho-pressable">
                 <span class="inline-flex items-center gap-1.5 sm:gap-2">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0b2a5b] dark:text-sky-400 sm:text-cho-blue-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -134,18 +134,18 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </button>
 
         <!-- Card 1: Barangays Population (Blue Theme with Integrated Background Photo) -->
-        <div id="cho-stat-card-barangays2" data-mobile-href="<?= url('/frontend/pages/NIP/population/') ?>" class="cho-kpi-card cho-kpi-blue cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-pointer sm:cursor-default">
+        <div id="cho-stat-card-barangays2" data-mobile-href="<?= url('/frontend/pages/NIP/population/') ?>" class="cho-kpi-card cho-kpi-blue cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs cursor-pointer sm:cursor-default">
             <!-- Background Photo from assets/images/nip/nip1.webp -->
             <img loading="lazy" decoding="async" id="cho-stat-bg-img-barangays2" 
                  src="<?= asset('images/nip/nip1.webp') ?>" 
                  alt="Barangays Health Workers" 
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
 
             <!-- Dark gradient protective vignette on hover for maximum text contrast -->
-            <div id="cho-stat-overlay-barangays2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
+            <div id="cho-stat-overlay-barangays2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
 
             <!-- Background Slightly Tilted SVG Watermark: Location Pin (Desktop only) -->
-            <svg id="cho-stat-bg-icon-barangays2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 24 24">
+            <svg id="cho-stat-bg-icon-barangays2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
             </svg>
 
@@ -193,18 +193,18 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 2: Eligible Infants (Orange/Amber Theme with Integrated Background Photo) -->
-        <div id="cho-stat-card-infants2" data-mobile-href="<?= url('/frontend/pages/NIP/population/') ?>" class="cho-kpi-card cho-kpi-orange cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-pointer sm:cursor-default">
+        <div id="cho-stat-card-infants2" data-mobile-href="<?= url('/frontend/pages/NIP/population/') ?>" class="cho-kpi-card cho-kpi-orange cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs cursor-pointer sm:cursor-default">
             <!-- Background Photo from assets/images/nip/nip2.webp -->
             <img loading="lazy" decoding="async" id="cho-stat-bg-img-infants2" 
                  src="<?= asset('images/nip/nip2.webp') ?>" 
                  alt="Infants Immunization" 
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
 
             <!-- Dark gradient protective vignette on hover for maximum text contrast -->
-            <div id="cho-stat-overlay-infants2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
+            <div id="cho-stat-overlay-infants2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
 
             <!-- Background Slightly Tilted SVG Watermark: Family / Children Group (Desktop only) -->
-            <svg id="cho-stat-bg-icon-infants2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+            <svg id="cho-stat-bg-icon-infants2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
             </svg>
 
@@ -252,18 +252,18 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 3: Childrens Immunized / FIC (Deep Teal/Emerald Theme with Integrated Background Photo) -->
-        <div id="cho-stat-card-childrens2" data-mobile-href="<?= url('/frontend/pages/NIP/newborns/') ?>" class="cho-kpi-card cho-kpi-green cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-pointer sm:cursor-default">
+        <div id="cho-stat-card-childrens2" data-mobile-href="<?= url('/frontend/pages/NIP/newborns/') ?>" class="cho-kpi-card cho-kpi-green cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs cursor-pointer sm:cursor-default">
             <!-- Background Photo from assets/images/nip/nip3.webp -->
             <img loading="lazy" decoding="async" id="cho-stat-bg-img-childrens2" 
                  src="<?= asset('images/nip/nip3.webp') ?>" 
                  alt="Childrens Immunization" 
-                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
 
             <!-- Dark gradient protective vignette on hover for maximum text contrast -->
-            <div id="cho-stat-overlay-childrens2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
+            <div id="cho-stat-overlay-childrens2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
 
             <!-- Background Slightly Tilted SVG Watermark: Baby Stroller (Desktop only) -->
-            <svg id="cho-stat-bg-icon-childrens2" class="hidden sm:block absolute right-2 bottom-4 w-24 h-24 text-white/25 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <svg id="cho-stat-bg-icon-childrens2" class="hidden sm:block absolute right-2 bottom-4 w-24 h-24 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <path d="M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
                 <path d="M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
                 <path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6" />
@@ -316,32 +316,38 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 4: Fully Injected / Not Yet Completed Switchable Card -->
-        <div id="cho-stat-card-coverage2" data-card-mode="completed" data-mobile-toggle-coverage="1" role="button" tabindex="0" aria-label="Toggle between Fully Injected and Not Yet Completed" class="cho-kpi-card cho-kpi-cyan cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#0284c7] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-pointer sm:cursor-default">
+        <div id="cho-stat-card-coverage2" data-card-mode="completed" data-mobile-toggle-coverage="1" role="button" tabindex="0" aria-label="Toggle between Fully Injected and Not Yet Completed" class="cho-kpi-card cho-kpi-cyan cho-pressable group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#0284c7] text-white shadow-xs cursor-pointer sm:cursor-default">
             <!-- Background Photo from assets/images/nip/nip4.webp -->
             <img loading="lazy" decoding="async" id="cho-stat-bg-img-coverage2" 
                  src="<?= asset('images/nip/nip4.webp') ?>" 
                  alt="Immunization Completion Status" 
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
 
             <!-- Dark gradient protective vignette on hover for maximum text contrast -->
-            <div id="cho-stat-overlay-coverage2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
+            <div id="cho-stat-overlay-coverage2" class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
 
             <!-- Background Slightly Tilted SVG Watermark (Desktop only) -->
-            <svg id="cho-stat-bg-icon-coverage2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/25 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <svg id="cho-stat-bg-icon-coverage2" class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
 
             <!-- Card Content -->
             <div id="cho-stat-content-coverage2" class="relative z-10">
-                <!-- Top Row: Mobile Icon + Label & Desktop Index -->
-                <div id="cho-stat-header-coverage2" class="flex items-center justify-between gap-1.5">
-                    <span class="flex items-center gap-1.5 min-w-0">
-                        <svg id="cho-stat-mobile-icon-coverage2" class="sm:hidden w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <!-- Top Row: Mobile Icon + Label & Swap cue / Desktop Index -->
+                <div id="cho-stat-header-coverage2" class="flex items-center justify-between gap-1">
+                    <span class="flex items-center gap-1 min-w-0">
+                        <svg id="cho-stat-mobile-icon-coverage2" class="sm:hidden w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>
                         </svg>
-                        <span id="cho-stat-label-coverage2" class="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.03em] sm:tracking-wider text-white/95 leading-tight">
+                        <span id="cho-stat-label-coverage2" class="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.03em] sm:tracking-wider text-white/95 leading-tight truncate">
                             Fully Injected
                         </span>
+                    </span>
+                    <span class="sm:hidden inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/20 text-[9px] font-bold text-white shrink-0" aria-hidden="true">
+                        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                        <span>Tap</span>
                     </span>
                     <span id="cho-stat-idx-coverage2" class="hidden sm:inline text-xs font-black tracking-widest text-white/60">
                         04
@@ -362,7 +368,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <!-- Bottom Row: Subtitle & Status Badge / Mobile Chevron -->
                 <div id="cho-stat-footer-coverage2" class="flex items-center justify-between text-xs text-white/90">
                     <span id="cho-stat-sub-coverage2" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate pr-1">
-                        100% All Doses Injected
+                        All Doses Done
                     </span>
                     <span id="cho-stat-pill-coverage2" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white">
                         <span>✓</span> Fully Immunized
@@ -377,19 +383,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- EXPANDABLE DUPLICATED STATS GRID (Revealed by clicking SEE MORE below) -->
-    <div id="cho-nip-stats-expandable2" class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out overflow-hidden">
+    <div id="cho-nip-stats-expandable2" class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-[var(--cho-ease-out)] overflow-hidden">
         <div id="cho-nip-stats-expandable-inner2" class="min-h-0">
             <div id="cho-nip-stats-grid-extra2" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
 
                 <!-- Extra Card 05 (Plain with Photo - General Stats Highlight) -->
-                <div id="cho-stat-card-barangays-extra2" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-stat-card-barangays-extra2" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async" id="cho-stat-bg-img-barangays-extra2"
                          src="<?= asset('images/nip/nip1.webp') ?>"
                          alt="Indicator 05"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div id="cho-stat-overlay-barangays-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg id="cho-stat-bg-icon-barangays-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 24 24">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div id="cho-stat-overlay-barangays-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg id="cho-stat-bg-icon-barangays-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
                     </svg>
                     <div id="cho-stat-content-barangays-extra2" class="relative z-10 flex flex-col justify-between h-full">
@@ -422,14 +428,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
 
                 <!-- Extra Card 06 (Plain with Photo - General Stats Highlight) -->
-                <div id="cho-stat-card-infants-extra2" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-stat-card-infants-extra2" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async" id="cho-stat-bg-img-infants-extra2"
                          src="<?= asset('images/nip/nip2.webp') ?>"
                          alt="Indicator 06"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div id="cho-stat-overlay-infants-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg id="cho-stat-bg-icon-infants-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div id="cho-stat-overlay-infants-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg id="cho-stat-bg-icon-infants-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                         <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
                     </svg>
                     <div id="cho-stat-content-infants-extra2" class="relative z-10 flex flex-col justify-between h-full">
@@ -461,14 +467,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
 
                 <!-- Extra Card 07 (Plain with Photo - General Stats Highlight) -->
-                <div id="cho-stat-card-childrens-extra2" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-stat-card-childrens-extra2" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async" id="cho-stat-bg-img-childrens-extra2"
                          src="<?= asset('images/nip/nip3.webp') ?>"
                          alt="Indicator 07"
-                         class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div id="cho-stat-overlay-childrens-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg id="cho-stat-bg-icon-childrens-extra2" class="absolute right-2 bottom-2 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+                         class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div id="cho-stat-overlay-childrens-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg id="cho-stat-bg-icon-childrens-extra2" class="absolute right-2 bottom-2 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="m12.75 20.66 6.184-7.098c2.677-2.884 2.559-6.506.754-8.705-.898-1.095-2.206-1.816-3.72-1.855-1.293-.034-2.652.43-3.963 1.442-1.315-1.012-2.678-1.476-3.973-1.442-1.515.04-2.825.76-3.724 1.855-1.806 2.201-1.915 5.823.772 8.706l6.183 7.097c.19.216.46.34.743.34a.985.985 0 0 0 .743-.34Z"/>
                     </svg>
                     <div id="cho-stat-content-childrens-extra2" class="relative z-10 flex flex-col justify-between h-full">
@@ -500,14 +506,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
 
                 <!-- Extra Card 08 (Plain with Photo - General Stats Highlight) -->
-                <div id="cho-stat-card-coverage-extra2" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-stat-card-coverage-extra2" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 border-t-4 border-t-amber-400 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async" id="cho-stat-bg-img-coverage-extra2"
                          src="<?= asset('images/nip/nip4.webp') ?>"
                          alt="Indicator 08"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div id="cho-stat-overlay-coverage-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg id="cho-stat-bg-icon-coverage-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div id="cho-stat-overlay-coverage-extra2" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg id="cho-stat-bg-icon-coverage-extra2" class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
                     </svg>
                     <div id="cho-stat-content-coverage-extra2" class="relative z-10 flex flex-col justify-between h-full">
@@ -545,14 +551,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 ];
                 foreach ($topAntigenCards as $card):
                 ?>
-                <div id="cho-nip2-calc-card-<?= $card['id'] ?>" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-nip2-calc-card-<?= $card['id'] ?>" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async"
                          src="<?= asset($card['img']) ?>"
                          alt="<?= e($card['label']) ?>"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <?= $card['svg'] ?>
                     </svg>
                     <div class="relative z-10 flex flex-col justify-between h-full">
@@ -589,14 +595,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 ];
                 foreach ($antigenCards as $card):
                 ?>
-                <div id="cho-nip2-calc-card-<?= $card['id'] ?>" class="group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+                <div id="cho-nip2-calc-card-<?= $card['id'] ?>" class="cho-kpi-card group relative overflow-hidden rounded-2xl sm:rounded-none p-3.5 sm:p-4 bg-slate-900 text-white shadow-xs cursor-default">
                     <img loading="lazy" decoding="async"
                          src="<?= asset($card['img']) ?>"
                          alt="<?= e($card['label']) ?>"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-500 pointer-events-none z-[2]"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-                    <svg class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none" />
+                    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[2]"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-80 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+                    <svg class="absolute right-2 bottom-1.5 w-16 h-16 text-white/25 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <?= $card['svg'] ?>
                     </svg>
                     <div class="relative z-10 flex flex-col justify-between h-full">
@@ -653,7 +659,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
             <button type="button"
                     id="cho-nip2-brgy-search-btn"
-                    class="absolute inset-y-1.5 end-1.5 inline-flex items-center justify-center gap-1.5 px-3.5 text-xs font-semibold text-white bg-cho-blue-800 hover:bg-cho-blue-900 focus:ring-4 focus:ring-cho-blue-300/40 rounded-lg shadow-xs hover:shadow-sm active:scale-[0.98] transition-all cursor-pointer">
+                    class="absolute inset-y-1.5 end-1.5 inline-flex items-center justify-center gap-1.5 px-3.5 text-xs font-semibold text-white bg-cho-blue-800 hover:bg-cho-blue-900 focus:ring-4 focus:ring-cho-blue-300/40 rounded-lg shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
                 </svg>
@@ -671,9 +677,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 id="cho-nip-stats-see-more2"
                 aria-expanded="false"
                 aria-controls="cho-nip-stats-expandable2"
-                class="group inline-flex items-center gap-1.5 px-5 py-1.5 sm:px-3 sm:py-1 rounded-full sm:rounded-none bg-white dark:bg-slate-900 sm:bg-transparent border border-slate-200/70 dark:border-slate-700 sm:border-0 shadow-[0_4px_14px_rgba(11,42,91,0.08)] sm:shadow-none text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-[#0b2a5b] dark:text-sky-300 sm:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors duration-200 cursor-pointer select-none cho-pressable">
+                class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-5 py-2 sm:px-3 sm:py-1 rounded-full sm:rounded-none bg-white dark:bg-slate-900 sm:bg-transparent border border-slate-200/70 dark:border-slate-700 sm:border-0 shadow-[0_4px_14px_rgba(11,42,91,0.08)] sm:shadow-none text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-[#0b2a5b] dark:text-sky-300 sm:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors duration-150 cursor-pointer select-none cho-pressable">
             <span id="cho-nip-stats-see-more-text2">SEE MORE</span>
-            <svg id="cho-nip-stats-see-more-icon2" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg id="cho-nip-stats-see-more-icon2" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m19 9-7 7-7-7"/>
             </svg>
         </button>
@@ -694,7 +700,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
             <span id="cho-nip-systems-sub" class="text-right text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 shrink-0 leading-tight">
                 <span class="block sm:inline">Uploaded Workbook:</span>
-                <button type="button" id="cho-nip-active-file-btn" title="Click to copy workbook path" class="cursor-pointer hover:underline"><code id="cho-nip-active-file-code" class="text-[#1360b3] dark:text-sky-400 font-semibold sm:font-mono font-sans">None</code></button>
+                <button type="button" id="cho-nip-active-file-btn" title="Click to copy workbook path" class="cursor-pointer hover:underline py-1 -my-1"><code id="cho-nip-active-file-code" class="text-[#1360b3] dark:text-sky-400 font-semibold sm:font-mono font-sans">None</code></button>
             </span>
         </div>
 
@@ -745,15 +751,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-generate" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-generate" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-generate" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Update Population Registry
                         </h3>
-                        <p id="cho-nip-action-desc-generate" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-generate" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Import .csv to update Regional Population table
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-generate" class="shrink-0 w-8 h-8 sm:w-20 sm:h-14 xl:w-24 xl:h-16 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-generate" class="hidden sm:flex shrink-0 sm:w-20 sm:h-14 xl:w-24 xl:h-16 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-generate" src="<?= asset('images/systems/nip-preview.svg') ?>" alt="Update Population Registry" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
@@ -772,15 +778,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-load" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-load" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-load" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Fetch Regional to Population
                         </h3>
-                        <p id="cho-nip-action-desc-load" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-load" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Fetch Regional data and update Local Population table
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-load" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-load" class="hidden sm:flex shrink-0 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-load" src="<?= asset('images/icons/generate.svg') ?>" alt="Fetch Regional to Population" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
@@ -799,15 +805,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-reset" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-reset" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-reset" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Quarter Input Reset Tool
                         </h3>
-                        <p id="cho-nip-action-desc-reset" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-reset" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Clear Q1–Q4 raw entries safely by date
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-reset" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-reset" class="hidden sm:flex shrink-0 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
@@ -823,15 +829,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-download" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-download" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-download" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Save Workbook (.xlsx)
                         </h3>
-                        <p id="cho-nip-action-desc-download" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-download" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Save updated formula-intact Excel file
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-download" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-download" class="hidden sm:flex shrink-0 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-download" src="<?= asset('images/icons/export.svg') ?>" alt="Export Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </a>
@@ -850,15 +856,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-upload" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-upload" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-upload" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Upload Updated Workbook
                         </h3>
-                        <p id="cho-nip-action-desc-upload" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-upload" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Sync raw inputs from health stations
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-upload" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-upload" class="hidden sm:flex shrink-0 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Workbook" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
@@ -873,15 +879,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-census" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-census" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-census" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             74 Barangay Cohorts
                         </h3>
-                        <p id="cho-nip-action-desc-census" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
+                        <p id="cho-nip-action-desc-census" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             4 CHO Catchments &amp; Target Matrix
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-census" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                <div id="cho-nip-action-img-wrap-census" class="hidden sm:flex shrink-0 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-xl bg-transparent items-center justify-center p-1">
                     <img id="cho-nip-action-img-census" src="<?= asset('images/icons/census.svg') ?>" alt="Barangay Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </div>
@@ -1042,19 +1048,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <!-- Chart 1 Card: 18 Antigens Coverage Performance (Grouped Bar Chart) -->
                 <div id="cho-nip-chart-slide-1"
                      aria-hidden="false"
-                     class="w-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl p-3.5 sm:p-6 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs flex flex-col gap-3.5 sm:gap-4 transition-all duration-300 ease-out opacity-100">
+                     class="w-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl p-3.5 sm:p-6 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs flex flex-col gap-3.5 sm:gap-4 transition-[transform,opacity] duration-200 ease-[var(--cho-ease-out)] opacity-100">
                     <!-- Chart 1 Header -->
-                    <div id="chart-1-antigens-header" class="flex flex-row items-start justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div id="chart-1-antigens-header" class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-start gap-2 min-w-0">
                             <svg class="sm:hidden w-5 h-5 text-[#0b2a5b] dark:text-sky-400 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M5 12a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1Zm7-7a1 1 0 0 1 1 1v13a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1Zm7 4a1 1 0 0 1 1 1v9a1 1 0 1 1-2 0v-9a1 1 0 0 1 1-1Z"/>
                             </svg>
                             <div id="chart-1-antigens-title-wrap" class="min-w-0">
-                                <h3 data-i18n="nip.charts.antigensTitle" class="text-[13px] leading-snug sm:text-base font-extrabold sm:font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800">
+                                <h3 data-i18n="nip.charts.antigensTitle" class="text-[14px] leading-snug sm:text-base font-extrabold sm:font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800">
                                     18 Antigens Routine Immunization Performance
                                 </h3>
                                 <p data-i18n="nip.charts.antigensSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Grouped Bar Chart &bull; Yearly Antigen Comparison (2025 vs 2026)
+                                    Yearly Antigen Comparison (2025 vs 2026)
                                 </p>
                             </div>
                         </div>
@@ -1063,8 +1069,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </span>
                     </div>
 
-                    <!-- Chart 1 Canvas: Scrollable Grouped Bar Chart (expanded to fill gap, scroll for more) -->
-                    <div id="cho-nip-antigens-chart" style="height: 430px; max-height: 430px; min-height: 430px; overflow-y: auto; overflow-x: hidden;" class="w-full min-w-0 pr-1">
+                    <!-- Chart 1 Canvas: Dual-Bar Mobile List (< 640px) | Scrollable ApexCharts (>= 640px) -->
+                    <div id="cho-nip-antigens-chart" class="w-full min-w-0 sm:h-[430px] sm:max-h-[430px] sm:overflow-y-auto overflow-x-hidden sm:pr-1">
                         <!-- Chart 1 Initial Dumbbell Skeleton -->
                         <div id="chart-1-antigens-skeleton" role="status" class="animate-pulse space-y-4 py-4">
                             <div class="flex items-center gap-4"><div class="h-2.5 bg-slate-200 rounded-full w-24 sm:w-28 shrink-0"></div><div class="flex-1 flex items-center pl-12 sm:pl-24"><div class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></div><div class="h-0.5 bg-slate-200 flex-1"></div><div class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></div></div></div>
@@ -1083,7 +1089,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <span id="cho-nip-coverage-title" class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Vaccine Coverage &mdash; 2025 vs 2026</span>
                             <span class="text-[11px] font-medium text-slate-400">By Infant Age Group</span>
                         </div>
-                        <div id="cho-nip-annual-target-grid" class="space-y-4 max-h-[460px] overflow-y-auto pr-1">
+                        <div id="cho-nip-annual-target-grid" class="space-y-4 sm:max-h-[460px] sm:overflow-y-auto sm:pr-1">
                             <!-- Chart 1 Snapshot Cards Skeleton -->
                             <div class="h-4 bg-slate-200 rounded-full w-44 animate-pulse"></div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1098,7 +1104,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <!-- Chart 2 Card: Barangay FIC Distribution (Cluster Bar Graph) -->
                 <div id="cho-nip-chart-slide-2"
                      aria-hidden="false"
-                     class="w-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl p-3.5 sm:p-6 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs flex flex-col gap-3.5 sm:gap-4 transition-all duration-300 ease-out opacity-100">
+                     class="w-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl p-3.5 sm:p-6 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs flex flex-col gap-3.5 sm:gap-4 transition-[transform,opacity] duration-200 ease-[var(--cho-ease-out)] opacity-100">
                     <!-- Chart 2 Header -->
                     <div id="chart-2-catchments-header" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
                         <div id="chart-2-catchments-title-wrap" class="min-w-0">
@@ -1147,10 +1153,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
                     <!-- Chart 2 Live Content -->
                     <div id="cho-nip-slide2-content" class="flex-1 flex flex-col justify-between gap-4">
-                        <div id="cho-nip-catchments-chart" class="w-full min-w-0 min-h-[420px] sm:min-h-[500px] lg:min-h-[520px]"></div>
+                        <div id="cho-nip-catchments-chart" class="w-full min-w-0 min-h-0 sm:min-h-[500px] lg:min-h-[520px]"></div>
 
-                        <!-- Chart 2 Snapshot Section: 2x4 Catchment FIC Cards -->
-                        <div id="chart-2-summary-section" class="mt-auto pt-3 border-t border-slate-100 space-y-2.5">
+                        <!-- Chart 2 Snapshot Section: Desktop 2x4 Catchment FIC Cards (unified inside leaderboard on mobile) -->
+                        <div id="chart-2-summary-section" class="hidden sm:block mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                             <div id="chart-2-summary-header" class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Catchment FIC Snapshot</span>
                                 <span class="text-[11px] font-medium text-slate-400">FIC vs Total Children</span>
@@ -1169,9 +1175,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             id="cho-nip-chart-see-more"
                             aria-expanded="true"
                             aria-controls="cho-nip-chart-slide-2"
-                            class="group inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs sm:text-sm font-black tracking-widest uppercase text-slate-600 hover:text-slate-900 hover:underline underline-offset-4 transition-all duration-200 cursor-pointer select-none">
+                            class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 sm:px-2.5 sm:py-0.5 text-xs sm:text-sm font-black tracking-widest uppercase text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors duration-150 cursor-pointer select-none cho-pressable">
                         <span id="cho-nip-chart-see-more-text">SEE LESS</span>
-                        <svg id="cho-nip-chart-see-more-icon" class="w-4 h-4 rotate-180 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg id="cho-nip-chart-see-more-icon" class="w-4 h-4 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="m19 9-7 7-7-7"/>
                         </svg>
                     </button>
@@ -1223,7 +1229,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             Pie
                         </span>
                     </div>
-                    <div id="cho-nip-fic-donut-chart" class="w-full min-h-[340px] sm:min-h-[380px] flex-1 pt-3 flex items-center justify-center">
+                    <div id="cho-nip-fic-donut-chart" class="w-full min-h-0 sm:min-h-[340px] flex-1 pt-3 flex items-center justify-center">
                         <div id="chart-3-fic-status-skeleton" role="status" class="animate-pulse flex flex-col items-center gap-4 py-6">
                             <div class="w-48 h-48 rounded-full bg-slate-200"></div>
                             <div class="flex gap-4"><div class="h-3 bg-slate-200 rounded-full w-24"></div><div class="h-3 bg-slate-200 rounded-full w-18"></div></div>
@@ -1251,7 +1257,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- DRAWER 1: LOAD ACTIVE EXCEL WORKBOOK -->
 <div id="drawer-nip-load" 
      data-cho-nip-drawer 
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
      tabindex="-1" 
      aria-labelledby="drawer-nip-load-label" 
      aria-hidden="true">
@@ -1356,7 +1362,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Submit Button -->
             <button type="submit" 
                     id="nip-btn-submit-fetch-region" 
-                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                 </svg>
@@ -1376,7 +1382,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <div id="cho-nip-fetch-confirm-modal"
      tabindex="-1"
      aria-hidden="true"
-     class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+     class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 sm:backdrop-blur-xs p-4">
     <div class="relative w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
         <div class="flex flex-col items-center text-center space-y-3">
             <div class="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
@@ -1396,12 +1402,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div class="grid grid-cols-2 gap-3 pt-2">
             <button type="button"
                     id="cho-nip-fetch-cancel-btn"
-                    class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-slate-300 bg-slate-100 text-slate-700 hover:bg-rose-600 hover:text-white hover:border-rose-600 active:bg-rose-700 transition-all duration-200 cursor-pointer">
+                    class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-slate-300 bg-slate-100 text-slate-700 hover:bg-rose-600 hover:text-white hover:border-rose-600 active:bg-rose-700 transition-colors duration-150 cho-pressable cursor-pointer">
                 NO, CANCEL
             </button>
             <button type="button"
                     id="cho-nip-fetch-confirm-btn"
-                    class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white active:bg-emerald-700 shadow-xs transition-all duration-200 cursor-pointer">
+                    class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white active:bg-emerald-700 shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 I AM SURE
             </button>
         </div>
@@ -1432,14 +1438,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </button>
     </div>
     <div class="w-full h-1.5 bg-slate-100">
-        <div id="cho-nip-fetch-undo-progress" class="h-full bg-emerald-600 transition-all duration-1000 ease-linear" style="width: 100%"></div>
+        <div id="cho-nip-fetch-undo-progress" class="h-full w-full bg-emerald-600 cho-progress-fill" style="transform: scaleX(1)"></div>
     </div>
 </div>
 
 <!-- DRAWER 2: UPDATE & REPLACE MARAWI POPULATION TABLE -->
 <div id="drawer-nip-generate" 
      data-cho-nip-drawer 
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
      tabindex="-1" 
      aria-labelledby="drawer-nip-generate-label" 
      aria-hidden="true">
@@ -1511,7 +1517,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <button type="submit" 
                     id="nip-btn-submit-generate" 
                     disabled
-                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                 Agree &amp; Overwrite Population Table
             </button>
         </form>
@@ -1527,7 +1533,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- DRAWER 3: RESET QUARTER RAW INPUTS -->
 <div id="drawer-nip-reset" 
      data-cho-nip-drawer 
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
      tabindex="-1" 
      aria-labelledby="drawer-nip-reset-label" 
      aria-hidden="true">
@@ -1656,7 +1662,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Submit Button (Medium Size with cho-nip-dashboard-title text color bg-cho-blue-900) -->
             <button type="submit" 
                     id="nip-btn-submit-reset" 
-                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 Confirm & Reset Quarter Raw Inputs
             </button>
         </form>
@@ -1672,7 +1678,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- DRAWER 4: UPLOAD UPDATED EXCEL WORKBOOK -->
 <div id="drawer-nip-upload" 
      data-cho-nip-drawer 
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white border-l border-slate-200 w-full sm:w-[480px] md:w-[520px] max-w-full shadow-2xl flex flex-col justify-between" 
      tabindex="-1" 
      aria-labelledby="drawer-nip-upload-label" 
      aria-hidden="true">
@@ -1729,7 +1735,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Submit Button (Medium Size with cho-nip-dashboard-title text color bg-cho-blue-900) -->
             <button type="submit" 
                     id="nip-btn-submit-upload" 
-                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 Upload Excel Workbook
             </button>
         </form>
@@ -1747,7 +1753,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      tabindex="-1"
      aria-hidden="true"
      aria-labelledby="nip-sync-modal-title"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-slate-900/60 backdrop-blur-xs p-4">
+     class="hidden fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-slate-950/60 sm:backdrop-blur-xs p-4">
     <div class="relative w-full max-w-lg">
         <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
             <!-- Modal Header -->

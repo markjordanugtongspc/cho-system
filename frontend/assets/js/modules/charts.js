@@ -61,6 +61,42 @@ export const Charts = {
     return document.documentElement.classList.contains('dark');
   },
 
+  isMobileViewport() {
+    return window.matchMedia?.('(max-width: 639.98px)')?.matches ?? (window.innerWidth < 640);
+  },
+
+  prefersReducedMotion() {
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  },
+
+  escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  },
+
+  destroyChartInstance(instanceKey, el = null) {
+    if (instanceKey && this.instances[instanceKey]) {
+      try {
+        this.instances[instanceKey].destroy();
+      } catch {}
+      delete this.instances[instanceKey];
+    }
+    if (el) {
+      if (el._choResizeObserver) {
+        el._choResizeObserver.disconnect();
+        el._choResizeObserver = null;
+      }
+      el.style.height = '';
+      el.style.maxHeight = '';
+      el.style.minHeight = '';
+      el.style.overflowY = '';
+      el.style.overflowX = '';
+    }
+  },
+
   bindNipSlidebarExpandResize() {
     const slidebar = document.getElementById('cho-nip-chart-slidebar');
     if (!slidebar || slidebar.dataset.choChartsExpandBound === '1') return;
@@ -106,7 +142,8 @@ export const Charts = {
         type: 'area',
         fontFamily: 'Poppins, Averta, sans-serif',
         toolbar: { show: false },
-        background: 'transparent'
+        background: 'transparent',
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       tooltip: {
         enabled: true,
@@ -198,7 +235,8 @@ export const Charts = {
         height: 320,
         fontFamily: 'Poppins, Averta, sans-serif',
         toolbar: { show: false },
-        background: 'transparent'
+        background: 'transparent',
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       plotOptions: {
         bar: {
@@ -265,7 +303,8 @@ export const Charts = {
         type: 'donut',
         height: 260,
         fontFamily: 'Poppins, Averta, sans-serif',
-        background: 'transparent'
+        background: 'transparent',
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       stroke: { colors: [isDark ? '#1e293b' : '#ffffff'], width: 2 },
       plotOptions: {
@@ -323,27 +362,18 @@ export const Charts = {
       activeMetaEl.textContent = `Year ${kpiData.active_year || 2026} • Quarter ${kpiData.active_quarter || 'Q1'} • ${kpiData.antigens?.length || 18} Antigens Monitored • 74 Master Barangays`;
     }
 
-    // Show Flowbite bar & donut chart skeleton briefly (matching saved Enlarged/2x1 preference), then reveal live ApexCharts
+    // Reveal live charts immediately without artificial skeleton delay
     if (canvasPlaceholder) canvasPlaceholder.classList.add('hidden');
-    if (chartsSkeleton && chartsContainer) {
-      this.syncNipChartsSkeletonLayout();
-      chartsContainer.classList.add('hidden');
-      chartsSkeleton.classList.remove('hidden');
-      setTimeout(() => {
-        chartsSkeleton.classList.add('hidden');
-        chartsContainer.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          this.renderNipAntigenChart(kpiData.antigens || []);
-          this.renderNipCatchmentChart(kpiData.catchments || [], kpiData.stats?.ficAccomplished || 0);
-        });
-      }, 240);
-      return;
-    }
-
+    if (chartsSkeleton) chartsSkeleton.classList.add('hidden');
     if (chartsContainer) chartsContainer.classList.remove('hidden');
     requestAnimationFrame(() => {
       this.renderNipAntigenChart(kpiData.antigens || []);
-      this.renderNipCatchmentChart(kpiData.catchments || [], kpiData.stats?.ficAccomplished || 0);
+      this.renderNipCatchmentChart(
+        kpiData.catchments || [],
+        kpiData.stats?.ficAccomplished || 0,
+        '',
+        kpiData.stats?.annualTarget ?? null
+      );
     });
   },
   // END - initNipDashboardCharts
@@ -419,6 +449,18 @@ export const Charts = {
       });
     }
 
+    if (!this._mobileMqBound && typeof window.matchMedia === 'function') {
+      this._mobileMqBound = true;
+      const mq = window.matchMedia('(max-width: 639.98px)');
+      const onChange = () => {
+        if (this.lastNip2Data) {
+          this.applyNip2ChartPeriod?.();
+        }
+      };
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onChange);
+      else if (typeof mq.addListener === 'function') mq.addListener(onChange);
+    }
+
     const defaultDataset = this.getNip2DatabaseFallback();
     let activeData = defaultDataset;
 
@@ -451,30 +493,13 @@ export const Charts = {
     }
 
     this.lastNip2Data = activeData;
-    this.applyNip2ChartPeriod();
 
     const canvasPlaceholder = document.getElementById('cho-nip-canvas-card2') || document.getElementById('cho-nip-canvas-card');
     const chartsSkeleton = document.getElementById('cho-nip-charts-skeleton2') || document.getElementById('cho-nip-charts-skeleton');
     if (canvasPlaceholder) canvasPlaceholder.classList.add('hidden');
-
-    if (chartsSkeleton && chartsContainer) {
-      this.syncNipChartsSkeletonLayout();
-      chartsContainer.classList.add('hidden');
-      chartsSkeleton.classList.remove('hidden');
-      setTimeout(() => {
-        chartsSkeleton.classList.add('hidden');
-        chartsContainer.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          this.applyNip2ChartPeriod();
-        });
-      }, 240);
-      return;
-    }
-
+    if (chartsSkeleton) chartsSkeleton.classList.add('hidden');
     if (chartsContainer) chartsContainer.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      this.applyNip2ChartPeriod();
-    });
+    this.applyNip2ChartPeriod();
   },
   // END - initNip2DashboardCharts
 
@@ -585,7 +610,7 @@ export const Charts = {
     const antigensId = document.getElementById('cho-nip-antigens-chart2') ? 'cho-nip-antigens-chart2' : 'cho-nip-antigens-chart';
     const catchSuffix = document.getElementById('cho-nip-catchments-chart2') ? '2' : '';
     this.renderNipAntigenChart(merged.antigens, antigensId, antigensId === 'cho-nip-antigens-chart2' ? 'nipAntigens2' : 'nipAntigens');
-    this.renderNipCatchmentChart(merged.catchments, merged.fic_accomplished, catchSuffix);
+    this.renderNipCatchmentChart(merged.catchments, merged.fic_accomplished, catchSuffix, merged.annual_target);
   },
 
   // START - buildNip2DatasetFromTcl: Computes live antigens & catchment charts directly from NIP2/newborns TCL records
@@ -1010,7 +1035,7 @@ export const Charts = {
 
     valEl.textContent = Number(isPending ? stats.pending : stats.completed).toLocaleString();
     if (labelEl) labelEl.textContent = isPending ? 'Not Yet Completed' : 'Fully Injected';
-    if (subEl) subEl.textContent = isPending ? 'Pending ≥1 Dose' : '100% All Doses Injected';
+    if (subEl) subEl.textContent = isPending ? 'Pending ≥1 Dose' : 'All Doses Done';
     if (pillEl) {
       pillEl.innerHTML = isPending
         ? '<span>⏳</span> Needs Follow-up'
@@ -1170,21 +1195,29 @@ export const Charts = {
   },
   // END - buildAntigenYearlySeries
 
-  // START - renderNipAntigenChart: Renders Horizontal Grouped Bar Chart comparing Antigen totals by Year
+  // START - renderNipAntigenChart: Mobile dual-bar filter list (<640px) | Desktop ApexCharts horizontal grouped bars (>=640px)
   async renderNipAntigenChart(antigens, targetId = 'cho-nip-antigens-chart', instanceKey = 'nipAntigens') {
     const el = document.getElementById(targetId);
     if (!el) return;
+
+    const validAntigens = antigens.filter((a) => a.name && a.name.trim() !== '');
+    const { categories, series, years } = this.buildAntigenYearlySeries(validAntigens);
+
+    if (this.isMobileViewport()) {
+      this.destroyChartInstance(instanceKey, el);
+      this._renderMobileAntigenComparisonList(el, validAntigens, categories, series, years);
+      this.renderNipAnnualTargetGrid(validAntigens);
+      return;
+    }
+
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
     if (typeof ApexCharts !== 'function') return;
 
-    const validAntigens = antigens.filter((a) => a.name && a.name.trim() !== '');
-    const { categories, series, years } = this.buildAntigenYearlySeries(validAntigens);
     const chartHeight = Math.max(600, categories.length * Math.max(2, years.length) * 30);
 
     const isDark = this.isDark();
-    const isMobile = window.innerWidth < 640;
     const options = {
       series,
       colors: ['#007a64', '#005bf8', '#e66a00', '#4f46e5'],
@@ -1197,13 +1230,14 @@ export const Charts = {
         fontFamily: 'Poppins, Averta, sans-serif',
         toolbar: { show: false },
         zoom: { enabled: false },
-        background: 'transparent'
+        background: 'transparent',
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       plotOptions: {
         bar: {
           horizontal: true,
           barHeight: '82%',
-          borderRadius: isMobile ? 6 : 5,
+          borderRadius: 5,
           borderRadiusApplication: 'end',
           dataLabels: { position: 'bottom' }
         }
@@ -1227,7 +1261,7 @@ export const Charts = {
       dataLabels: {
         enabled: true,
         textAnchor: 'start',
-        offsetX: isMobile ? 8 : 12,
+        offsetX: 12,
         dropShadow: {
           enabled: true,
           top: 1,
@@ -1241,7 +1275,7 @@ export const Charts = {
         },
         style: {
           colors: ['#ffffff'],
-          fontSize: isMobile ? '11px' : '13px',
+          fontSize: '13px',
           fontWeight: 800
         }
       },
@@ -1251,7 +1285,7 @@ export const Charts = {
           formatter: (val) => Math.round(Number(val)).toLocaleString(),
           style: {
             colors: isDark ? '#94a3b8' : '#64748b',
-            fontSize: isMobile ? '10px' : '11px',
+            fontSize: '11px',
             fontWeight: 600
           }
         },
@@ -1260,10 +1294,10 @@ export const Charts = {
       },
       yaxis: {
         labels: {
-          maxWidth: isMobile ? 76 : 165,
+          maxWidth: 165,
           style: {
             colors: isDark ? '#cbd5e1' : '#334155',
-            fontSize: isMobile ? '10px' : '11px',
+            fontSize: '11px',
             fontWeight: 700
           }
         }
@@ -1334,33 +1368,10 @@ export const Charts = {
             </div>
           `;
         }
-      },
-      responsive: [
-        {
-          breakpoint: 640,
-          options: {
-            yaxis: {
-              labels: {
-                maxWidth: 110,
-                style: { fontSize: '10px' }
-              }
-            },
-            dataLabels: {
-              offsetX: 8,
-              style: { fontSize: '11.5px', fontWeight: 800 }
-            },
-            legend: {
-              position: 'bottom',
-              horizontalAlign: 'center'
-            }
-          }
-        }
-      ]
+      }
     };
 
-    if (this.instances[instanceKey]) {
-      this.instances[instanceKey].destroy();
-    }
+    this.destroyChartInstance(instanceKey, el);
     el.innerHTML = '';
     el.style.height = '430px';
     el.style.maxHeight = '430px';
@@ -1368,7 +1379,6 @@ export const Charts = {
     el.style.overflowY = 'auto';
     el.style.overflowX = 'hidden';
 
-    // Render ApexCharts inside a child host so ApexCharts' min-height does not override el's 340px scroll viewport
     const chartHost = document.createElement('div');
     chartHost.style.width = '100%';
     el.appendChild(chartHost);
@@ -1376,9 +1386,7 @@ export const Charts = {
     this.instances[instanceKey] = new ApexCharts(chartHost, options);
     this.instances[instanceKey].render();
 
-    // Ensure chart stays responsive to container width changes
     if (typeof ResizeObserver !== 'undefined') {
-      if (el._choResizeObserver) el._choResizeObserver.disconnect();
       let lastWidth = el.clientWidth;
       el._choResizeObserver = new ResizeObserver((entries) => {
         const w = Math.round(entries[0]?.contentRect?.width || 0);
@@ -1392,6 +1400,126 @@ export const Charts = {
     this.renderNipAnnualTargetGrid(validAntigens);
   },
   // END - renderNipAntigenChart
+
+  // START - _renderMobileAntigenComparisonList: Zero-scroll-trap ranked dual-bar list with family filter chips
+  _renderMobileAntigenComparisonList(el, validAntigens, categories, series, years) {
+    const groups = [
+      { id: 'all', label: 'All', test: () => true },
+      { id: 'birth', label: 'At Birth', test: (name) => /bcg|hepa/i.test(name) },
+      { id: 'dpt_opv', label: 'DPT & OPV', test: (name) => /dpt|penta|opv/i.test(name) },
+      { id: 'pcv_ipv', label: 'PCV & IPV', test: (name) => /pcv|ipv/i.test(name) },
+      { id: 'mmr_fic', label: 'MMR & FIC', test: (name) => /mcv|mmr|fic|cic|fully|td/i.test(name) }
+    ];
+
+    const activeFilter = this._mobileAntigenFilter || 'all';
+    const prevYear = years[0] || '2025';
+    const currYear = years[1] || '2026';
+    const prevSeries = series[0]?.data || [];
+    const currSeries = series[1]?.data || [];
+
+    const maxVal = Math.max(1, ...prevSeries.map(Number), ...currSeries.map(Number));
+    const maxTarget = validAntigens.reduce((m, a) => Math.max(m, Number(a?.target || 0)), 0);
+
+    const rows = categories.map((name, idx) => ({
+      name,
+      target: Number(validAntigens[idx]?.target || 0),
+      prevVal: Number(prevSeries[idx] || 0),
+      currVal: Number(currSeries[idx] || 0)
+    }));
+
+    const render = (filterId) => {
+      this._mobileAntigenFilter = filterId;
+      const activeGroup = groups.find((g) => g.id === filterId) || groups[0];
+      const filtered = rows.filter((r) => activeGroup.test(r.name));
+
+      const chipsHtml = groups.map((g) => {
+        const isActive = g.id === filterId;
+        const count = rows.filter((r) => g.test(r.name)).length;
+        return `
+          <button type="button"
+                  data-antigen-filter="${g.id}"
+                  aria-pressed="${String(isActive)}"
+                  class="min-h-[38px] px-3 py-1.5 rounded-full text-[11.5px] font-bold border transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#0b2a5b] dark:bg-sky-500 text-white border-[#0b2a5b] dark:border-sky-500 shadow-xs'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100'
+                  }">
+            ${this.escapeHtml(g.label)} <span class="${isActive ? 'text-white/80' : 'text-slate-400'} font-money">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const listHtml = filtered.length
+        ? filtered.map((row) => {
+            const diff = row.currVal - row.prevVal;
+            const diffSign = diff > 0 ? '+' : '';
+            const diffCls = diff > 0
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+              : diff < 0
+                ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
+                : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+            const covPct = row.target > 0 ? Math.round((row.currVal / row.target) * 100) : 0;
+            const prevScale = Math.max(0, Math.min(1, row.prevVal / maxVal));
+            const currScale = Math.max(0, Math.min(1, row.currVal / maxVal));
+
+            return `
+              <div class="py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-b-0 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 truncate">${this.escapeHtml(row.name)}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${row.target > 0 ? `<span class="text-[11px] font-money font-semibold text-slate-500 dark:text-slate-400">${covPct}%</span>` : ''}
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-full border text-[10px] font-money font-extrabold ${diffCls}">
+                      ${diffSign}${diff.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="w-9 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 font-money shrink-0">${this.escapeHtml(prevYear)}</span>
+                    <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div class="h-full w-full rounded-full bg-[#007a64] cho-progress-fill" style="transform: scaleX(${prevScale.toFixed(4)})"></div>
+                    </div>
+                    <span class="w-11 text-right text-[11.5px] font-money font-bold text-slate-700 dark:text-slate-200 shrink-0">${row.prevVal.toLocaleString()}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-9 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 font-money shrink-0">${this.escapeHtml(currYear)}</span>
+                    <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div class="h-full w-full rounded-full bg-[#005bf8] cho-progress-fill" style="transform: scaleX(${currScale.toFixed(4)})"></div>
+                    </div>
+                    <span class="w-11 text-right text-[11.5px] font-money font-extrabold text-[#0b2a5b] dark:text-sky-300 shrink-0">${row.currVal.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="py-4 text-center text-xs text-slate-500 dark:text-slate-400">No antigens in this group.</p>`;
+
+      el.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter antigens by vaccine group">
+            ${chipsHtml}
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[11px] px-0.5 text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-[#007a64]"></span>${this.escapeHtml(prevYear)}</span>
+              <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-[#005bf8]"></span>${this.escapeHtml(currYear)}</span>
+            </div>
+            ${maxTarget > 0 ? `<span class="font-semibold font-money">Target: ${maxTarget.toLocaleString()}</span>` : ''}
+          </div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-antigen-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => render(btn.dataset.antigenFilter));
+      });
+    };
+
+    render(activeFilter);
+  },
+  // END - _renderMobileAntigenComparisonList
 
   // START - renderNipAnnualTargetGrid: Renders all Age-Group Vaccine Coverage cards (2025 vs 2026) from Newborn TCL data
   renderNipAnnualTargetGrid(_antigens = []) {
@@ -1508,7 +1636,7 @@ export const Charts = {
       '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>'
     );
 
-    const renderCard = (item, showPrefix = false) => {
+    const renderCard = (item, showPrefix = false, mobileCompact = false) => {
       const prevLabel = showPrefix ? `${item.label} ${prevYear}` : prevYear;
       const recLabel = showPrefix ? `${item.label} ${recentYear}` : recentYear;
       const pctDelta = item.recPct - item.prevPct;
@@ -1519,27 +1647,30 @@ export const Charts = {
         : pctDelta < 0
           ? 'bg-rose-400/25 text-white border-rose-200/40'
           : 'bg-white/20 text-white/90 border-white/25';
+      const prevScale = Math.max(0, Math.min(1, item.prevPct / 100));
+      const recScale = Math.max(0, Math.min(1, item.recPct / 100));
 
       return `
-        <div class="group relative overflow-hidden rounded-xl ${item.accent} text-white p-4 shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 flex flex-col justify-between gap-3 border border-white/15">
-          <svg class="absolute right-2 bottom-1.5 w-16 h-16 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="cho-hover-lift group relative overflow-hidden rounded-xl ${item.accent} text-white ${mobileCompact ? 'p-3.5' : 'p-4'} shadow-sm flex flex-col justify-between gap-2.5 border border-white/15">
+          ${mobileCompact ? '' : `
+          <svg class="absolute left-3 bottom-1.5 w-12 h-12 text-white/10 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             ${item.svgPath || ''}
-          </svg>
+          </svg>`}
           <div class="relative z-10 flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider drop-shadow-xs">${item.label}</span>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider">${item.label}</span>
             <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${deltaBadgeCls}">
               <span>${deltaSymbol}</span>
               <span>${deltaSign}${pctDelta}% YoY</span>
             </span>
           </div>
-          <div class="relative z-10 space-y-2.5 bg-black/10 rounded-lg p-2.5 border border-white/10">
+          <div class="relative z-10 space-y-2 bg-black/15 rounded-lg p-2.5 border border-white/10">
             <div class="space-y-1">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="text-white/90">${prevLabel} : <strong class="font-money text-white">${item.prevCount.toLocaleString()}</strong></span>
                 <span class="font-money font-extrabold">${item.prevPct}%</span>
               </div>
               <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
-                <div class="h-full rounded-full bg-white/85 transition-all duration-500" style="width: ${Math.min(100, item.prevPct)}%"></div>
+                <div class="h-full w-full rounded-full bg-white/85 cho-progress-fill" style="transform: scaleX(${prevScale.toFixed(4)})"></div>
               </div>
             </div>
             <div class="space-y-1">
@@ -1548,7 +1679,7 @@ export const Charts = {
                 <span class="font-money font-extrabold">${item.recPct}%</span>
               </div>
               <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
-                <div class="h-full rounded-full bg-white transition-all duration-500" style="width: ${Math.min(100, item.recPct)}%"></div>
+                <div class="h-full w-full rounded-full bg-white cho-progress-fill" style="transform: scaleX(${recScale.toFixed(4)})"></div>
               </div>
             </div>
           </div>
@@ -1556,11 +1687,56 @@ export const Charts = {
       `;
     };
 
+    if (this.isMobileViewport()) {
+      const tabs = [
+        { id: '0-5', label: '0–5 mos', count: page1Items.length, items: page1Items, showPrefix: false },
+        { id: '6-11', label: '6–11 mos', count: 1, items: [mmr1Item], showPrefix: true },
+        { id: '12-59', label: '12–59 mos', count: 1, items: [mmr2Item], showPrefix: true }
+      ];
+      const renderMobileTabs = (activeId) => {
+        this._mobileAgeGroupTab = activeId;
+        const activeTab = tabs.find((t) => t.id === activeId) || tabs[0];
+        const tabButtonsHtml = tabs.map((t) => {
+          const isActive = t.id === activeTab.id;
+          return `
+            <button type="button"
+                    role="tab"
+                    data-age-group-tab="${t.id}"
+                    aria-selected="${String(isActive)}"
+                    class="flex-1 min-h-[44px] px-2 py-2 rounded-lg text-[11px] font-bold transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? 'bg-white dark:bg-slate-900 text-[#0b2a5b] dark:text-sky-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                    }">
+              ${t.label} <span class="font-money opacity-70">(${t.count})</span>
+            </button>
+          `;
+        }).join('');
+
+        gridEl.innerHTML = `
+          <div class="space-y-3">
+            <div role="tablist" aria-label="Infant age group vaccine coverage" class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+              ${tabButtonsHtml}
+            </div>
+            <div role="tabpanel" class="space-y-2.5">
+              ${activeTab.items.map((it) => renderCard(it, activeTab.showPrefix, true)).join('')}
+            </div>
+          </div>
+        `;
+
+        gridEl.querySelectorAll('[data-age-group-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => renderMobileTabs(btn.dataset.ageGroupTab));
+        });
+      };
+      renderMobileTabs(this._mobileAgeGroupTab || '0-5');
+      return;
+    }
+
     gridEl.innerHTML = `
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">Infants aged 0-5 months</h4>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">3 Vaccines</span>
+          <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">Infants aged 0-5 months</h4>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3 Vaccines</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           ${page1Items.map((it) => renderCard(it, false)).join('')}
@@ -1569,15 +1745,15 @@ export const Charts = {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">Infants aged 6-11 months</h4>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">MMR1</span>
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">Infants aged 6-11 months</h4>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-900/50 text-sky-700 dark:text-sky-200">MMR1</span>
           </div>
           ${renderCard(mmr1Item, true)}
         </div>
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight">Infants aged 12-59 months</h4>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">MMR2</span>
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">Infants aged 12-59 months</h4>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-200">MMR2</span>
           </div>
           ${renderCard(mmr2Item, true)}
         </div>
@@ -1586,30 +1762,40 @@ export const Charts = {
   },
   // END - renderNipAnnualTargetGrid
 
-  // START - renderNipCatchmentChart: Renders Clustered Bar Graph (Total Children vs Auto-Sync FIC)
-  async renderNipCatchmentChart(catchments, totalFicAccomplished = 0, suffix = '') {
+  // START - renderNipCatchmentChart: Mobile unified barangay leaderboard (<640px) | Desktop ApexCharts cluster bar (>=640px)
+  async renderNipCatchmentChart(catchments, totalFicAccomplished = 0, suffix = '', totalTrackedChildren = null) {
     const el = document.getElementById(`cho-nip-catchments-chart${suffix}`);
     const summaryEl = document.getElementById(`cho-nip-catchments-summary${suffix}`);
     const instanceKey = `nipCatchments${suffix}`;
     if (!el) return;
+
+    const valid = (Array.isArray(catchments) ? catchments : []).filter(
+      (c) => Number(c.total_children || c.fic_total || 0) > 0 || Number(c.barangays || 0) > 0
+    );
+    const totalFicSum = valid.reduce((sum, c) => sum + Number(c.fic_total || 0), 0);
+    const displayTotalFic = totalFicAccomplished > 0 ? totalFicAccomplished : totalFicSum;
+    const totalChildrenSum = valid.reduce((sum, c) => sum + Number(c.total_children ?? c.fic_total ?? 0), 0);
+    const effectiveTotal = (Number.isFinite(Number(totalTrackedChildren)) && Number(totalTrackedChildren) > 0)
+      ? Number(totalTrackedChildren)
+      : Math.max(totalChildrenSum, displayTotalFic);
+    const totalPendingSum = Math.max(0, effectiveTotal - displayTotalFic);
+
+    if (this.isMobileViewport()) {
+      this.destroyChartInstance(instanceKey, el);
+      this._renderMobileBarangayLeaderboard(el, valid);
+      this.renderNipFicDonutChart(displayTotalFic, totalPendingSum, suffix);
+      this.renderNipCatchmentShareTableChart(catchments, suffix);
+      return;
+    }
 
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
     if (typeof ApexCharts !== 'function') return;
 
-    if (this.instances[instanceKey]) {
-      this.instances[instanceKey].destroy();
-      delete this.instances[instanceKey];
-    }
+    this.destroyChartInstance(instanceKey, el);
 
-    const valid = (Array.isArray(catchments) ? catchments : []).filter(
-      (c) => Number(c.total_children || c.fic_total || 0) > 0 || Number(c.barangays || 0) > 0
-    );
     const isDark = this.isDark();
-    const totalFicSum = valid.reduce((sum, c) => sum + Number(c.fic_total || 0), 0);
-    const displayTotalFic = totalFicAccomplished > 0 ? totalFicAccomplished : totalFicSum;
-
     const categories = valid.map((c) => c.name || 'Catchment');
     const childrenData = valid.map((c) => Number(c.total_children ?? c.fic_total ?? 0));
     const ficData = valid.map((c) => Number(c.fic_total || 0));
@@ -1619,6 +1805,7 @@ export const Charts = {
       return Math.max(0, Number(c.pending_total ?? (childrenCount - ficCount)));
     });
     const hasPending = pendingData.some((v) => v > 0);
+    const maxBarVal = Math.max(1, ...childrenData, ...ficData, ...pendingData);
 
     const series = [
       { name: 'Total Children', data: childrenData },
@@ -1639,7 +1826,7 @@ export const Charts = {
         fontFamily: 'Poppins, Averta, sans-serif',
         background: 'transparent',
         toolbar: { show: false },
-        animations: { enabled: true, easing: 'easeinout', speed: 450 }
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       plotOptions: {
         bar: {
@@ -1680,6 +1867,11 @@ export const Charts = {
         axisTicks: { show: false }
       },
       yaxis: {
+        min: 0,
+        max: maxBarVal <= 5 ? Math.max(2, maxBarVal) : undefined,
+        tickAmount: maxBarVal <= 5 ? Math.max(2, maxBarVal) : 5,
+        forceNiceScale: true,
+        decimalsInFloat: 0,
         title: {
           text: 'Children Count',
           style: {
@@ -1693,7 +1885,10 @@ export const Charts = {
             fontSize: '11px',
             colors: isDark ? '#94a3b8' : '#64748b'
           },
-          formatter: (val) => Number(val || 0).toLocaleString()
+          formatter: (val) => {
+            const num = Number(val);
+            return Number.isInteger(num) ? num.toLocaleString() : '';
+          }
         }
       },
       grid: {
@@ -1725,9 +1920,9 @@ export const Charts = {
           const pct = showPct ? ((barVal / childrenCount) * 100).toFixed(1) : null;
           return `
             <div class="px-3 py-2 text-xs bg-white text-slate-800 border border-slate-200 rounded-lg shadow-md">
-              <div class="font-bold text-slate-900 mb-1">${item.name}${brgyCount > 0 ? ` <span class="text-slate-400 font-semibold">(${brgyCount} Brgy)</span>` : ''}</div>
+              <div class="font-bold text-slate-900 mb-1">${this.escapeHtml(item.name)}${brgyCount > 0 ? ` <span class="text-slate-400 font-semibold">(${brgyCount} Brgy)</span>` : ''}</div>
               <div class="flex items-center justify-between gap-4">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background-color: ${barColor};"></span>${seriesName}</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background-color: ${barColor};"></span>${this.escapeHtml(seriesName)}</span>
                 <strong class="font-mono" style="color: ${barColor};">${barVal.toLocaleString()}</strong>
               </div>
               ${pct !== null ? `
@@ -1738,18 +1933,7 @@ export const Charts = {
             </div>
           `;
         }
-      },
-      responsive: [
-        {
-          breakpoint: 640,
-          options: {
-            chart: { height: 440 },
-            plotOptions: { bar: { columnWidth: '72%' } },
-            dataLabels: { enabled: false },
-            xaxis: { labels: { rotate: -40, style: { fontSize: '10px' } } }
-          }
-        }
-      ]
+      }
     };
 
     el.innerHTML = '';
@@ -1757,7 +1941,6 @@ export const Charts = {
     this.instances[instanceKey].render();
 
     if (typeof ResizeObserver !== 'undefined') {
-      if (el._choResizeObserver) el._choResizeObserver.disconnect();
       let lastWidth = el.clientWidth;
       el._choResizeObserver = new ResizeObserver((entries) => {
         const w = Math.round(entries[0]?.contentRect?.width || 0);
@@ -1769,7 +1952,7 @@ export const Charts = {
       el._choResizeObserver.observe(el);
     }
 
-    // Render gradient Catchment summary cards with bottom-right SVG watermarks matching Chart 1 & #cho-nip-stats-grid2
+    // Desktop Catchment snapshot cards with non-overlapping corner icon & GPU scaleX bars
     if (summaryEl && valid.length > 0) {
       const cardThemes = [
         'bg-gradient-to-br from-[#2575fc] to-[#003eb3]',
@@ -1783,36 +1966,134 @@ export const Charts = {
         const childrenCount = Number(c.total_children ?? c.fic_total ?? 0);
         const ficCount = Number(c.fic_total || 0);
         const sharePct = childrenCount > 0 ? ((ficCount / childrenCount) * 100) : 0;
-        const barWidth = Math.max(0, Math.min(100, sharePct)).toFixed(1);
+        const barScale = Math.max(0, Math.min(1, sharePct / 100));
         const themeCls = cardThemes[idx % cardThemes.length];
         return `
-          <div class="group relative overflow-hidden rounded-xl ${themeCls} text-white p-3.5 sm:p-4 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-2.5">
-            <svg class="absolute right-2 bottom-1.5 w-14 h-14 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="cho-hover-lift relative overflow-hidden rounded-xl ${themeCls} text-white p-3.5 sm:p-4 shadow-xs flex flex-col justify-between gap-2.5">
+            <svg class="absolute left-2.5 bottom-3 w-10 h-10 text-white/10 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
             <div class="relative z-10 flex items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-white/95 truncate" title="${c.name}">${c.name}</span>
-              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0">${sharePct.toFixed(0)}%</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-white/95 truncate" title="${this.escapeHtml(c.name)}">${this.escapeHtml(c.name)}</span>
+              <span class="text-[11px] font-extrabold font-money px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0">${sharePct.toFixed(0)}%</span>
             </div>
             <div class="relative z-10 flex items-baseline justify-between gap-1">
               <span class="font-money text-xl font-black text-white leading-none">${ficCount.toLocaleString()}</span>
-              <span class="text-[11px] font-semibold text-white/80">/ ${childrenCount.toLocaleString()}</span>
+              <span class="text-[11px] font-semibold font-money text-white/85">/ ${childrenCount.toLocaleString()}</span>
             </div>
             <div class="relative z-10 w-full h-1.5 rounded-full bg-white/25 overflow-hidden">
-              <div class="h-full rounded-full bg-white transition-all duration-300" style="width: ${barWidth}%"></div>
+              <div class="h-full w-full rounded-full bg-white cho-progress-fill" style="transform: scaleX(${barScale.toFixed(4)})"></div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    const totalChildrenSum = valid.reduce((sum, c) => sum + Number(c.total_children ?? c.fic_total ?? 0), 0);
-    const totalPendingSum = Math.max(0, totalChildrenSum - displayTotalFic);
     this.renderNipFicDonutChart(displayTotalFic, totalPendingSum, suffix);
     this.renderNipCatchmentShareTableChart(catchments, suffix);
   },
   // END - renderNipCatchmentChart
+
+  // START - _renderMobileBarangayLeaderboard: Unified stacked-progress barangay list replacing vertical bars + snapshot cards
+  _renderMobileBarangayLeaderboard(el, valid) {
+    if (!valid.length) {
+      el.innerHTML = `<p class="py-4 text-center text-xs text-slate-500 dark:text-slate-400">No barangay immunization records for this period.</p>`;
+      return;
+    }
+
+    const items = valid.map((c) => {
+      const total = Math.max(0, Number(c.total_children ?? c.fic_total ?? 0));
+      const fic = Math.max(0, Number(c.fic_total || 0));
+      const pending = Math.max(0, Number(c.pending_total ?? (total - fic)));
+      const pct = total > 0 ? (fic / total) * 100 : 0;
+      return { name: c.name || 'Barangay', total, fic, pending, pct };
+    });
+
+    const sorts = [
+      { id: 'lowest', label: 'Lowest %' },
+      { id: 'highest', label: 'Highest %' },
+      { id: 'total', label: 'Most Children' }
+    ];
+
+    const render = (sortId) => {
+      this._mobileBrgySort = sortId;
+      const sorted = [...items].sort((a, b) => {
+        if (sortId === 'highest') return (b.pct - a.pct) || (b.fic - a.fic);
+        if (sortId === 'total') return (b.total - a.total) || (b.pct - a.pct);
+        return (a.pct - b.pct) || (b.pending - a.pending);
+      });
+
+      const chipsHtml = sorts.map((s) => {
+        const isActive = s.id === sortId;
+        return `
+          <button type="button"
+                  data-brgy-sort="${s.id}"
+                  aria-pressed="${String(isActive)}"
+                  class="min-h-[38px] px-3 py-1.5 rounded-full text-[11px] font-bold border transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#0b2a5b] dark:bg-sky-500 text-white border-[#0b2a5b] dark:border-sky-500 shadow-xs'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100'
+                  }">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+
+      const rowsHtml = sorted.map((row) => {
+        const pctRound = Math.round(row.pct);
+        const badgeCls = row.pct >= 80
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+          : row.pct >= 40
+            ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
+            : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+        const ficFlex = row.total > 0 ? Math.max(0, Math.min(100, (row.fic / row.total) * 100)) : 0;
+        const pendingFlex = row.total > 0 ? Math.max(0, 100 - ficFlex) : 0;
+
+        return `
+          <div class="py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-b-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100">${this.escapeHtml(row.name)}</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-money font-extrabold shrink-0 ${badgeCls}">${pctRound}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex" aria-label="${pctRound}% completed">
+              ${ficFlex > 0 ? `<div class="h-full bg-emerald-500" style="width: ${ficFlex.toFixed(1)}%"></div>` : ''}
+              ${pendingFlex > 0 ? `<div class="h-full bg-rose-500" style="width: ${pendingFlex.toFixed(1)}%"></div>` : ''}
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-money text-slate-500 dark:text-slate-400">
+              <span><strong class="text-emerald-700 dark:text-emerald-400">${row.fic.toLocaleString()}</strong> FIC &middot; <strong class="text-rose-600 dark:text-rose-400">${row.pending.toLocaleString()}</strong> Pending</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">${row.total.toLocaleString()} Total</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>FIC Completed</span>
+              <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Not Yet</span>
+            </div>
+            <span class="font-semibold font-money">${items.length} Barangays</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Sort barangays">
+            ${chipsHtml}
+          </div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-brgy-sort]').forEach((btn) => {
+        btn.addEventListener('click', () => render(btn.dataset.brgySort));
+      });
+    };
+
+    render(this._mobileBrgySort || 'lowest');
+  },
+  // END - _renderMobileBarangayLeaderboard
 
   // START - renderNipCatchmentShareTableChart: Renders Catchment Immunization Share Table Chart
   // Uses NIP Quarterly `catchment` grouping, NIP Population `nip-pop-view-fic-completed-card` FIC count logic,
@@ -1921,16 +2202,70 @@ export const Charts = {
     if (!rows.length) return;
 
     const isDark = this.isDark();
-    const escapeHtml = (str) => String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    const escapeHtml = (str) => this.escapeHtml(str);
 
     const totalBrgys = rows.reduce((sum, r) => sum + r.brgys, 0);
     const totalFic = rows.reduce((sum, r) => sum + r.fic, 0);
     const totalTarget = rows.reduce((sum, r) => sum + r.target, 0);
     const totalPct = totalTarget > 0 ? ((totalFic / totalTarget) * 100) : 0;
+
+    if (this.isMobileViewport()) {
+      const mobileRowsHtml = rows.map((row) => {
+        const isZero = row.fic <= 0 && row.brgys <= 0;
+        const pctScale = Math.max(0, Math.min(1, row.pct / 100));
+        const dotCls = isZero ? 'bg-rose-500' : (row.fic > 0 ? 'bg-[#007a64]' : 'bg-rose-400');
+        const fillCls = row.pct > 0 ? 'bg-[#007a64]' : 'bg-rose-400';
+        const pctTextCls = row.pct > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300';
+
+        return `
+          <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900/60 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center gap-2 min-w-0 text-[12px] font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                <span class="w-2 h-2 rounded-full shrink-0 ${dotCls}"></span>
+                <span class="break-words">${escapeHtml(row.name)}</span>
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800 text-[10.5px] font-money font-bold shrink-0">
+                ${row.brgys.toLocaleString()} Brgys
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-[11.5px] font-money">
+              <span class="text-slate-600 dark:text-slate-400">FIC: <strong class="text-slate-900 dark:text-white">${row.fic.toLocaleString()}</strong></span>
+              <span class="font-extrabold ${pctTextCls}">${row.pct.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-rose-100 dark:bg-rose-950/60 overflow-hidden">
+              <div class="h-full w-full rounded-full ${fillCls} cho-progress-fill" style="transform: scaleX(${pctScale.toFixed(4)})"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="grid grid-cols-3 gap-2 rounded-xl bg-[#0b2a5b] text-white p-3 text-center">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wide text-white/75">Catchments</div>
+              <div class="text-sm font-black font-money mt-0.5">${rows.length} <span class="text-[11px] font-semibold text-white/75">&middot; ${totalBrgys}</span></div>
+            </div>
+            <div class="min-w-0 border-x border-white/15 px-1">
+              <div class="text-[10px] font-bold uppercase tracking-wide text-white/75">FIC Total</div>
+              <div class="text-sm font-black font-money mt-0.5">${totalFic.toLocaleString()}</div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wide text-white/75">Coverage</div>
+              <div class="text-sm font-black font-money mt-0.5">${totalPct.toFixed(1)}%</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${mobileRowsHtml}
+          </div>
+          <div class="flex items-center justify-center gap-4 text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#007a64]"></span>Active (&ge;1 FIC)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span>0 / Inactive</span>
+          </div>
+        </div>
+      `;
+      return;
+    }
 
     const maxBrgys = Math.max(1, ...rows.map((r) => r.brgys));
     const maxFic = Math.max(1, ...rows.map((r) => r.fic));
@@ -1955,7 +2290,7 @@ export const Charts = {
       const brgysStyle = getCellHeatStyle(row.brgys, maxBrgys, '2, 132, 199', zeroCellStyle);
       const ficStyle = getCellHeatStyle(row.fic, maxFic, '0, 91, 248', zeroCellStyle);
       const pctStyle = getCellHeatStyle(row.pct, maxPct, '0, 122, 100', zeroCellStyle);
-      const pctBarWidth = Math.max(0, Math.min(100, row.pct)).toFixed(1);
+      const pctScale = Math.max(0, Math.min(1, row.pct / 100));
 
       const rowBorderCls = isDark ? 'border-slate-700/70 hover:bg-slate-800/60' : 'border-slate-200/80 hover:bg-slate-50/90';
       const nameTextCls = isZero
@@ -1972,25 +2307,25 @@ export const Charts = {
       const barFillCls = row.pct <= 0 ? 'bg-rose-400' : 'bg-[#007a64]';
 
       return `
-        <tr class="border-b ${rowBorderCls} transition-colors">
-          <td class="px-3 py-2 text-xs font-bold whitespace-nowrap ${nameTextCls}">
+        <tr class="border-b ${rowBorderCls} transition-colors duration-150">
+          <td class="px-2.5 xl:px-3 py-2 text-xs font-bold whitespace-normal break-words max-w-[190px] ${nameTextCls}">
             <span class="inline-flex items-center gap-2">
               <span class="w-2 h-2 rounded-full shrink-0 ${dotCls}"></span>
               <span>${escapeHtml(row.name)}</span>
             </span>
           </td>
-          <td class="px-3 py-2 text-xs font-mono font-bold text-right tabular-nums ${brgysTextCls}" style="${brgysStyle}">
+          <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-bold text-right tabular-nums ${brgysTextCls}" style="${brgysStyle}">
             ${row.brgys.toLocaleString()}
           </td>
-          <td class="px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums ${ficTextCls}" style="${ficStyle}">
+          <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums ${ficTextCls}" style="${ficStyle}">
             ${row.fic.toLocaleString()}
           </td>
-          <td class="px-3 py-2 text-xs font-mono font-bold text-right tabular-nums min-w-[140px] ${pctTextCls}" style="${pctStyle}">
-            <div class="flex items-center justify-end gap-2.5">
-              <div class="w-16 sm:w-20 h-1.5 rounded-full overflow-hidden ${barTrackCls}" aria-hidden="true">
-                <div class="h-full rounded-full ${barFillCls} transition-all duration-300" style="width: ${pctBarWidth}%"></div>
+          <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-bold text-right tabular-nums ${pctTextCls}" style="${pctStyle}">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-12 xl:w-16 h-1.5 rounded-full overflow-hidden shrink-0 ${barTrackCls}" aria-hidden="true">
+                <div class="h-full w-full rounded-full ${barFillCls} cho-progress-fill" style="transform: scaleX(${pctScale.toFixed(4)})"></div>
               </div>
-              <span class="w-12 text-right">${row.pct.toFixed(1)}%</span>
+              <span class="w-11 text-right shrink-0">${row.pct.toFixed(1)}%</span>
             </div>
           </td>
         </tr>
@@ -2014,10 +2349,10 @@ export const Charts = {
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="${theadCls}">
-                <th scope="col" class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider">Catchment</th>
-                <th scope="col" class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right">Brgys</th>
-                <th scope="col" class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right">FIC Total</th>
-                <th scope="col" class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right">Coverage %</th>
+                <th scope="col" class="px-2.5 xl:px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider">Catchment</th>
+                <th scope="col" class="px-2.5 xl:px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right whitespace-nowrap">Brgys</th>
+                <th scope="col" class="px-2.5 xl:px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right whitespace-nowrap">FIC Total</th>
+                <th scope="col" class="px-2.5 xl:px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-right whitespace-nowrap">Coverage %</th>
               </tr>
             </thead>
             <tbody>
@@ -2025,10 +2360,10 @@ export const Charts = {
             </tbody>
             <tfoot>
               <tr class="${tfootCls}">
-                <td class="px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider">Total (${rows.length} Catchments)</td>
-                <td class="px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalBrgys.toLocaleString()}</td>
-                <td class="px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalFic.toLocaleString()}</td>
-                <td class="px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalPct.toFixed(1)}%</td>
+                <td class="px-2.5 xl:px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider">Total (${rows.length} Catchments)</td>
+                <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalBrgys.toLocaleString()}</td>
+                <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalFic.toLocaleString()}</td>
+                <td class="px-2.5 xl:px-3 py-2 text-xs font-mono font-extrabold text-right tabular-nums">${totalPct.toFixed(1)}%</td>
               </tr>
             </tfoot>
           </table>
@@ -2061,31 +2396,97 @@ export const Charts = {
   },
   // END - renderNipCatchmentShareTableChart
 
-  // START - renderNipFicDonutChart: Subchild Donut/Pie Chart comparing Auto-Sync FIC vs Not Yet
+  // START - renderNipFicDonutChart: Mobile compact semi-arc completion card (<640px) | Desktop ApexCharts Pie (>=640px)
   async renderNipFicDonutChart(ficCount = 0, notYetCount = 0, suffix = '') {
     const el = document.getElementById(`cho-nip-fic-donut-chart${suffix}`);
     const instanceKey = `nipFicDonut${suffix}`;
     if (!el) return;
+
+    const fic = Math.max(0, Number(ficCount || 0));
+    const notYet = Math.max(0, Number(notYetCount || 0));
+    const totalTracked = fic + notYet;
+    const ficPct = totalTracked > 0 ? (fic / totalTracked) * 100 : 0;
+    const notYetPct = totalTracked > 0 ? (notYet / totalTracked) * 100 : 0;
+
+    if (this.isMobileViewport()) {
+      this.destroyChartInstance(instanceKey, el);
+      const radius = 84;
+      const circumference = Math.PI * radius;
+      const dashOffset = circumference * (1 - Math.max(0, Math.min(1, ficPct / 100)));
+
+      el.innerHTML = `
+        <div class="w-full space-y-3">
+          <div class="relative mx-auto w-[210px] h-[116px] flex items-end justify-center">
+            <svg viewBox="0 0 210 116" class="w-full h-full overflow-visible" aria-hidden="true">
+              <path d="M 21 105 A ${radius} ${radius} 0 0 1 189 105"
+                    fill="none"
+                    stroke="currentColor"
+                    class="text-rose-100 dark:text-rose-950/70"
+                    stroke-width="18"
+                    stroke-linecap="round" />
+              ${fic > 0 ? `
+              <path d="M 21 105 A ${radius} ${radius} 0 0 1 189 105"
+                    fill="none"
+                    stroke="#059669"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                    stroke-dasharray="${circumference.toFixed(2)}"
+                    stroke-dashoffset="${dashOffset.toFixed(2)}" />` : ''}
+            </svg>
+            <div class="absolute inset-x-0 bottom-2 text-center leading-none">
+              <div class="text-3xl font-black font-money text-[#0b2a5b] dark:text-white tracking-tight">${ficPct.toFixed(1)}%</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">FIC Rate</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/70 text-center">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>FIC Completed</span>
+              </div>
+              <div class="mt-1 flex items-baseline justify-center gap-1.5 font-money">
+                <span class="text-xl font-black text-emerald-900 dark:text-emerald-100">${fic.toLocaleString()}</span>
+                <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">(${ficPct.toFixed(1)}%)</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/70 text-center">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-800 dark:text-rose-300">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span>Not Yet</span>
+              </div>
+              <div class="mt-1 flex items-baseline justify-center gap-1.5 font-money">
+                <span class="text-xl font-black text-rose-900 dark:text-rose-100">${notYet.toLocaleString()}</span>
+                <span class="text-xs font-bold text-rose-700 dark:text-rose-300">(${notYetPct.toFixed(1)}%)</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+            Total Tracked Children: <strong class="font-money text-slate-800 dark:text-slate-100">${totalTracked.toLocaleString()}</strong>
+          </p>
+        </div>
+      `;
+      return;
+    }
+
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
     if (typeof ApexCharts !== 'function') return;
 
     const isDark = this.isDark();
-    const popCache = Storage.nipPopulationCache?.get?.();
-    const totalBarangays = Number(
-      popCache?.rows?.length ?? MOCK_NIP_POPULATION?.rows?.length ?? MARAWI_BARANGAYS?.length ?? 0
-    );
     const options = {
-      series: [Number(ficCount || 0), Number(notYetCount || 0)],
+      series: [fic, notYet],
       labels: ['FIC (Completed)', 'Not Yet'],
       colors: ['#059669', '#e11d48'],
       chart: {
         type: 'pie',
         width: '100%',
-        height: 360,
+        height: 330,
         fontFamily: 'Poppins, Averta, sans-serif',
-        background: 'transparent'
+        background: 'transparent',
+        animations: { enabled: !this.prefersReducedMotion(), speed: 320 }
       },
       stroke: { colors: [isDark ? '#1e293b' : '#ffffff'], width: 2 },
       plotOptions: {
@@ -2112,40 +2513,21 @@ export const Charts = {
         itemMargin: { horizontal: 12, vertical: 6 },
         labels: { colors: isDark ? '#cbd5e1' : '#334155' }
       },
-      responsive: [
-        {
-          breakpoint: 640,
-          options: {
-            chart: { height: 300 },
-            plotOptions: { pie: { dataLabels: { offset: -22 } } },
-            dataLabels: { style: { fontSize: '13px' } },
-            legend: { fontSize: '12px' }
-          }
-        }
-      ],
       tooltip: {
         theme: isDark ? 'dark' : 'light',
         y: {
           formatter: (val) => {
             const count = Number(val || 0);
-            const pct = totalBarangays > 0 ? ((count / totalBarangays) * 100).toFixed(1) : '0.0';
-            return `${pct}%`;
+            const pct = totalTracked > 0 ? ((count / totalTracked) * 100).toFixed(1) : '0.0';
+            return `${count.toLocaleString()} (${pct}%)`;
           }
         }
       }
     };
 
-    if (this.instances[instanceKey]) {
-      this.instances[instanceKey].destroy();
-    }
+    this.destroyChartInstance(instanceKey, el);
     el.innerHTML = '';
-    el.style.height = '430px';
-    el.style.maxHeight = '430px';
-    el.style.minHeight = '430px';
-    el.style.overflowY = 'auto';
-    el.style.overflowX = 'hidden';
 
-    // Render ApexCharts inside a child host so ApexCharts' min-height does not override el's 340px scroll viewport
     const chartHost = document.createElement('div');
     chartHost.style.width = '100%';
     el.appendChild(chartHost);
@@ -2161,13 +2543,23 @@ export const Charts = {
     this.initServicesDonutChart();
     if (this.lastNipData && document.getElementById('cho-nip-antigens-chart')) {
       this.renderNipAntigenChart(this.lastNipData.antigens || []);
-      this.renderNipCatchmentChart(this.lastNipData.catchments || [], this.lastNipData.stats?.ficAccomplished || 0);
+      this.renderNipCatchmentChart(
+        this.lastNipData.catchments || [],
+        this.lastNipData.stats?.ficAccomplished || 0,
+        '',
+        this.lastNipData.stats?.annualTarget ?? null
+      );
     }
     if (this.lastNip2Data && (document.getElementById('cho-nip-antigens-chart2') || document.getElementById('cho-nip-antigens-chart'))) {
       const antigensId = document.getElementById('cho-nip-antigens-chart2') ? 'cho-nip-antigens-chart2' : 'cho-nip-antigens-chart';
       const catchSuffix = document.getElementById('cho-nip-catchments-chart2') ? '2' : '';
       this.renderNipAntigenChart(this.lastNip2Data.antigens || [], antigensId, antigensId === 'cho-nip-antigens-chart2' ? 'nipAntigens2' : 'nipAntigens');
-      this.renderNipCatchmentChart(this.lastNip2Data.catchments || [], this.lastNip2Data.fic_accomplished || 0, catchSuffix);
+      this.renderNipCatchmentChart(
+        this.lastNip2Data.catchments || [],
+        this.lastNip2Data.fic_accomplished || 0,
+        catchSuffix,
+        this.lastNip2Data.annual_target ?? null
+      );
     }
   }
 };
