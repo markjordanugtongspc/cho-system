@@ -339,7 +339,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         <svg id="cho-stat-mobile-icon-coverage2" class="sm:hidden w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>
                         </svg>
-                        <span id="cho-stat-label-coverage2" class="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.03em] sm:tracking-wider text-white/95 leading-tight truncate">
+                        <span id="cho-stat-label-coverage2" class="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.03em] sm:tracking-wider text-white/95 leading-tight sm:truncate">
                             Fully Injected
                         </span>
                     </span>

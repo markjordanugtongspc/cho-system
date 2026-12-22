@@ -1200,6 +1200,9 @@ export const Charts = {
     const el = document.getElementById(targetId);
     if (!el) return;
 
+    this._renderSeq = this._renderSeq || {};
+    const seq = (this._renderSeq[instanceKey] = (this._renderSeq[instanceKey] || 0) + 1);
+
     const validAntigens = antigens.filter((a) => a.name && a.name.trim() !== '');
     const { categories, series, years } = this.buildAntigenYearlySeries(validAntigens);
 
@@ -1213,7 +1216,13 @@ export const Charts = {
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
-    if (typeof ApexCharts !== 'function') return;
+    if (seq !== this._renderSeq[instanceKey] || typeof ApexCharts !== 'function') return;
+    if (this.isMobileViewport()) {
+      this.destroyChartInstance(instanceKey, el);
+      this._renderMobileAntigenComparisonList(el, validAntigens, categories, series, years);
+      this.renderNipAnnualTargetGrid(validAntigens);
+      return;
+    }
 
     const chartHeight = Math.max(600, categories.length * Math.max(2, years.length) * 30);
 
@@ -1225,8 +1234,8 @@ export const Charts = {
         type: 'bar',
         width: '100%',
         height: chartHeight,
-        redrawOnParentResize: true,
-        redrawOnWindowResize: true,
+        redrawOnParentResize: false,
+        redrawOnWindowResize: false,
         fontFamily: 'Poppins, Averta, sans-serif',
         toolbar: { show: false },
         zoom: { enabled: false },
@@ -1389,8 +1398,9 @@ export const Charts = {
     if (typeof ResizeObserver !== 'undefined') {
       let lastWidth = el.clientWidth;
       el._choResizeObserver = new ResizeObserver((entries) => {
+        if (this.isMobileViewport() || !this.instances[instanceKey]) return;
         const w = Math.round(entries[0]?.contentRect?.width || 0);
-        if (w > 0 && w !== lastWidth && this.instances[instanceKey]) {
+        if (w >= 120 && w !== lastWidth) {
           lastWidth = w;
           this.instances[instanceKey].updateOptions({ chart: { width: '100%' } }, false, false);
         }
@@ -1769,6 +1779,9 @@ export const Charts = {
     const instanceKey = `nipCatchments${suffix}`;
     if (!el) return;
 
+    this._renderSeq = this._renderSeq || {};
+    const seq = (this._renderSeq[instanceKey] = (this._renderSeq[instanceKey] || 0) + 1);
+
     const valid = (Array.isArray(catchments) ? catchments : []).filter(
       (c) => Number(c.total_children || c.fic_total || 0) > 0 || Number(c.barangays || 0) > 0
     );
@@ -1791,7 +1804,14 @@ export const Charts = {
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
-    if (typeof ApexCharts !== 'function') return;
+    if (seq !== this._renderSeq[instanceKey] || typeof ApexCharts !== 'function') return;
+    if (this.isMobileViewport()) {
+      this.destroyChartInstance(instanceKey, el);
+      this._renderMobileBarangayLeaderboard(el, valid);
+      this.renderNipFicDonutChart(displayTotalFic, totalPendingSum, suffix);
+      this.renderNipCatchmentShareTableChart(catchments, suffix);
+      return;
+    }
 
     this.destroyChartInstance(instanceKey, el);
 
@@ -1823,6 +1843,8 @@ export const Charts = {
       chart: {
         type: 'bar',
         height: 520,
+        redrawOnParentResize: false,
+        redrawOnWindowResize: false,
         fontFamily: 'Poppins, Averta, sans-serif',
         background: 'transparent',
         toolbar: { show: false },
@@ -1943,8 +1965,9 @@ export const Charts = {
     if (typeof ResizeObserver !== 'undefined') {
       let lastWidth = el.clientWidth;
       el._choResizeObserver = new ResizeObserver((entries) => {
+        if (this.isMobileViewport() || !this.instances[instanceKey]) return;
         const w = Math.round(entries[0]?.contentRect?.width || 0);
-        if (w > 0 && w !== lastWidth && this.instances[instanceKey]) {
+        if (w >= 120 && w !== lastWidth) {
           lastWidth = w;
           this.instances[instanceKey].updateOptions({ chart: { width: '100%' } }, false, false);
         }
@@ -2402,13 +2425,16 @@ export const Charts = {
     const instanceKey = `nipFicDonut${suffix}`;
     if (!el) return;
 
+    this._renderSeq = this._renderSeq || {};
+    const seq = (this._renderSeq[instanceKey] = (this._renderSeq[instanceKey] || 0) + 1);
+
     const fic = Math.max(0, Number(ficCount || 0));
     const notYet = Math.max(0, Number(notYetCount || 0));
     const totalTracked = fic + notYet;
     const ficPct = totalTracked > 0 ? (fic / totalTracked) * 100 : 0;
     const notYetPct = totalTracked > 0 ? (notYet / totalTracked) * 100 : 0;
 
-    if (this.isMobileViewport()) {
+    const renderMobileArc = () => {
       this.destroyChartInstance(instanceKey, el);
       const radius = 84;
       const circumference = Math.PI * radius;
@@ -2467,13 +2493,21 @@ export const Charts = {
           </p>
         </div>
       `;
+    };
+
+    if (this.isMobileViewport()) {
+      renderMobileArc();
       return;
     }
 
     if (typeof ApexCharts !== 'function') {
       await this.loadApexCharts();
     }
-    if (typeof ApexCharts !== 'function') return;
+    if (seq !== this._renderSeq[instanceKey] || typeof ApexCharts !== 'function') return;
+    if (this.isMobileViewport()) {
+      renderMobileArc();
+      return;
+    }
 
     const isDark = this.isDark();
     const options = {
@@ -2484,6 +2518,8 @@ export const Charts = {
         type: 'pie',
         width: '100%',
         height: 330,
+        redrawOnParentResize: false,
+        redrawOnWindowResize: false,
         fontFamily: 'Poppins, Averta, sans-serif',
         background: 'transparent',
         animations: { enabled: !this.prefersReducedMotion(), speed: 320 }

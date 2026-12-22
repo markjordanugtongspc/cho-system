@@ -39,7 +39,7 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
                  aria-controls="cho-lang-toast-switcher"
                  aria-expanded="false"
                  aria-label="Change language"
-                 class="inline-flex items-center justify-center gap-1 min-h-[40px] min-w-[40px] px-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-sky-300/60 transition-colors cursor-pointer cho-pressable">
+                 class="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] px-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-sky-300/60 transition-colors cursor-pointer cho-pressable">
             <svg class="w-4 h-4 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
             </svg>
