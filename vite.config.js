@@ -1,8 +1,71 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { spawn } from 'child_process';
 import fs from 'fs';
+import net from 'net';
 import path from 'path';
 import os from 'os';
+
+const PHP_HOST = '127.0.0.1';
+const PHP_PORT = Number(process.env.PHP_DEV_PORT) || 8000;
+const PHP_ORIGIN = `http://${PHP_HOST}:${PHP_PORT}`;
+
+function isPortOpen(host, port) {
+  return new Promise((resolve) => {
+    const socket = net.createConnection({ host, port });
+    socket.setTimeout(200);
+    socket.once('connect', () => { socket.destroy(); resolve(true); });
+    socket.once('timeout', () => { socket.destroy(); resolve(false); });
+    socket.once('error', () => resolve(false));
+  });
+}
+
+/**
+ * Starts PHP's built-in server (via router.php) when `npm run dev` runs
+ * so opening http://localhost:5180/ renders the PHP app with Vite HMR.
+ */
+function phpDevServerPlugin() {
+  return {
+    name: 'cho-php-dev-server',
+    configureServer(server) {
+      let phpProc = null;
+
+      const startPhp = async () => {
+        if (await isPortOpen(PHP_HOST, PHP_PORT)) {
+          return;
+        }
+        const routerPath = path.resolve(process.cwd(), 'router.php');
+        if (!fs.existsSync(routerPath)) {
+          return;
+        }
+
+        phpProc = spawn('php', ['-S', `${PHP_HOST}:${PHP_PORT}`, routerPath], {
+          cwd: process.cwd(),
+          stdio: 'inherit'
+        });
+
+        phpProc.on('error', (err) => {
+          console.warn(`\n  [CHO PHP Bridge] Failed to start PHP server: ${err.message}`);
+          console.warn(`  [CHO PHP Bridge] Ensure PHP is in PATH or run Laragon / "npm run dev:php".\n`);
+        });
+      };
+
+      const stopPhp = () => {
+        if (phpProc && !phpProc.killed) {
+          phpProc.kill();
+          phpProc = null;
+        }
+      };
+
+      // Start after httpServer is listening so config reloads finish closing the old PHP process first
+      server.httpServer?.once('listening', startPhp);
+      server.httpServer?.on('close', stopPhp);
+      process.on('exit', stopPhp);
+      process.on('SIGINT', () => { stopPhp(); process.exit(); });
+      process.on('SIGTERM', () => { stopPhp(); process.exit(); });
+    }
+  };
+}
 
 /**
  * Helper to get the primary local LAN IPv4 address (e.g. 192.168.x.x),
@@ -121,6 +184,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     hotFilePlugin(),
+    phpDevServerPlugin(),
     phpFullReloadPlugin(),
     copyStaticAssetsPlugin()
   ],
@@ -129,6 +193,23 @@ export default defineConfig({
     port: 5180, // distinct custom port avoiding 5173
     strictPort: false,
     cors: true,
+    proxy: {
+      // Proxy PHP pages, API routes, and static media to the PHP dev server; keep Vite HMR/modules local
+      '/': {
+        target: PHP_ORIGIN,
+        changeOrigin: false,
+        ws: false,
+        bypass(req) {
+          const url = req.url || '';
+          if (
+            /^\/(@vite|@fs|@id|__vite_ping|node_modules\/|frontend\/assets\/(js|css|locales)\/)/.test(url) ||
+            /[?&](import|raw|url|inline|worker|sharedworker)(?:[=&]|$)/.test(url)
+          ) {
+            return url;
+          }
+        }
+      }
+    },
     watch: {
       ignored: ['**/frontend/assets/images/**', '**/storage/**', '**/vendor/**']
     }
