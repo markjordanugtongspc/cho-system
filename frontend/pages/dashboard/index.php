@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-dashboard-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-5 sm:space-y-7">
+<div id="cho-dashboard-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-5 sm:space-y-7">
 
     <!-- =========================================================================
          BANNER HERO: ROUNDED CONTAINER WITH BACKGROUND IMAGE & BRAND OVERLAY
@@ -26,7 +26,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Brand Color Overlays: CHO Navy gradient with soft blur wash for high contrast & elegance -->
-        <div id="cho-dashboard-banner-overlay-gradient" class="absolute inset-0 bg-gradient-to-r from-cho-blue-950/95 via-cho-blue-900/85 to-cho-blue-800/70 backdrop-blur-[1px]"></div>
+        <div id="cho-dashboard-banner-overlay-gradient" class="absolute inset-0 bg-gradient-to-r from-cho-blue-950/95 via-cho-blue-900/85 to-cho-blue-800/70"></div>
         <div id="cho-dashboard-banner-overlay-vignette" class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
         <!-- Banner Content (Balanced medium height) -->
@@ -45,7 +45,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Start Tour Action Button (highlight animation planned) -->
             <div id="cho-dashboard-banner-action-wrap" class="shrink-0 flex items-center">
                 <!-- START TOUR BUTTON: Target for future step-by-step interactive onboarding highlighting animation -->
-                <button type="button" id="btn-start-tour" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-cho-blue-950 bg-white hover:bg-slate-100 active:scale-95 rounded-xl shadow-sm hover:shadow-md transition-all cursor-pointer group">
+                <button type="button" id="btn-start-tour" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-cho-blue-950 bg-white hover:bg-slate-100 rounded-xl shadow-sm hover:shadow-md transition-[background-color,box-shadow,transform] duration-150 cho-pressable cursor-pointer group">
                     <svg id="cho-dashboard-tour-icon" class="w-4 h-4 text-cho-blue-800 group-hover:rotate-45 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -64,8 +64,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div id="cho-quick-access-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
 
             <!-- Tool 1: Export Master NIP Excel Sheet -->
-            <a href="<?= url('/api/v1/nip/download?file=MARAWI+NIP+DATA+-+UPGRADED.xlsx') ?>" id="qa-card-export" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-export" src="<?= asset('images/icons/export.svg') ?>" alt="Export Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="<?= url('/api/v1/nip/download?file=MARAWI+NIP+DATA+-+UPGRADED.xlsx') ?>" id="qa-card-export" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-export" src="<?= asset('images/icons/export.svg') ?>" alt="Export Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-export" class="min-w-0 flex-1">
                     <div id="qa-title-export" data-i18n="dashboard.quickAccess.exportTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Export Master NIP Workbook
@@ -77,8 +77,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </a>
 
             <!-- Tool 2: Upload Updated Workbook -->
-            <a href="#" id="qa-card-upload" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-upload" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-upload" class="min-w-0 flex-1">
                     <div id="qa-title-upload" data-i18n="dashboard.quickAccess.uploadTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Upload Excel Data Sheet
@@ -90,8 +90,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </a>
 
             <!-- Tool 3: Clean Period / Year Generator -->
-            <a href="#" id="qa-card-generate" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-generate" src="<?= asset('images/icons/generate.svg') ?>" alt="Generate Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-generate" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-generate" src="<?= asset('images/icons/generate.svg') ?>" alt="Generate Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-generate" class="min-w-0 flex-1">
                     <div id="qa-title-generate" data-i18n="dashboard.quickAccess.generateTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Generate Blank Year Sheet
@@ -103,8 +103,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </a>
 
             <!-- Tool 4: Reset Quarter Inputs -->
-            <a href="#" id="qa-card-reset" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-reset" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-reset" class="min-w-0 flex-1">
                     <div id="qa-title-reset" data-i18n="dashboard.quickAccess.resetTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Quarter Input Reset
@@ -116,8 +116,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </a>
 
             <!-- Tool 5: Vaccine Stock-Out Alert -->
-            <a href="#" id="qa-card-stock-alert" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-stock-alert" src="<?= asset('images/icons/stock-alert.svg') ?>" alt="Stock Out Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-stock-alert" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-stock-alert" src="<?= asset('images/icons/stock-alert.svg') ?>" alt="Stock Out Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-stock-alert" class="min-w-0 flex-1">
                     <div id="qa-title-stock-alert" data-i18n="dashboard.quickAccess.stockAlertTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Stock-Out & Expiry Log
@@ -129,8 +129,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </a>
 
             <!-- Tool 6: 74 Barangay Population Sync -->
-            <a href="#" id="qa-card-census" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
-                <img id="qa-icon-census" src="<?= asset('images/icons/census.svg') ?>" alt="Census Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-census" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-[background-color,border-color,box-shadow,transform] duration-150 cho-pressable">
+                <img id="qa-icon-census" src="<?= asset('images/icons/census.svg') ?>" alt="Census Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-200" />
                 <div id="qa-text-census" class="min-w-0 flex-1">
                     <div id="qa-title-census" data-i18n="dashboard.quickAccess.censusTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Barangay Population Master
@@ -160,7 +160,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div id="cho-systems-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
             <!-- Card 1: NIP Program Data Monitoring -->
-            <a href="../NIP/dashboard/" id="cho-system-card-nip" class="group relative flex items-center justify-between p-4 sm:p-5 bg-white hover:bg-slate-50/80 border border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-xs hover:shadow-md transition-all duration-200">
+            <a href="../NIP/dashboard/" id="cho-system-card-nip" class="group relative flex items-center justify-between p-4 sm:p-5 bg-white hover:bg-slate-50/80 border border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow] duration-200">
                 <div id="cho-system-left-nip" class="flex-1 pr-3 space-y-2">
                     <div id="cho-system-icon-nip" class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

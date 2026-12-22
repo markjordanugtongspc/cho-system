@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-logger-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-5">
+<div id="cho-logger-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-4 sm:space-y-5">
 
     <!-- TOP HEADER -->
     <div id="cho-logger-header">
@@ -163,13 +163,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <button type="submit"
                         id="logger-edit-save-btn"
                         data-i18n="logger.saveChanges"
-                        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-all cursor-pointer">
+                        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                     Save Changes
                 </button>
                 <button type="button"
                         id="logger-edit-archive-btn"
                         data-i18n="logger.archiveLog"
-                        class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 rounded-xl transition-all cursor-pointer">
+                        class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 rounded-xl transition-colors duration-150 cho-pressable cursor-pointer">
                     Archive Log
                 </button>
             </div>

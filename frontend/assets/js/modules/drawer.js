@@ -3015,7 +3015,11 @@ export class TclInfantDrawer extends BaseDrawerController {
     const barEl = document.getElementById('tcl-overview-progress-bar2');
     const notesEl = document.getElementById('tcl-overview-notes-text2');
     if (countEl) countEl.textContent = `${completed} / ${total} Doses (${pct}%)`;
-    if (barEl) barEl.style.width = `${pct}%`;
+    if (barEl) {
+      barEl.style.width = '100%';
+      barEl.style.transformOrigin = 'left center';
+      barEl.style.transform = `scaleX(${Math.max(0, Math.min(1, completed / total)).toFixed(4)})`;
+    }
     this.renderNotesBox(notesEl, record.overview_note);
   }
   // END - hydrateOverview

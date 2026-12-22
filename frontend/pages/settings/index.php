@@ -34,7 +34,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
 <!-- Main Content Canvas -->
-<div id="cho-settings-main-canvas" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-6 sm:ml-72 transition-all duration-200">
+<div id="cho-settings-main-canvas" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-6 sm:ml-72 transition-[margin] duration-200">
   
   <div id="cho-settings-inner-container" class="max-w-4xl mx-auto space-y-5 sm:space-y-8 pb-6 sm:pb-12">
 
@@ -164,7 +164,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="cho-pref-dropdowns-toggle" type="checkbox" class="sr-only peer" <?= $prefs['dropdownsOpen'] ? 'checked' : '' ?> onchange="CHO.Storage.preferences.set('dropdownsOpen', this.checked); CHO.Notifications.toast('Dropdown preference saved to cookies.', 'success');">
-            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-cho-blue-800"></div>
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-transform after:duration-200 after:ease-[var(--cho-ease-out)] dark:border-gray-600 peer-checked:bg-cho-blue-800"></div>
           </label>
         </div>
 
@@ -176,7 +176,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="cho-pref-sounds-toggle" type="checkbox" class="sr-only peer" checked onchange="CHO.Storage.preferences.set('soundEffects', this.checked); CHO.Notifications.playSound('success');">
-            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-cho-blue-800"></div>
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-transform after:duration-200 after:ease-[var(--cho-ease-out)] dark:border-gray-600 peer-checked:bg-cho-blue-800"></div>
           </label>
         </div>
 

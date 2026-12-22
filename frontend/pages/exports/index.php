@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-exports-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-5 print:m-0 print:p-0">
+<div id="cho-exports-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-4 sm:space-y-5 print:m-0 print:p-0">
 
     <!-- TOP HEADER + ACTION BUTTONS (Top-Right) -->
     <div id="cho-exports-header" class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 print:hidden">
@@ -34,7 +34,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-exports-config"
                     data-drawer-placement="right"
                     aria-controls="drawer-exports-config"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m-6 8a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4"/>
                 </svg>
@@ -43,7 +43,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="button"
                     id="cho-exports-btn-print"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linejoin="round" stroke-width="2" d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/>
                 </svg>
@@ -52,7 +52,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="button"
                     id="cho-exports-btn-excel"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
@@ -61,7 +61,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="button"
                     id="cho-exports-btn-csv"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-xs transition-all cursor-pointer">
+                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/>
                 </svg>
@@ -79,7 +79,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-i18n="exports.tabPrint"
                     role="tab"
                     aria-selected="true"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-cho-blue-900 text-white shadow-xs transition-all cursor-pointer">
+                    class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-cho-blue-900 text-white shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 Print Layout Preview
             </button>
             <button type="button"
@@ -88,7 +88,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-i18n="exports.tabExcel"
                     role="tab"
                     aria-selected="false"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-all cursor-pointer">
+                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-colors duration-150 cho-pressable cursor-pointer">
                 Excel Preview
             </button>
             <button type="button"
@@ -97,7 +97,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-i18n="exports.tabCsv"
                     role="tab"
                     aria-selected="false"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-all cursor-pointer">
+                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-colors duration-150 cho-pressable cursor-pointer">
                 CSV Preview
             </button>
         </div>

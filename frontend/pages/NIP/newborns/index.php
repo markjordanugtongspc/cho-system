@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-population-main-container2" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
+<div id="cho-nip-population-main-container2" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
     <div id="cho-nip-population-header2" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
@@ -45,12 +45,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <div id="cho-nip-pop-stats-grid2" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
         <!-- Card 1: Fully Completed -->
-        <div id="cho-nip-pop-stat-records2" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-records2" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip1.webp') ?>"
                  alt="Barangays Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 511.117 511.117" aria-hidden="true">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 511.117 511.117" aria-hidden="true">
                 <g transform="translate(1 1)">
                     <path d="M507.469,64.324L444.793,1.648c-3.531-3.531-8.828-3.531-12.359,0c-3.531,3.531-3.531,8.828,0,12.359l6.179,6.179l-56.938,56.938l-31.338-31.338c-3.531-3.531-8.828-3.531-12.359,0l-24.717,24.717c-1.766,1.766-2.648,3.531-2.648,6.179c0,2.648,0.883,4.414,2.648,6.179l6.647,6.595l-49.902,49.902l-118.29,118.29c-18.354,19.152-20.112,48.402-5.282,68.841L127,345.924c-0.934,0.934-1.613,1.872-2.053,2.936l-24.43,24.43c-7.685,7.685-9.282,18.685-4.803,27.754L1.648,495.11c-3.531,3.531-3.531,8.828,0,12.359c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,4.414-0.883,6.179-2.648l93.421-93.421c3.938,2.707,8.664,4.262,13.393,4.262c7.062,0,12.359-2.648,16.772-7.945l26.483-26.483c0.934-0.934,1.613-1.872,2.053-2.936l17.283-17.283c8.671,6.407,19.113,9.626,30.098,9.626c14.124,0,27.366-5.297,37.959-15.89l118.29-118.29l50.293-50.293l6.203,6.155c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,5.297-2.648l24.717-24.717c1.766-1.766,2.648-3.531,2.648-6.179c0-2.648-0.883-4.414-2.648-6.179l-31.338-31.338l56.938-56.938l7.062,7.062c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,6.179-2.648C511,73.152,511,67.855,507.469,64.324z M288.545,145.538l44.138-43.255l12.8,12.8l-43.697,43.697L288.545,145.538z M313.262,170.255l43.697-43.697l24.717,24.717l-43.697,43.697L313.262,170.255z M157.897,338.862l12.359,12.359l-12.359,12.359l-12.359-12.359L157.897,338.862z M125.234,398.007c-1.766,2.648-6.179,2.648-8.828,0l-3.531-3.531c-2.648-1.766-2.648-6.179,0-8.828l20.303-20.303l12.359,12.359L125.234,398.007z M238.228,344.159c-6.179,7.062-15.007,10.593-24.717,10.593c-8.828,0-17.655-3.531-24.717-10.593l-24.717-24.717c-14.124-13.241-14.124-35.31,0-49.434l24.717-24.717l24.717,24.717c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,5.297-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-24.717-24.717l18.979-18.979l25.159,25.159c1.766,1.766,3.531,2.648,6.179,2.648c1.766,0,4.414-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-25.159-25.159l18.538-18.538l25.159,25.159c1.766,1.766,3.531,2.648,6.179,2.648c2.648,0,4.414-0.883,6.179-2.648c3.531-3.531,3.531-8.828,0-12.359l-25.159-25.159l12.8-12.8l19.421,19.421l37.076,37.076l17.655,17.655L238.228,344.159z M363.579,220.572l-12.359-12.359l43.697-43.697l12.8,12.8L363.579,220.572z M432.434,176.435l-6.178-6.178c0,0,0-0.001-0.001-0.001l-24.716-24.716c0,0-0.001-0.001-0.001-0.001l-37.076-37.076c0,0-0.001,0-0.001-0.001l-31.778-31.779l12.359-12.359l30.897,30.897l37.959,37.959l30.897,30.897L432.434,176.435z M419.193,113.759l-24.717-24.717l56.497-55.614l24.717,24.717L419.193,113.759z"/>
                 </g>
@@ -72,12 +72,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 2: Total Male Infants -->
-        <div id="cho-nip-pop-stat-total2" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-total2" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip2.webp') ?>"
                  alt="City Total Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                 <path d="M19 5l-5.4 5.4" />
                 <path d="M19 5h-5" />
@@ -100,12 +100,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 3: Total Female Infants -->
-        <div id="cho-nip-pop-stat-households2" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-households2" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#007a64] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip3.webp') ?>"
                  alt="Household Population Estimates"
-                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-2 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-2 w-24 h-24 text-slate-300/60 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                 <path d="M12 14v7" />
                 <path d="M9 18h6" />
@@ -127,12 +127,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 4: Not Yet Completed -->
-        <div id="cho-nip-pop-stat-target2" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-target2" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#c00030] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip4.webp') ?>"
                  alt="Number of Households Estimates 2024"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 group-hover:text-white/75 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-all duration-500 ease-out" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-slate-300/60 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 9L9.50038 19.5C8.11966 20.8807 5.88109 20.8807 4.50038 19.5C3.11967 18.1193 3.11967 15.8807 4.50038 14.5L15 4M14.0004 3L21.0004 10M7 12H17" />
             </svg>
             <div class="relative z-10">
@@ -636,7 +636,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             ],
                         ];
                     ?>
-                    <tr class="group hover:bg-sky-100 hover:shadow-sm transition-all duration-150 cursor-pointer"
+                    <tr class="group hover:bg-sky-100 cursor-pointer transition-colors duration-150"
                         data-row-id="<?= (int) $row['id'] ?>"
                         data-barangay="<?= e($row['barangay']) ?>"
                         data-bcg="<?= e($row['bcg']) ?>"
@@ -2072,7 +2072,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="submit"
                     id="nip-btn-submit-pop-add2"
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-add-spinner2" role="status" class="hidden text-center">
                     <svg aria-hidden="true" class="inline w-5 h-5 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -2509,7 +2509,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="submit"
                     id="nip-btn-submit-pop-edit2"
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-edit-spinner2" role="status" class="hidden text-center">
                     <svg aria-hidden="true" class="inline w-5 h-5 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -2533,7 +2533,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <div id="modal-nip-pop-delete2"
      tabindex="-1"
      aria-hidden="true"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 sm:backdrop-blur-xs">
     <div class="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
             <div class="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
@@ -2577,7 +2577,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
             <button type="button"
                     id="nip-btn-submit-pop-delete2"
-                    class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 focus:ring-4 focus:ring-rose-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 focus:ring-4 focus:ring-rose-300/40 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-delete-spinner2" role="status" class="hidden text-center">
                     <svg aria-hidden="true" class="inline w-4 h-4 text-rose-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
@@ -2634,7 +2634,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-tcl-tab="overview"
                     aria-selected="true"
                     aria-controls="tcl-tab-panel-overview2"
-                    class="px-3 py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition-all cursor-pointer">
+                    class="px-3 py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 Overview
             </button>
             <button type="button"
@@ -2643,7 +2643,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-tcl-tab="imm1"
                     aria-selected="false"
                     aria-controls="tcl-tab-panel-imm1-2"
-                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
+                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer">
                 Immunization I
             </button>
             <button type="button"
@@ -2652,7 +2652,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-tcl-tab="imm2"
                     aria-selected="false"
                     aria-controls="tcl-tab-panel-imm2-2"
-                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
+                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer">
                 Immunization II
             </button>
         </div>
@@ -2735,7 +2735,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     <span id="tcl-overview-progress-count2" class="font-mono font-bold text-emerald-600">0 / 10 Doses</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="tcl-overview-progress-bar2" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    <div id="tcl-overview-progress-bar2" class="h-full w-full bg-emerald-600 rounded-full cho-progress-fill" style="transform: scaleX(0)"></div>
                 </div>
                 <p id="tcl-overview-progress-note2" class="text-[11px] text-slate-500">
                     Switch to Immunization I or II above to inspect individual vaccine doses and vaccination dates.

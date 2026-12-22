@@ -14,7 +14,7 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-nip-population-main-container" data-pop-scope="regional" class="overflow-x-clip px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-6">
+<div id="cho-nip-population-main-container" data-pop-scope="regional" class="overflow-x-clip px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-[margin] duration-200 space-y-4 sm:space-y-6">
 
     <!-- TOP HEADER -->
     <div id="cho-nip-population-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5 sm:gap-2">
@@ -63,12 +63,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <div id="cho-nip-pop-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
         <!-- Card 1: Barangay Records (Blue Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-records" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-records" class="cho-kpi-card cho-kpi-blue group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#005bf8] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip1.webp') ?>"
                  alt="Barangays Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out z-[5]" fill="currentColor" viewBox="0 0 24 24">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
             </svg>
             <div class="relative z-10">
@@ -88,12 +88,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 2: City Total Pop - C4 (Orange Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-total" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-total" class="cho-kpi-card cho-kpi-orange group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-5 bg-[#e66a00] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip2.webp') ?>"
                  alt="City Total Population"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-24 h-24 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
             </svg>
             <div class="relative z-10">
@@ -113,12 +113,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 3: Eligible Pop (Local Barangays) (Emerald Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-regional-records" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#007a64] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-regional-records" class="cho-kpi-card cho-kpi-green group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#007a64] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip3.webp') ?>"
                  alt="Regional Total Barangays"
-                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-3 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="currentColor" viewBox="0 0 24 24">
+                 class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-3 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="m12.75 20.66 6.184-7.098c2.677-2.884 2.559-6.506.754-8.705-.898-1.095-2.206-1.816-3.72-1.855-1.293-.034-2.652.43-3.963 1.442-1.315-1.012-2.678-1.476-3.973-1.442-1.515.04-2.825.76-3.724 1.855-1.806 2.201-1.915 5.823.772 8.706l6.183 7.097c.19.216.46.34.743.34a.985.985 0 0 0 .743-.34Z"/>
             </svg>
             <div class="relative z-10">
@@ -138,12 +138,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Card 4: Eligible Pop (Local Total) (Crimson Theme with Integrated Background Photo) -->
-        <div id="cho-nip-pop-stat-regional-total" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#c00030] text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl cursor-default">
+        <div id="cho-nip-pop-stat-regional-total" class="cho-kpi-card cho-kpi-crimson group relative overflow-hidden rounded-[18px] sm:rounded-none p-3.5 sm:p-4 sm:self-end bg-[#c00030] text-white shadow-xs cursor-default">
             <img loading="lazy" decoding="async" src="<?= asset('images/nip/nip4.webp') ?>"
                  alt="Regional City Total Pop"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay group-hover:opacity-75 group-hover:mix-blend-normal group-hover:scale-105 group-hover:brightness-105 transition-all duration-500 ease-out pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[4]"></div>
-            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5] group-hover:scale-110 group-hover:rotate-0 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 sm:opacity-45 mix-blend-luminosity sm:mix-blend-overlay pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent opacity-0 transition-opacity duration-200 pointer-events-none z-[4]"></div>
+            <svg class="hidden sm:block absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6 z-[5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
             </svg>
             <div class="relative z-10">
@@ -720,7 +720,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                         <span>FIC Done</span>
                     </span>
-                    <span id="nip-pop-view-fic-completed-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
+                    <span id="nip-pop-view-fic-completed-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold shrink-0">0.0%</span>
                 </div>
                 <div class="relative z-10 mt-2">
                     <div id="nip-pop-view-fic-completed" class="font-money text-2xl sm:text-3xl font-black text-white leading-none">0</div>
@@ -740,7 +740,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                         <span>Not FIC</span>
                     </span>
-                    <span id="nip-pop-view-fic-pending-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
+                    <span id="nip-pop-view-fic-pending-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold shrink-0">0.0%</span>
                 </div>
                 <div class="relative z-10 mt-2">
                     <div id="nip-pop-view-fic-pending" class="font-money text-2xl sm:text-3xl font-black text-white leading-none">0</div>
@@ -1184,7 +1184,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      data-modal-open="false"
      tabindex="-1"
      aria-hidden="true"
-     class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs cho-modal-backdrop">
+     class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/55 sm:backdrop-blur-xs cho-modal-backdrop">
     <div class="cho-modal-panel relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
             <div class="inline-flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">

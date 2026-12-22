@@ -84,7 +84,7 @@ $prefs     = prefs();
                     $filename = basename($imgPath);
                     $webPath = asset('images/landing/' . $filename);
                     ?>
-                    <div class="hidden duration-1000 ease-in-out transition-transform" data-carousel-item<?= $index === 0 ? '="active"' : '' ?>>
+                    <div class="hidden duration-700 ease-out motion-reduce:transition-none transition-transform" data-carousel-item<?= $index === 0 ? '="active"' : '' ?>>
                       <img src="<?= e($webPath) ?>" decoding="async" class="absolute block w-full h-full object-cover object-center" alt="City Health Office Facility <?= $index + 1 ?>" />
                     </div>
                     <?php
@@ -95,7 +95,7 @@ $prefs     = prefs();
         </div>
 
         <!-- Brand Tint Overlays for Rich Contrast and Brand Wash -->
-        <div id="cho-login-left-overlay-1" class="absolute inset-0 bg-cho-blue-950/50 backdrop-blur-[0.5px] pointer-events-none z-10"></div>
+        <div id="cho-login-left-overlay-1" class="absolute inset-0 bg-cho-blue-950/50 pointer-events-none z-10"></div>
         <div id="cho-login-left-overlay-2" class="absolute inset-0 bg-gradient-to-t from-cho-blue-950/80 via-transparent to-cho-blue-950/40 pointer-events-none z-10"></div>
 
         <!-- Brand Header: Upper-Left Placed -->
@@ -177,7 +177,7 @@ $prefs     = prefs();
           </div>
 
           <!-- Error Alert Banner (Hidden by default, shown via JS) -->
-          <div id="cho-login-error-alert" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3 transition-all" role="alert">
+          <div id="cho-login-error-alert" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3 transition-[opacity,transform] duration-150" role="alert">
             <svg id="cho-login-error-icon" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             <span id="cho-login-error-message" class="font-medium"></span>
           </div>
@@ -262,7 +262,7 @@ $prefs     = prefs();
               <button 
                 type="submit" 
                 id="cho-login-submit-btn" 
-                class="w-full flex items-center justify-center py-4 px-6 text-base sm:text-lg font-bold rounded-xl text-white bg-cho-blue-800 hover:bg-cho-blue-900 hover:opacity-90 active:opacity-85 focus:ring-4 focus:ring-cho-blue-300 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] cursor-pointer"
+                class="w-full flex items-center justify-center py-4 px-6 text-base sm:text-lg font-bold rounded-xl text-white bg-cho-blue-800 hover:bg-cho-blue-900 focus:ring-4 focus:ring-cho-blue-300 shadow-md hover:shadow-lg transition-[background-color,box-shadow,transform] duration-150 cho-pressable cursor-pointer"
               >
                 <span id="cho-login-submit-text">Sign In to CHO Portal</span>
                 <svg id="cho-login-submit-spinner" class="hidden w-5 h-5 ml-2.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>

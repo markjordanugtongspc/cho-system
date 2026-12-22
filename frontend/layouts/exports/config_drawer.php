@@ -308,12 +308,12 @@
             <div id="exports-config-btn-row" class="flex flex-col sm:flex-row gap-2 pt-2">
                 <button type="submit"
                         id="exports-config-apply-btn"
-                        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-all cursor-pointer">
+                        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                     Apply &amp; Refresh Previews
                 </button>
                 <button type="button"
                         id="exports-config-reset-btn"
-                        class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all cursor-pointer">
+                        class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors duration-150 cho-pressable cursor-pointer">
                     Reset Default
                 </button>
             </div>
