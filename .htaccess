@@ -7,10 +7,27 @@ Options -Indexes -MultiViews
 ServerSignature Off
 DirectoryIndex index.php
 
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
 <IfModule mod_headers.c>
     Header always unset X-Powered-By
     Header always set X-Content-Type-Options "nosniff"
 </IfModule>
+
+<Files "sw.js">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Service-Worker-Allowed "/"
+    </IfModule>
+</Files>
+
+<Files "manifest.webmanifest">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, must-revalidate"
+    </IfModule>
+</Files>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On

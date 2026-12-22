@@ -35,8 +35,24 @@ if (
     exit('Forbidden');
 }
 
-// 4) Serve existing static files directly (images, icons, dist, etc.) and directory index.php
+// 4) Serve PWA manifest & service worker with explicit MIME and cache headers
 $filePath = __DIR__ . str_replace('/', DIRECTORY_SEPARATOR, $uriPath);
+if ($uriPath === '/manifest.webmanifest' && is_file($filePath)) {
+    header('Content-Type: application/manifest+json; charset=utf-8');
+    header('Cache-Control: no-cache, must-revalidate');
+    readfile($filePath);
+    return true;
+}
+
+if ($uriPath === '/sw.js' && is_file($filePath)) {
+    header('Content-Type: application/javascript; charset=utf-8');
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Service-Worker-Allowed: /');
+    readfile($filePath);
+    return true;
+}
+
+// 5) Serve existing static files directly (images, icons, dist, etc.) and directory index.php
 if ($uriPath !== '/' && is_file($filePath)) {
     $realFile = realpath($filePath);
     if ($realFile !== false && $rootDir !== false && str_starts_with($realFile, $rootDir . DIRECTORY_SEPARATOR)) {

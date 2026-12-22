@@ -22,9 +22,16 @@ $prefs     = prefs();
     <meta name="description" content="City Health Office (CHO) Portal - Islamic City of Marawi, BARMM. Universal healthcare, epidemiological surveillance, and public clinical services.">
     <title><?= e($pageTitle) ?></title>
 
-    <!-- Favicon -->
+    <!-- Favicon & PWA Icons -->
     <link rel="icon" type="image/png" href="<?= asset('images/favicon.png') ?>">
-    <link rel="apple-touch-icon" href="<?= asset('images/cho-logo.png') ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= asset('images/pwa/icon-192.png') ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('images/pwa/apple-touch-icon.png') ?>">
+    <link rel="manifest" href="<?= e(url('/manifest.webmanifest')) ?>">
+    <meta name="theme-color" content="#0b3366">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="<?= e(config('app.short')) ?>">
 
     <!-- Anti-Flicker Inline Script: syncs theme and font size instantly before CSS renders -->
     <script>
