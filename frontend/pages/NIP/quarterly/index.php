@@ -91,7 +91,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div id="cho-nip-q-stat-fic-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
                 <div id="cho-nip-q-stat-card3-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card3-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card3-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Hover a barangay row</span>
+                    <span id="cho-nip-q-stat-card3-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline">Hover a barangay row</span></span>
                     <span id="cho-nip-q-stat-card3-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👥 Local Pop</span>
                 </div>
             </div>
@@ -109,7 +109,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div id="cho-nip-q-stat-cov-val" class="font-money text-[24px] leading-none sm:text-4xl font-black text-white tracking-tight mt-2 sm:mt-1">&mdash;</div>
                 <div id="cho-nip-q-stat-card4-divider" class="w-full border-t border-white/25 sm:border-white/20 my-2 sm:my-2.5"></div>
                 <div id="cho-nip-q-stat-card4-bottom" class="flex items-center justify-between text-xs text-white/90">
-                    <span id="cho-nip-q-stat-card4-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate">Hover a barangay row</span>
+                    <span id="cho-nip-q-stat-card4-sub" data-i18n="nip.common.hoverRow" class="text-[10.5px] sm:text-[11px] font-medium text-white/90 sm:text-white/80 truncate"><span class="sm:hidden">Tap a barangay row</span><span class="hidden sm:inline">Hover a barangay row</span></span>
                     <span id="cho-nip-q-stat-card4-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-white shrink-0">👶 Under 1</span>
                 </div>
             </div>
@@ -144,10 +144,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- TABLE CARD -->
-    <div id="cho-nip-quarterly-table-card" class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-hidden">
+    <div id="cho-nip-quarterly-table-card" class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-visible">
 
-        <!-- Toolbar: Search + Month + Catchment + Antigen Filters -->
-        <div id="cho-nip-q-toolbar" class="p-4 border-b border-slate-200/90 bg-white flex flex-col xl:flex-row xl:items-center gap-3">
+        <!-- Toolbar: Search + Month + Catchment + Mobile Sort -->
+        <div id="cho-nip-q-toolbar" class="p-3.5 sm:p-4 rounded-t-2xl sm:rounded-t-xl border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col xl:flex-row xl:items-center gap-2.5 sm:gap-3">
             <div id="cho-nip-q-search-wrap" class="relative flex-1 min-w-0">
                 <label id="cho-nip-q-search-label" for="cho-nip-q-search" class="sr-only">Search Barangay or Indicator</label>
                 <div id="cho-nip-q-search-icon-wrap" class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
@@ -158,12 +158,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <input type="text"
                        id="cho-nip-q-search"
                        data-i18n-placeholder="nip.quarterly.searchPlaceholder"
-                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
+                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl sm:rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
                        placeholder="Search barangay name, catchment, or antigen indicator..." />
                 <button type="button"
                         id="cho-nip-q-search-clear"
                         data-i18n-title="nip.common.clearSearch"
-                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         title="Clear search">
                     <svg id="cho-nip-q-search-clear-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -171,29 +171,54 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </button>
             </div>
 
-            <div id="cho-nip-q-filters-wrap" class="flex flex-wrap items-center gap-2 shrink-0">
+            <div id="cho-nip-q-filters-wrap" class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 shrink-0">
                 <select id="cho-nip-q-month-filter"
-                        class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer">
+                        class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer">
                 </select>
                 <select id="cho-nip-q-catchment-filter"
-                        class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer">
+                        class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer">
                 </select>
+                <button type="button"
+                        id="cho-nip-q-mobile-sort-btn"
+                        data-mobile-sheet-trigger="cho-nip-q-mobile-sort-sheet"
+                        aria-controls="cho-nip-q-mobile-sort-sheet"
+                        aria-expanded="false"
+                        class="col-span-2 sm:hidden inline-flex items-center justify-between gap-2 min-h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-cho-blue-50 dark:hover:bg-slate-700 text-xs font-semibold rounded-xl px-3 py-2 transition-colors cursor-pointer cho-pressable">
+                    <span class="inline-flex items-center gap-2 min-w-0">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-slate-300 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 14H2m6-4H2m4-4H2m10 12H2m17 2V4m0 16l3-3m-3 3l-3-3m3-13l3 3m-3-3l-3 3"/>
+                        </svg>
+                        <span class="text-slate-500 dark:text-slate-400 font-medium">Sort:</span>
+                        <span id="cho-nip-q-mobile-sort-label" class="font-bold text-slate-800 dark:text-slate-100 truncate">Default Order (#)</span>
+                    </span>
+                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/></svg>
+                </button>
             </div>
         </div>
 
-        <!-- Infinite Scroll Table -->
-        <div id="cho-nip-quarterly-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
-            <table id="cho-nip-quarterly-table" class="w-full text-sm text-center text-slate-600">
-                <thead id="cho-nip-quarterly-thead" class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800"></thead>
-                <tbody id="cho-nip-quarterly-tbody"></tbody>
-            </table>
-            <div id="cho-nip-quarterly-scroll-sentinel" class="h-4"></div>
+        <!-- Desktop Infinite Scroll Table (>= 640px) -->
+        <div id="cho-nip-quarterly-desktop-table" class="hidden sm:block">
+            <div id="cho-nip-quarterly-scroll-container" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white dark:bg-slate-900">
+                <table id="cho-nip-quarterly-table" class="w-full text-sm text-center text-slate-600 dark:text-slate-300">
+                    <thead id="cho-nip-quarterly-thead" class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800"></thead>
+                    <tbody id="cho-nip-quarterly-tbody"></tbody>
+                </table>
+                <div id="cho-nip-quarterly-scroll-sentinel" class="h-4"></div>
+            </div>
+        </div>
+
+        <!-- Mobile Clinical Coverage Ledger (< 640px) -->
+        <div id="cho-nip-quarterly-mobile-wrap" class="sm:hidden bg-white dark:bg-slate-900">
+            <div id="cho-nip-quarterly-mobile-list" class="max-h-[62dvh] overflow-y-auto overscroll-contain">
+                <div id="cho-nip-quarterly-mobile-rows" class="divide-y divide-slate-200/80 dark:divide-slate-800"></div>
+                <div id="cho-nip-quarterly-mobile-sentinel" class="h-4 w-full"></div>
+            </div>
         </div>
 
         <!-- Table Footer -->
-        <div id="cho-nip-q-table-footer" class="px-4 py-3 bg-slate-50 border-t border-slate-200/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+        <div id="cho-nip-q-table-footer" class="px-4 pr-16 sm:pr-4 py-3 rounded-b-2xl sm:rounded-b-xl bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200/90 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span id="cho-nip-q-source-label">Source: MySQL / Mock Quarterly Tallies (MARAWI NIP DATA - UPGRADED)</span>
-            <span id="cho-nip-q-count-status" class="font-semibold text-slate-700">Showing 0 records</span>
+            <span id="cho-nip-q-count-status" class="font-semibold text-slate-700 dark:text-slate-200">Showing 0 records</span>
         </div>
     </div>
 
@@ -606,6 +631,25 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <div id="nip-tally-drawer-footer" class="border-t border-slate-200 pt-3 text-[11px] text-slate-400 text-center">
         City Health Office Marawi &bull; NIP Quarterly Engine
     </div>
+</div>
+
+<!-- Mobile-Only Sort Bottom Sheet (< 640px) -->
+<div id="cho-nip-q-mobile-sort-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-nip-q-mobile-sort-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+    <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h2 id="cho-nip-q-mobile-sort-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Sort Records</h2>
+        <button type="button" data-mobile-sheet-close aria-label="Close sort sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+    <div id="cho-nip-q-mobile-sort-options" class="py-3 space-y-1"></div>
 </div>
 
 <?php

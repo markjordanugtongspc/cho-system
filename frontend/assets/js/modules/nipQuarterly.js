@@ -518,6 +518,10 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     this.tbodyEl = document.getElementById('cho-nip-quarterly-tbody');
     this.scrollContainer = document.getElementById('cho-nip-quarterly-scroll-container');
     this.sentinelEl = document.getElementById('cho-nip-quarterly-scroll-sentinel');
+    this.mobileScrollEl = document.getElementById('cho-nip-quarterly-mobile-list');
+    this.mobileRowsEl = document.getElementById('cho-nip-quarterly-mobile-rows');
+    this.mobileSentinelEl = document.getElementById('cho-nip-quarterly-mobile-sentinel');
+    this.mobileScrollObserver = null;
     if (!this.tableEl || !this.tbodyEl) return;
 
     this.loadFromStorage();
@@ -554,22 +558,50 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
   }
   // END - populateFilterOptions
 
-  // START - bindRowPopulationHover: Fetches and displays All Ages & Under 1 Local Pop on td/row hover
-  bindRowPopulationHover() {
-    if (!this.tbodyEl || this.tbodyEl.dataset.popHoverBound === '1') return;
-    this.tbodyEl.dataset.popHoverBound = '1';
-
+  // START - updatePopPreviewCards: Updates KPI cards 3 & 4 with All Ages & Under 1 Local Pop for a barangay
+  updatePopPreviewCards(brgyName) {
     const elAllVal = document.getElementById('cho-nip-q-stat-fic-val');
     const elAllSub = document.getElementById('cho-nip-q-stat-card3-sub');
     const elU1Val = document.getElementById('cho-nip-q-stat-cov-val');
     const elU1Sub = document.getElementById('cho-nip-q-stat-card4-sub');
 
-    const resetCards = () => {
+    if (!brgyName) {
       if (elAllVal) elAllVal.textContent = '—';
-      if (elAllSub) elAllSub.textContent = 'Hover a barangay row';
+      if (elAllSub) elAllSub.textContent = window.innerWidth < 640 ? 'Tap a barangay row' : 'Hover a barangay row';
       if (elU1Val) elU1Val.textContent = '—';
-      if (elU1Sub) elU1Sub.textContent = 'Hover a barangay row';
-    };
+      if (elU1Sub) elU1Sub.textContent = window.innerWidth < 640 ? 'Tap a barangay row' : 'Hover a barangay row';
+      return;
+    }
+
+    const allAgesData = Storage.nipPopulationCache?.get?.() || MOCK_NIP_POPULATION;
+    const under1Data = Storage.nipUnderOnePopulationCache?.get?.() || MOCK_NIP_UNDER1_POPULATION;
+    const allRow = this.findPopulationMatch(allAgesData?.rows || [], brgyName);
+    const u1Row = this.findPopulationMatch(under1Data?.rows || [], brgyName);
+
+    if (elAllVal) {
+      elAllVal.textContent = allRow ? Number(allRow.nip_pop || 0).toLocaleString() : '—';
+    }
+    if (elAllSub) {
+      elAllSub.textContent = allRow
+        ? `${allRow.barangay}: ${Number(allRow.total_pop || 0).toLocaleString()}M / ${Number(allRow.household_pop || 0).toLocaleString()}F`
+        : `${brgyName}: Not in Local Pop`;
+    }
+
+    if (elU1Val) {
+      elU1Val.textContent = u1Row ? Number(u1Row.total || 0).toLocaleString() : '—';
+    }
+    if (elU1Sub) {
+      elU1Sub.textContent = u1Row
+        ? `${u1Row.barangay}: ${Number(u1Row.male || 0).toLocaleString()}M / ${Number(u1Row.female || 0).toLocaleString()}F`
+        : `${brgyName}: Not in Under 1`;
+    }
+  }
+  // END - updatePopPreviewCards
+
+  // START - bindRowPopulationHover: Fetches and displays All Ages & Under 1 Local Pop on td/row hover
+  bindRowPopulationHover() {
+    if (!this.tbodyEl || this.tbodyEl.dataset.popHoverBound === '1') return;
+    this.tbodyEl.dataset.popHoverBound = '1';
 
     let lastHoveredBrgy = null;
 
@@ -581,34 +613,12 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
       const brgyName = tr.dataset.qBarangay || '';
       if (!brgyName || brgyName === lastHoveredBrgy) return;
       lastHoveredBrgy = brgyName;
-
-      const allAgesData = Storage.nipPopulationCache?.get?.() || MOCK_NIP_POPULATION;
-      const under1Data = Storage.nipUnderOnePopulationCache?.get?.() || MOCK_NIP_UNDER1_POPULATION;
-      const allRow = this.findPopulationMatch(allAgesData?.rows || [], brgyName);
-      const u1Row = this.findPopulationMatch(under1Data?.rows || [], brgyName);
-
-      if (elAllVal) {
-        elAllVal.textContent = allRow ? Number(allRow.nip_pop || 0).toLocaleString() : '—';
-      }
-      if (elAllSub) {
-        elAllSub.textContent = allRow
-          ? `${allRow.barangay}: ${Number(allRow.total_pop || 0).toLocaleString()}M / ${Number(allRow.household_pop || 0).toLocaleString()}F`
-          : `${brgyName}: Not in Local Pop`;
-      }
-
-      if (elU1Val) {
-        elU1Val.textContent = u1Row ? Number(u1Row.total || 0).toLocaleString() : '—';
-      }
-      if (elU1Sub) {
-        elU1Sub.textContent = u1Row
-          ? `${u1Row.barangay}: ${Number(u1Row.male || 0).toLocaleString()}M / ${Number(u1Row.female || 0).toLocaleString()}F`
-          : `${brgyName}: Not in Under 1`;
-      }
+      this.updatePopPreviewCards(brgyName);
     });
 
     this.tbodyEl.addEventListener('mouseleave', () => {
       lastHoveredBrgy = null;
-      resetCards();
+      this.updatePopPreviewCards('');
     });
   }
   // END - bindRowPopulationHover
@@ -731,7 +741,7 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     });
 
     // Delegated click handler: Edit button opens Encode drawer, Archive removes tally, clicking row opens View Antigen drawer
-    this.tbodyEl.addEventListener('click', (e) => {
+    const handleQuarterlyRowClick = (e) => {
       const editBtn = e.target.closest('[data-q-edit-brgy]');
       if (editBtn) {
         const brgyId = Number(editBtn.dataset.qEditBrgy);
@@ -751,18 +761,107 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
         return;
       }
 
+      if (e.target.closest('[data-q-open-encode]')) {
+        document.getElementById('cho-nip-q-btn-encode')?.click();
+        return;
+      }
+
+      const rowEl = e.target.closest('[data-q-barangay]');
+      if (rowEl && e.currentTarget === this.mobileRowsEl) {
+        this.updatePopPreviewCards(rowEl.dataset.qBarangay || '');
+      }
+
       if (this.activeTab === 'monthly') {
-        const tr = e.target.closest('tr[data-q-brgy-id]');
-        if (!tr) return;
-        const brgyId = Number(tr.dataset.qBrgyId);
+        const brgyEl = e.target.closest('[data-q-brgy-id]');
+        if (!brgyEl) return;
+        const brgyId = Number(brgyEl.dataset.qBrgyId);
         const matchedRow = this.filteredRows.find((item) => Number(item.barangay_id) === brgyId);
         if (matchedRow) {
           window.CHO?.Drawers?.tallyView?.openForRow?.(matchedRow);
         }
       }
+    };
+
+    this.tbodyEl.addEventListener('click', handleQuarterlyRowClick);
+    this.mobileRowsEl?.addEventListener('click', handleQuarterlyRowClick);
+
+    const mobileSortOpts = document.getElementById('cho-nip-q-mobile-sort-options');
+    mobileSortOpts?.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-q-mobile-sort]');
+      if (!opt) return;
+      const [key, dir] = String(opt.dataset.qMobileSort || 'row_index:asc').split(':');
+      this.sortKey = key || 'row_index';
+      this.sortDir = dir || 'asc';
+      window.CHO?.Sidebar?.mobileShell?.closeSheet(false);
+      this.refreshTableOnly();
     });
   }
   // END - bindControls
+
+  // START - getMobileSortChoices: Returns sortable options tailored to the active Quarterly tab
+  getMobileSortChoices() {
+    if (this.activeTab === 'monthly') {
+      return [
+        { key: 'row_index', dir: 'asc', label: 'Default Order (#)' },
+        { key: 'barangay', dir: 'asc', label: 'Barangay (A → Z)' },
+        { key: 'pct', dir: 'desc', label: 'Coverage % (High → Low)' },
+        { key: 'pct', dir: 'asc', label: 'Coverage % (Low → High)' },
+        { key: 'total', dir: 'desc', label: 'Total (High → Low)' },
+        { key: 'target', dir: 'desc', label: 'Monthly Target (High → Low)' }
+      ];
+    }
+    if (this.activeTab === 'top' || this.activeTab === 'annual') {
+      return [
+        { key: 'row_index', dir: 'asc', label: 'Default Order (#)' },
+        { key: 'barangay', dir: 'asc', label: 'Barangay (A → Z)' },
+        { key: 'pct', dir: 'desc', label: 'Coverage % (High → Low)' },
+        { key: 'total', dir: 'desc', label: 'Total (High → Low)' },
+        { key: 'q_target', dir: 'desc', label: 'Target (High → Low)' },
+        { key: 'total_pop', dir: 'desc', label: 'Total Pop (High → Low)' }
+      ];
+    }
+    if (this.activeTab === 'hl') {
+      return [
+        { key: 'fic_pct', dir: 'desc', label: 'FIC % (High → Low)' },
+        { key: 'fic_pct', dir: 'asc', label: 'FIC % (Low → High)' },
+        { key: 'barangay', dir: 'asc', label: 'Barangay (A → Z)' },
+        { key: 'dpt3_pct', dir: 'desc', label: 'DPT3 % (High → Low)' },
+        { key: 'mcv1_pct', dir: 'desc', label: 'MCV1 % (High → Low)' }
+      ];
+    }
+    return [
+      { key: 'row_index', dir: 'asc', label: 'Default Order (#)' },
+      { key: 'pct', dir: 'desc', label: 'Coverage % (High → Low)' },
+      { key: 'total', dir: 'desc', label: 'Total (High → Low)' }
+    ];
+  }
+  // END - getMobileSortChoices
+
+  // START - renderMobileSortOptions: Renders mobile Sort bottom sheet options and syncs trigger label
+  renderMobileSortOptions() {
+    const listEl = document.getElementById('cho-nip-q-mobile-sort-options');
+    const labelEl = document.getElementById('cho-nip-q-mobile-sort-label');
+    const choices = this.getMobileSortChoices();
+    const matched = choices.find((c) => c.key === this.sortKey && c.dir === this.sortDir);
+    if (labelEl) {
+      labelEl.textContent = matched ? matched.label : `${this.sortKey} (${this.sortDir.toUpperCase()})`;
+    }
+    if (!listEl) return;
+
+    const checkSvg = '<svg class="w-4 h-4 text-cho-blue-800 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>';
+    listEl.innerHTML = choices.map((c) => {
+      const active = c.key === this.sortKey && c.dir === this.sortDir;
+      return `
+        <button type="button"
+                data-q-mobile-sort="${c.key}:${c.dir}"
+                class="w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer cho-pressable ${active ? 'bg-cho-blue-50 dark:bg-sky-950/60 text-cho-blue-900 dark:text-sky-200 font-bold' : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'}">
+          <span>${this.escapeHtml(c.label)}</span>
+          ${active ? checkSvg : ''}
+        </button>
+      `;
+    }).join('');
+  }
+  // END - renderMobileSortOptions
 
   // START - archiveBarangayTally: Archives (removes) a Barangay's tally for the active Year/Month and updates reports
   archiveBarangayTally(brgyId, qKey, mKey, brgyName = 'Barangay') {
@@ -882,16 +981,33 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     });
 
     this.renderTableHeader();
+    this.renderMobileSortOptions();
     this.renderedCount = 0;
     this.tbodyEl.innerHTML = '';
+    if (this.mobileRowsEl) this.mobileRowsEl.innerHTML = '';
     if (this.scrollContainer) this.scrollContainer.scrollTop = 0;
+    if (this.mobileScrollEl) this.mobileScrollEl.scrollTop = 0;
 
     if (this.filteredRows.length === 0) {
       const emptyColspan = this.activeTab === 'monthly' ? 10 : 9;
-      const emptyMsg = this.activeTab === 'monthly' && !this.searchQuery
+      const isEmptyMonthly = this.activeTab === 'monthly' && !this.searchQuery;
+      const emptyMsg = isEmptyMonthly
         ? `No monthly tallies encoded yet for <strong>${this.escapeHtml(this.activeMonth)} ${this.escapeHtml(this.activeYear)}</strong>. Click <strong>Encode Monthly Tally</strong> to input barangay data.`
         : 'No matching records found.';
       this.tbodyEl.innerHTML = `<tr><td colspan="${emptyColspan}" class="px-4 py-10 text-center text-sm text-slate-500">${emptyMsg}</td></tr>`;
+      if (this.mobileRowsEl) {
+        this.mobileRowsEl.innerHTML = `
+          <div class="px-4 py-10 text-center space-y-3">
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">${emptyMsg}</p>
+            ${isEmptyMonthly ? `
+              <button type="button" data-q-open-encode="1" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#0c2854] hover:bg-[#091e40] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer cho-pressable">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>Encode Monthly Tally</span>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
     } else {
       this.renderNextBatch();
     }
@@ -1092,20 +1208,218 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     }).join('');
 
     this.tbodyEl.insertAdjacentHTML('beforeend', html);
+
+    if (this.mobileRowsEl) {
+      const barTone = (pct) => {
+        const val = Number(pct || 0);
+        if (val >= 95) return 'bg-emerald-500';
+        if (val >= 80) return 'bg-amber-500';
+        return 'bg-rose-500';
+      };
+      const tracerTone = (pct) => {
+        const val = Number(pct || 0);
+        if (val >= 95) return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/70';
+        if (val >= 80) return 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/70';
+        return 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/70';
+      };
+      const rankPillTone = (rank) => {
+        if (rank === 1) return 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200';
+        if (rank === 2) return 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100';
+        if (rank === 3) return 'bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-200';
+        return 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      };
+
+      const ledgerHtml = slice.map((r) => {
+        if (this.activeTab === 'monthly') {
+          const safeBrgy = this.escapeHtml(r.barangay);
+          const pctNum = Math.round(Number(r.pct || 0));
+          const barW = Math.min(100, Math.max(0, pctNum));
+          const targetNum = Math.ceil(Number(r.target || 0));
+          return `
+            <div class="px-3.5 py-3 active:bg-blue-50/50 dark:active:bg-slate-800/70 transition-colors cursor-pointer"
+                 data-q-brgy-id="${r.barangay_id}"
+                 data-q-barangay="${safeBrgy}">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-money text-[11px] font-bold text-slate-400 shrink-0">#${r.row_index}</span>
+                    <h3 class="text-[14.5px] font-extrabold text-[#0b2a5b] dark:text-white leading-snug truncate">${safeBrgy}</h3>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${this.escapeHtml(r.catchment)}</span>
+                    <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">&middot;</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200">${this.escapeHtml(r.antigen)}</span>
+                  </div>
+                </div>
+                <div class="shrink-0 text-right">
+                  ${this.formatCoverageBadge(r.pct)}
+                </div>
+              </div>
+              <div class="mt-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11.5px] font-money">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">${r.total.toLocaleString()} <span class="font-medium text-slate-400">/ ${targetNum.toLocaleString()} tgt</span></span>
+                  <span class="text-slate-500 dark:text-slate-400 font-semibold">M ${r.male.toLocaleString()} &middot; F ${r.female.toLocaleString()}</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${barTone(pctNum)}" style="width: ${barW}%"></div>
+                </div>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 inline-flex items-center gap-1">
+                  <span>Tap for antigen breakdown</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+                </span>
+                <div class="inline-flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-q-edit-brgy="${r.barangay_id}" data-q-edit-quarter="${this.escapeHtml(r.assigned_quarter || '')}" data-q-edit-month="${r.month}"
+                          aria-label="Encode ${safeBrgy} tally"
+                          class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3 py-1.5 text-xs font-bold text-cho-blue-900 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800 hover:bg-cho-blue-900 hover:text-white rounded-xl cursor-pointer transition-colors cho-pressable">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <span>Encode</span>
+                  </button>
+                  <button type="button" data-q-archive-brgy="${r.barangay_id}" data-q-archive-quarter="${r.quarter}" data-q-archive-month="${r.month}" data-q-archive-name="${safeBrgy}"
+                          aria-label="Archive ${safeBrgy} tally"
+                          class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800 hover:bg-rose-600 hover:text-white rounded-xl cursor-pointer transition-colors cho-pressable">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16m-1 0-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4h4M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2H3V5Z"/></svg>
+                    <span>Archive</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (this.activeTab === 'top' || this.activeTab === 'annual') {
+          const safeBrgy = this.escapeHtml(r.barangay);
+          const pctNum = Math.round(Number(r.pct || 0));
+          const barW = Math.min(100, Math.max(0, pctNum));
+          const isAnn = this.activeTab === 'annual' || this.activeQuarter === 'ANNUAL';
+          return `
+            <div class="px-3.5 py-3 active:bg-blue-50/50 dark:active:bg-slate-800/70 transition-colors cursor-pointer"
+                 data-q-barangay="${safeBrgy}">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-money text-[11px] font-bold text-slate-400 shrink-0">#${r.row_index}</span>
+                    <h3 class="text-[14.5px] font-extrabold text-[#0b2a5b] dark:text-white leading-snug truncate">${safeBrgy}</h3>
+                  </div>
+                  <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">${this.escapeHtml(r.catchment)}</p>
+                </div>
+                <div class="shrink-0">${this.formatCoverageBadge(r.pct)}</div>
+              </div>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center justify-between text-[11.5px] font-money">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">${r.total.toLocaleString()} <span class="font-medium text-slate-400">/ ${Number(r.q_target || 0).toFixed(1)} ${isAnn ? 'yr' : 'q'} tgt</span></span>
+                  <span class="text-slate-500 dark:text-slate-400">${r.male.toLocaleString()}M &middot; ${r.female.toLocaleString()}F</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${barTone(pctNum)}" style="width: ${barW}%"></div>
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-money">
+                <span>Total Pop: <strong class="text-slate-700 dark:text-slate-200">${Number(r.total_pop || 0).toLocaleString()}</strong></span>
+                <span class="text-slate-400 dark:text-slate-500">Tap for pop preview</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (this.activeTab === 'fhsis') {
+          const pctNum = Math.round(Number(r.pct || 0));
+          const barW = Math.min(100, Math.max(0, pctNum));
+          const badgeCls = r.badgeTone === 'emerald'
+            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+            : (r.badgeTone === 'amber' ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300' : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300');
+          return `
+            <div class="px-3.5 py-3">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-money text-[11px] font-bold text-slate-400 mt-0.5 shrink-0">#${r.row_index}</span>
+                    <h3 class="text-[13.5px] font-extrabold text-[#0b2a5b] dark:text-white leading-snug">${this.escapeHtml(r.indicator)}</h3>
+                  </div>
+                </div>
+                <div class="shrink-0">${this.formatCoverageBadge(r.pct)}</div>
+              </div>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center justify-between text-[11.5px] font-money">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">${r.total.toLocaleString()} <span class="font-medium text-slate-400">/ ${r.eligible_pop.toLocaleString()} eligible</span></span>
+                  <span class="text-slate-500 dark:text-slate-400">${r.male.toLocaleString()}M &middot; ${r.female.toLocaleString()}F</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${barTone(pctNum)}" style="width: ${barW}%"></div>
+                </div>
+              </div>
+              <div class="mt-2">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold ${badgeCls}">${this.escapeHtml(r.interpretation)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const safeBrgy = this.escapeHtml(r.barangay);
+        const tracers = [
+          { label: 'DPT1', pct: Math.round(Number(r.dpt1_pct || 0)) },
+          { label: 'DPT3', pct: Math.round(Number(r.dpt3_pct || 0)) },
+          { label: 'MCV1', pct: Math.round(Number(r.mcv1_pct || 0)) },
+          { label: 'MCV2', pct: Math.round(Number(r.mcv2_pct || 0)) },
+          { label: 'FIC', pct: Math.round(Number(r.fic_pct || 0)) }
+        ];
+        return `
+          <div class="px-3.5 py-3 active:bg-blue-50/50 dark:active:bg-slate-800/70 transition-colors cursor-pointer"
+               data-q-barangay="${safeBrgy}">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2 min-w-0 flex-1">
+                <span class="shrink-0 inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-lg font-money text-[11px] font-extrabold mt-0.5 ${rankPillTone(r.row_index)}">#${r.row_index}</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-[14.5px] font-extrabold text-[#0b2a5b] dark:text-white leading-snug truncate">${safeBrgy}</h3>
+                  <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 font-money">${this.escapeHtml(r.catchment)} &middot; Target ${Number(r.q_target || 0).toFixed(1)}</p>
+                </div>
+              </div>
+              <div class="shrink-0 text-right">
+                <span class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">FIC</span>
+                ${this.formatCoverageBadge(r.fic_pct)}
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+              ${tracers.map((t) => `
+                <div class="rounded-lg border px-1 py-1.5 text-center ${tracerTone(t.pct)}">
+                  <span class="block text-[9.5px] font-bold uppercase tracking-wide opacity-80 leading-none">${t.label}</span>
+                  <span class="block font-money text-[11.5px] font-extrabold leading-tight mt-0.5">${t.pct}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      this.mobileRowsEl.insertAdjacentHTML('beforeend', ledgerHtml);
+    }
   }
   // END - renderNextBatch
 
-  // START - bindInfiniteScroll: Observes bottom sentinel inside scroll container
+  // START - bindInfiniteScroll: Observes bottom sentinels inside desktop & mobile scroll containers
   bindInfiniteScroll() {
-    if (!this.scrollContainer || !this.sentinelEl || typeof IntersectionObserver === 'undefined') return;
-    if (this.scrollObserver) this.scrollObserver.disconnect();
-    this.scrollObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) this.renderNextBatch();
-      },
-      { root: this.scrollContainer, rootMargin: '120px', threshold: 0.01 }
-    );
-    this.scrollObserver.observe(this.sentinelEl);
+    if (typeof IntersectionObserver === 'undefined') return;
+    if (this.scrollContainer && this.sentinelEl) {
+      if (this.scrollObserver) this.scrollObserver.disconnect();
+      this.scrollObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) this.renderNextBatch();
+        },
+        { root: this.scrollContainer, rootMargin: '120px', threshold: 0.01 }
+      );
+      this.scrollObserver.observe(this.sentinelEl);
+    }
+    if (this.mobileScrollEl && this.mobileSentinelEl) {
+      if (this.mobileScrollObserver) this.mobileScrollObserver.disconnect();
+      this.mobileScrollObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) this.renderNextBatch();
+        },
+        { root: this.mobileScrollEl, rootMargin: '120px', threshold: 0.01 }
+      );
+      this.mobileScrollObserver.observe(this.mobileSentinelEl);
+    }
   }
   // END - bindInfiniteScroll
 }
