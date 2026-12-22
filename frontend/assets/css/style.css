@@ -228,6 +228,11 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .cho-mobile-sheet[data-sheet-open="true"] {
   transform: translateY(0);
 }
+.cho-mobile-sheet-flex {
+  height: min(82dvh, 620px);
+  max-height: calc(86dvh - var(--cho-safe-top));
+  padding-bottom: 0;
+}
 
 .cho-mobile-sheet-backdrop {
   transition: opacity 200ms var(--cho-ease-out);

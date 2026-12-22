@@ -181,14 +181,20 @@ export class MarawiPopulationTable extends BaseExcelTable {
     const yearDropdown = document.getElementById('cho-nip-pop-year-dropdown');
     const yearLabel = document.getElementById('cho-nip-pop-year-label');
 
+    const filterBtnEl = document.getElementById('cho-nip-pop-filter-btn');
     const brgyBtn = document.getElementById('cho-nip-pop-filter-brgy-btn');
     const hhBtn = document.getElementById('cho-nip-pop-filter-hh-btn');
-    const mobileInlineClasses = ['static', 'mt-1', 'w-full', 'shadow-none', 'rounded-lg', 'border-slate-200/80', 'dark:border-slate-700'];
+    const mobileFilterSheet = document.getElementById('cho-nip-pop-mobile-filter-sheet');
+    const mobileBrgySearch = document.getElementById('cho-nip-pop-mobile-brgy-search');
+    const mobileBrgySearchClear = document.getElementById('cho-nip-pop-mobile-brgy-search-clear');
+    const mobileBrgyList = document.getElementById('cho-nip-pop-mobile-brgy-list');
+    const mobileFilterReset = document.getElementById('cho-nip-pop-mobile-filter-reset');
+    const mobileFilterClearBtn = document.getElementById('cho-nip-pop-mobile-filter-clear-btn');
+    const activeChipsEl = document.getElementById('cho-nip-pop-active-chips');
 
     const resetSubmenuState = (btn, sub) => {
       if (sub) {
         sub.classList.add('hidden');
-        sub.classList.remove(...mobileInlineClasses);
         sub.style.position = '';
         sub.style.inset = '';
         sub.style.transform = '';
@@ -204,37 +210,99 @@ export class MarawiPopulationTable extends BaseExcelTable {
       filterDropdown?.classList.add('hidden');
       resetSubmenuState(brgyBtn, brgySub);
       resetSubmenuState(hhBtn, hhSub);
-      document.getElementById('cho-nip-pop-filter-btn')?.setAttribute('aria-expanded', 'false');
+      filterBtnEl?.setAttribute('aria-expanded', 'false');
     };
 
-    const bindMobileAccordionSubmenu = (btn, sub, siblingBtn, siblingSub) => {
-      if (!btn || !sub) return;
-      btn.addEventListener('click', (e) => {
-        if (window.innerWidth >= 640) {
-          sub.classList.remove(...mobileInlineClasses);
-          return;
-        }
+    // Mobile (< 640px): intercept Filter click in capture phase so Flowbite Popper never fires
+    if (filterBtnEl && mobileFilterSheet) {
+      filterBtnEl.addEventListener('click', (e) => {
+        if (window.innerWidth >= 640) return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        const willOpen = sub.classList.contains('hidden');
-        resetSubmenuState(siblingBtn, siblingSub);
-        if (willOpen) {
-          sub.style.position = '';
-          sub.style.inset = '';
-          sub.style.transform = '';
-          sub.style.margin = '';
-          sub.classList.add(...mobileInlineClasses);
-          sub.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
-          btn.querySelector('svg')?.classList.add('rotate-90');
-        } else {
-          resetSubmenuState(btn, sub);
-        }
+        closeAllFilterMenus();
+        this.syncMobileFilterSheetUI();
+        window.CHO?.Sidebar?.mobileShell?.openSheet('cho-nip-pop-mobile-filter-sheet', filterBtnEl);
       }, true);
+    }
+
+    const applyFilterUpdate = () => {
+      if (Tables.marawiUnderOnePopulation) {
+        Tables.marawiUnderOnePopulation.barangayFilter = this.barangayFilter;
+      }
+      this.syncMobileFilterSheetUI();
+      if (Tables.marawiUnderOnePopulation?.isActive) {
+        Tables.marawiUnderOnePopulation.applyFilterAndSort();
+      } else {
+        this.applyFilterAndSort();
+      }
     };
 
-    bindMobileAccordionSubmenu(brgyBtn, brgySub, hhBtn, hhSub);
-    bindMobileAccordionSubmenu(hhBtn, hhSub, brgyBtn, brgySub);
+    const resetAllFilters = () => {
+      this.filterMode = 'all';
+      this.barangayFilter = '';
+      if (brgySearch) {
+        brgySearch.value = '';
+        this.renderBarangayFilterList('');
+      }
+      if (mobileBrgySearch) {
+        mobileBrgySearch.value = '';
+        mobileBrgySearchClear?.classList.add('hidden');
+      }
+      this.renderMobileBarangayList('');
+      applyFilterUpdate();
+    };
+
+    if (mobileFilterSheet) {
+      mobileFilterSheet.querySelectorAll('[data-mobile-pop-filter]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          this.filterMode = pill.dataset.mobilePopFilter || 'all';
+          this.barangayFilter = '';
+          applyFilterUpdate();
+        });
+      });
+
+      mobileBrgySearch?.addEventListener('input', () => {
+        const val = mobileBrgySearch.value || '';
+        mobileBrgySearchClear?.classList.toggle('hidden', val.trim() === '');
+        this.renderMobileBarangayList(val);
+      });
+
+      mobileBrgySearchClear?.addEventListener('click', () => {
+        if (mobileBrgySearch) mobileBrgySearch.value = '';
+        mobileBrgySearchClear.classList.add('hidden');
+        this.renderMobileBarangayList('');
+        mobileBrgySearch?.focus();
+      });
+
+      mobileBrgyList?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mobile-pop-brgy]');
+        if (!btn) return;
+        this.barangayFilter = btn.dataset.mobilePopBrgy || '';
+        this.filterMode = 'all';
+        applyFilterUpdate();
+        window.CHO?.Sidebar?.mobileShell?.closeSheet(false);
+      });
+
+      mobileFilterReset?.addEventListener('click', resetAllFilters);
+      mobileFilterClearBtn?.addEventListener('click', resetAllFilters);
+    }
+
+    if (activeChipsEl) {
+      activeChipsEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-pop-chip-clear]')) {
+          resetAllFilters();
+        }
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth < 640) {
+        closeAllFilterMenus();
+      } else if (window.CHO?.Sidebar?.mobileShell?.activeSheet === mobileFilterSheet) {
+        window.CHO.Sidebar.mobileShell.closeSheet(false);
+      }
+      this.syncMobileFilterSheetUI();
+    });
 
     if (searchInput) {
       searchInput.addEventListener('input', () => {
@@ -262,9 +330,7 @@ export class MarawiPopulationTable extends BaseExcelTable {
         if (filterBtn) {
           this.filterMode = filterBtn.dataset.popFilter || 'all';
           this.barangayFilter = '';
-          if (filterLabel) {
-            filterLabel.textContent = this.filterMode === 'all' ? 'Filter' : `Filter (${filterBtn.textContent.trim()})`;
-          }
+          this.syncMobileFilterSheetUI();
           closeAllFilterMenus();
           this.applyFilterAndSort();
           return;
@@ -274,9 +340,7 @@ export class MarawiPopulationTable extends BaseExcelTable {
         if (brgyBtn) {
           this.barangayFilter = brgyBtn.dataset.popBrgyFilter || '';
           this.filterMode = 'all';
-          if (filterLabel) {
-            filterLabel.textContent = this.barangayFilter ? `Filter (${this.barangayFilter})` : 'Filter';
-          }
+          this.syncMobileFilterSheetUI();
           closeAllFilterMenus();
           this.applyFilterAndSort();
         }
@@ -635,8 +699,136 @@ export class MarawiPopulationTable extends BaseExcelTable {
       : `<li class="px-2 py-2 text-slate-400 text-center">No matching barangay</li>`;
 
     listEl.innerHTML = (q ? '' : allBtn) + items;
+    this.renderMobileBarangayList(document.getElementById('cho-nip-pop-mobile-brgy-search')?.value || '');
+    this.syncMobileFilterSheetUI();
   }
   // END - renderBarangayFilterList
+
+  // START - renderMobileBarangayList: Populates the single-scroll mobile Filter Bottom Sheet barangay list
+  renderMobileBarangayList(query = '') {
+    const listEl = document.getElementById('cho-nip-pop-mobile-brgy-list');
+    const countEl = document.getElementById('cho-nip-pop-mobile-brgy-count');
+    if (!listEl) return;
+
+    const q = String(query || '').trim().toLowerCase();
+    const names = [...new Set(this.rows.map((r) => r.barangay).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const filtered = q ? names.filter((n) => n.toLowerCase().includes(q)) : names;
+    if (countEl) {
+      countEl.textContent = q ? `${filtered.length} of ${names.length}` : `${names.length} total`;
+    }
+
+    const checkSvg = '<svg class="w-4 h-4 text-cho-blue-800 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>';
+    const isAllSelected = !this.barangayFilter;
+
+    const allItem = !q ? `
+      <li>
+        <button type="button" data-mobile-pop-brgy="" role="option" aria-selected="${isAllSelected}"
+                class="w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-sm transition-colors cursor-pointer cho-pressable ${isAllSelected ? 'bg-cho-blue-50 dark:bg-sky-950/60 text-cho-blue-900 dark:text-sky-200 font-bold' : 'text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800'}">
+          <span>All Barangays</span>
+          <span class="inline-flex items-center gap-1.5 shrink-0">
+            <span class="text-xs font-money text-slate-400">${names.length}</span>
+            ${isAllSelected ? checkSvg : ''}
+          </span>
+        </button>
+      </li>
+    ` : '';
+
+    const items = filtered.length
+      ? filtered.map((name) => {
+          const isSelected = this.barangayFilter === name;
+          return `
+            <li>
+              <button type="button" data-mobile-pop-brgy="${this.escapeHtml(name)}" role="option" aria-selected="${isSelected}"
+                      class="w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-sm transition-colors cursor-pointer cho-pressable ${isSelected ? 'bg-cho-blue-50 dark:bg-sky-950/60 text-cho-blue-900 dark:text-sky-200 font-bold' : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'}">
+                <span class="truncate">${this.escapeHtml(name)}</span>
+                ${isSelected ? checkSvg : ''}
+              </button>
+            </li>
+          `;
+        }).join('')
+      : `<li class="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">No barangay matches &ldquo;${this.escapeHtml(query)}&rdquo;</li>`;
+
+    listEl.innerHTML = allItem + items;
+  }
+  // END - renderMobileBarangayList
+
+  // START - syncMobileFilterSheetUI: Keeps Filter button label/badge, active chips, and sheet pills synchronized
+  syncMobileFilterSheetUI() {
+    const modeLabels = {
+      all: '',
+      nip_only: '73 Brgy + Shelter',
+      pop_high: 'Male ≥ 1,500',
+      pop_mid: 'Male 750–1,499',
+      pop_low: 'Male < 750'
+    };
+    const activeChipText = this.barangayFilter
+      ? this.barangayFilter
+      : (modeLabels[this.filterMode] || '');
+    const hasFilter = activeChipText !== '';
+
+    const filterLabel = document.getElementById('cho-nip-pop-filter-label');
+    if (filterLabel) {
+      if (window.innerWidth < 640 || !hasFilter) {
+        filterLabel.textContent = 'Filter';
+      } else {
+        filterLabel.textContent = `Filter (${activeChipText})`;
+      }
+    }
+
+    const filterBadge = document.getElementById('cho-nip-pop-filter-badge');
+    if (filterBadge) {
+      filterBadge.textContent = hasFilter ? '1' : '';
+      filterBadge.classList.toggle('hidden', !hasFilter);
+    }
+
+    const chipsEl = document.getElementById('cho-nip-pop-active-chips');
+    if (chipsEl) {
+      if (!hasFilter) {
+        chipsEl.innerHTML = '';
+        chipsEl.classList.add('hidden');
+      } else {
+        const chipKind = this.barangayFilter ? 'Brgy' : 'Filter';
+        chipsEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cho-blue-50 dark:bg-sky-950/70 border border-cho-blue-200 dark:border-sky-800 text-xs font-bold text-cho-blue-900 dark:text-sky-200 max-w-full">
+            <span class="truncate">${chipKind}: ${this.escapeHtml(activeChipText)}</span>
+            <button type="button" data-pop-chip-clear="1" aria-label="Remove filter ${this.escapeHtml(activeChipText)}" class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-cho-blue-200/70 dark:hover:bg-sky-800 cursor-pointer shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </span>
+          <button type="button" data-pop-chip-clear="1" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-cho-blue-900 dark:hover:text-sky-300 underline underline-offset-2 px-1 cursor-pointer">Clear</button>
+        `;
+        chipsEl.classList.remove('hidden');
+      }
+    }
+
+    const sheet = document.getElementById('cho-nip-pop-mobile-filter-sheet');
+    if (sheet) {
+      sheet.querySelectorAll('[data-mobile-pop-filter]').forEach((pill) => {
+        const mode = pill.dataset.mobilePopFilter || 'all';
+        const isActive = !this.barangayFilter && this.filterMode === mode;
+        pill.setAttribute('aria-pressed', String(isActive));
+        pill.className = isActive
+          ? 'min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-[#0c2854] dark:border-sky-400 bg-[#0c2854] dark:bg-sky-500 text-white shadow-xs transition-colors cursor-pointer cho-pressable'
+          : 'min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable';
+      });
+    }
+
+    this.renderMobileBarangayList(document.getElementById('cho-nip-pop-mobile-brgy-search')?.value || '');
+    this.updateMobileFilterDoneCount();
+  }
+  // END - syncMobileFilterSheetUI
+
+  // START - updateMobileFilterDoneCount: Updates the mobile filter sheet Done button with active match count
+  updateMobileFilterDoneCount() {
+    const doneBtn = document.getElementById('cho-nip-pop-mobile-filter-done-btn');
+    if (!doneBtn) return;
+    const activeRows = Tables.marawiUnderOnePopulation?.isActive
+      ? Tables.marawiUnderOnePopulation.filteredRows
+      : this.filteredRows;
+    const count = Array.isArray(activeRows) ? activeRows.length : 0;
+    doneBtn.textContent = count === 1 ? 'Show 1 Record' : `Show ${count.toLocaleString()} Records`;
+  }
+  // END - updateMobileFilterDoneCount
 
   // START - getYearScopedRows: Returns rows matching the active census year (all rows when 'all')
   getYearScopedRows() {
@@ -889,6 +1081,7 @@ export class MarawiPopulationTable extends BaseExcelTable {
       ? `${this.rows.length} total in sheet`
       : `${yearTotal} total for ${this.activeYear}`;
     statusEl.textContent = `Showing ${this.renderedCount} of ${this.filteredRows.length} records (${scopeSuffix})`;
+    this.updateMobileFilterDoneCount();
   }
   // END - updateCountStatus
 }
@@ -1390,6 +1583,7 @@ export class MarawiUnderOnePopulationTable extends BaseExcelTable {
       ? `${this.rows.length} total`
       : `${yearTotal} total for ${this.activeYear}`;
     statusEl.textContent = `Showing ${this.renderedCount} of ${this.filteredRows.length} Under 1 records (${scopeSuffix})`;
+    Tables.marawiPopulation?.updateMobileFilterDoneCount?.();
   }
   // END - updateCountStatus
 }

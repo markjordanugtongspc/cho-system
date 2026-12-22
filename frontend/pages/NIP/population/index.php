@@ -253,6 +253,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M5.05 3C3.291 3 2.352 5.024 3.51 6.317l5.422 6.059v4.874c0 .472.227.917.613 1.2l3.069 2.25c1.01.742 2.454.036 2.454-1.2v-7.124l5.422-6.059C21.647 5.024 20.708 3 18.95 3H5.05Z"/>
                             </svg>
                             <span id="cho-nip-pop-filter-label" data-i18n="buttons.filter" class="truncate">Filter</span>
+                            <span id="cho-nip-pop-filter-badge" class="hidden sm:hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-extrabold rounded-full bg-cho-blue-800 dark:bg-sky-500 text-white leading-none shrink-0"></span>
                         </span>
                         <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-cho-blue-700 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
@@ -384,6 +385,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
             </div>
+            <!-- Mobile Active Filter Chips (< 640px) -->
+            <div id="cho-nip-pop-active-chips" class="hidden sm:hidden flex flex-wrap items-center gap-1.5 pt-0.5 lg:basis-full" aria-live="polite"></div>
         </div>
 
         <!-- Desktop Table Views (>= 640px) -->
@@ -1234,6 +1237,89 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <span id="nip-btn-submit-pop-delete-text">Archive Data</span>
             </button>
         </div>
+    </div>
+</div>
+
+<!-- Mobile-Only Filter Bottom Sheet (< 640px) -->
+<div id="cho-nip-pop-mobile-filter-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-nip-pop-mobile-filter-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] flex flex-col overflow-hidden rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl hidden cho-mobile-sheet cho-mobile-sheet-flex print:hidden">
+    <div class="shrink-0 px-4 pt-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+            <h2 id="cho-nip-pop-mobile-filter-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Filter Population</h2>
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="cho-nip-pop-mobile-filter-reset" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-cho-blue-800 dark:text-sky-300 hover:bg-cho-blue-50 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">Reset</button>
+                <button type="button" data-mobile-sheet-close aria-label="Close filter sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="shrink-0 px-4 pt-3 pb-2.5 space-y-2.5 border-b border-slate-100 dark:border-slate-800">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Record Scope</p>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mobile-pop-filter="all" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">All Records</button>
+                <button type="button" data-mobile-pop-filter="nip_only" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">73 Brgy + Shelter</button>
+            </div>
+        </div>
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Male Population Range</p>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mobile-pop-filter="pop_high" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">&ge; 1,500</button>
+                <button type="button" data-mobile-pop-filter="pop_mid" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">750 &ndash; 1,499</button>
+                <button type="button" data-mobile-pop-filter="pop_low" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">&lt; 750</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="shrink-0 px-4 pt-3 pb-2 bg-white dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="cho-nip-pop-mobile-brgy-search" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Barangay</label>
+            <span id="cho-nip-pop-mobile-brgy-count" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 font-money">0 total</span>
+        </div>
+        <div class="relative">
+            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+            </div>
+            <input type="search"
+                   id="cho-nip-pop-mobile-brgy-search"
+                   inputmode="search"
+                   autocomplete="off"
+                   placeholder="Search barangay name..."
+                   class="block w-full ps-9 pe-10 py-2.5 text-base text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400" />
+            <button type="button"
+                    id="cho-nip-pop-mobile-brgy-search-clear"
+                    aria-label="Clear barangay search"
+                    class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pb-3">
+        <ul id="cho-nip-pop-mobile-brgy-list" class="divide-y divide-slate-100 dark:divide-slate-800" role="listbox" aria-label="Barangay filter options"></ul>
+    </div>
+
+    <div class="shrink-0 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2.5">
+        <button type="button"
+                id="cho-nip-pop-mobile-filter-clear-btn"
+                class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable">
+            Reset
+        </button>
+        <button type="button"
+                id="cho-nip-pop-mobile-filter-done-btn"
+                data-mobile-sheet-close
+                class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer cho-pressable">
+            Show Records
+        </button>
     </div>
 </div>
 
