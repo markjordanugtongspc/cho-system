@@ -14,15 +14,15 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-exports-main-container" class="p-4 sm:ml-72 transition-all space-y-5 print:m-0 print:p-0">
+<div id="cho-exports-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-5 print:m-0 print:p-0">
 
     <!-- TOP HEADER + ACTION BUTTONS (Top-Right) -->
     <div id="cho-exports-header" class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 print:hidden">
         <div id="cho-exports-title-wrap">
-            <h1 id="cho-exports-title" data-i18n="exports.title" class="text-2xl sm:text-3xl font-black font-heading tracking-tight text-cho-blue-900">
+            <h1 id="cho-exports-title" data-i18n="exports.title" class="text-[22px] leading-tight sm:text-3xl font-black font-heading tracking-tight text-[#0b2a5b] dark:text-sky-300 sm:text-cho-blue-900">
                 Exports Data
             </h1>
-            <p id="cho-exports-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            <p id="cho-exports-subtitle" class="text-[11.5px] sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 <span data-i18n="exports.subtitlePrefix">Preview &amp; export consolidated portal reports &bull;</span> <span id="cho-exports-scope-pill" data-i18n="exports.defaultScope" class="font-bold text-cho-blue-800">All Datasets (Overall)</span>
             </p>
         </div>
@@ -72,7 +72,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
     <!-- PREVIEW MODE SWITCHER (Matches Logger clean open feel) -->
     <div id="cho-exports-toolbar" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 print:hidden">
-        <div id="cho-exports-mode-tabs" role="tablist" aria-label="Export preview formats" class="inline-flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+        <div id="cho-exports-mode-tabs" role="tablist" aria-label="Export preview formats" class="w-full sm:w-auto flex flex-nowrap sm:inline-flex sm:flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 overflow-x-auto cho-no-scrollbar">
             <button type="button"
                     id="cho-exports-tab-print"
                     data-export-tab="print"

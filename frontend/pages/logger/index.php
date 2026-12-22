@@ -14,14 +14,14 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-logger-main-container" class="p-4 sm:ml-72 transition-all space-y-5">
+<div id="cho-logger-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-4 sm:space-y-5">
 
     <!-- TOP HEADER -->
     <div id="cho-logger-header">
-        <h1 id="cho-logger-title" data-i18n="logger.title" class="text-2xl sm:text-3xl font-black font-heading tracking-tight text-cho-blue-900">
+        <h1 id="cho-logger-title" data-i18n="logger.title" class="text-[22px] leading-tight sm:text-3xl font-black font-heading tracking-tight text-[#0b2a5b] dark:text-sky-300 sm:text-cho-blue-900">
             Activity Logger
         </h1>
-        <p id="cho-logger-subtitle" data-i18n="logger.subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        <p id="cho-logger-subtitle" data-i18n="logger.subtitle" class="text-[11.5px] sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
             Audit trail of user actions
         </p>
     </div>
@@ -54,7 +54,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </button>
             </div>
 
-            <div id="cho-logger-filters-wrap" class="flex flex-wrap items-center gap-2 shrink-0">
+            <div id="cho-logger-filters-wrap" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
                 <select id="cho-logger-user-filter"
                         aria-label="Filter by user or role"
                         class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-medium rounded-xl focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer">
@@ -82,7 +82,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Open Auto-Scrollable Log List (10 default, auto-fetches 10 by 10 on scroll, no table/borders) -->
-        <div id="cho-logger-scroll-container" class="relative overflow-y-auto max-h-[70vh] pr-1">
+        <div id="cho-logger-scroll-container" class="relative overflow-y-auto max-h-[60dvh] sm:max-h-[70dvh] pr-1">
             <div id="cho-logger-feed-list" class="space-y-2.5"></div>
             <div id="cho-logger-scroll-sentinel" class="h-4"></div>
         </div>
@@ -98,7 +98,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- RIGHT DRAWER: SUPERADMIN EDIT & ARCHIVE LOG ENTRY (#drawer-logger-edit) -->
 <div id="drawer-logger-edit"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-screen p-5 sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[480px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[480px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-logger-edit-label"
      aria-hidden="true">

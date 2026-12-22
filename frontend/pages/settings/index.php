@@ -34,13 +34,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
 <!-- Main Content Canvas -->
-<div id="cho-settings-main-canvas" class="p-4 sm:ml-64 pt-20 transition-all duration-200">
+<div id="cho-settings-main-canvas" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-6 sm:ml-72 transition-all duration-200">
   
-  <div id="cho-settings-inner-container" class="max-w-4xl mx-auto space-y-8 pb-12">
+  <div id="cho-settings-inner-container" class="max-w-4xl mx-auto space-y-5 sm:space-y-8 pb-6 sm:pb-12">
 
     <!-- Header Section -->
-    <div id="cho-settings-header-box" class="border-b border-gray-200 dark:border-slate-800 pb-5">
-      <h1 id="cho-settings-main-heading" class="text-2xl sm:text-3xl font-extrabold font-heading text-gray-900 dark:text-white tracking-tight">
+    <div id="cho-settings-header-box" class="border-b border-gray-200 dark:border-slate-800 pb-4 sm:pb-5">
+      <h1 id="cho-settings-main-heading" class="text-[22px] leading-tight sm:text-3xl font-extrabold font-heading text-[#0b2a5b] dark:text-white sm:text-gray-900 tracking-tight">
         Portal Settings & Workstation Preferences
       </h1>
       <p id="cho-settings-subheading" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -49,7 +49,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- Section 1: Visual Theme & Appearance -->
-    <div id="cho-settings-card-theme" class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-2xs space-y-6">
+    <div id="cho-settings-card-theme" class="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-gray-100 dark:border-slate-800 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-2xs space-y-6">
       
       <div id="cho-settings-theme-header" class="flex items-center gap-3">
         <div id="cho-theme-icon-wrap" class="w-10 h-10 rounded-xl bg-cho-blue-50 dark:bg-cho-blue-900/40 text-cho-blue-800 dark:text-cho-blue-300 flex items-center justify-center">
@@ -95,7 +95,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- Section 2: Accessible Font Size Sizing (Requirement: Settings font scaler) -->
-    <div id="cho-settings-card-typography" class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-2xs space-y-6">
+    <div id="cho-settings-card-typography" class="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-gray-100 dark:border-slate-800 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-2xs space-y-6">
       
       <div id="cho-settings-type-header" class="flex items-center gap-3">
         <div id="cho-type-icon-wrap" class="w-10 h-10 rounded-xl bg-cho-gold-50 dark:bg-cho-gold-950/60 text-cho-gold-700 dark:text-cho-gold-400 flex items-center justify-center">
@@ -142,7 +142,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- Section 3: Navigation & Dropdown Behaviors (Requirement: Dropdown toggle default ON) -->
-    <div id="cho-settings-card-navigation" class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-2xs space-y-5">
+    <div id="cho-settings-card-navigation" class="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-gray-100 dark:border-slate-800 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-2xs space-y-5">
       
       <div id="cho-settings-nav-header" class="flex items-center gap-3">
         <div id="cho-nav-icon-wrap" class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -185,7 +185,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     </div>
 
     <!-- Section 4: Workstation Credentials & Remember-Me Purge -->
-    <div id="cho-settings-card-security" class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-2xs space-y-5">
+    <div id="cho-settings-card-security" class="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-gray-100 dark:border-slate-800 shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-2xs space-y-5">
       
       <div id="cho-settings-sec-header" class="flex items-center gap-3">
         <div id="cho-sec-icon-wrap" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 flex items-center justify-center">

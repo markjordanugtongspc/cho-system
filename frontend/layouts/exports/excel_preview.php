@@ -33,7 +33,7 @@
         </div>
 
         <!-- Grid Area -->
-        <div id="cho-exports-excel-grid-wrap" class="overflow-x-auto overflow-y-auto max-h-[58vh] bg-white">
+        <div id="cho-exports-excel-grid-wrap" class="overflow-x-auto overflow-y-auto max-h-[56dvh] sm:max-h-[58dvh] bg-white">
             <table id="cho-exports-excel-grid" class="w-full border-collapse text-xs text-slate-700">
                 <thead id="cho-exports-excel-thead" class="bg-slate-100 sticky top-0 z-10"></thead>
                 <tbody id="cho-exports-excel-tbody"></tbody>

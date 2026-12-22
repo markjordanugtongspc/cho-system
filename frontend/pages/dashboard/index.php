@@ -14,12 +14,12 @@ require BASE_PATH . '/frontend/layouts/head.php';
 require BASE_PATH . '/frontend/layouts/sidebar.php';
 ?>
 
-<div id="cho-dashboard-main-container" class="p-4 sm:ml-72 transition-all space-y-7">
+<div id="cho-dashboard-main-container" class="px-3.5 pt-3.5 pb-[calc(9.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 sm:pb-6 sm:ml-72 transition-all space-y-5 sm:space-y-7">
 
     <!-- =========================================================================
          BANNER HERO: ROUNDED CONTAINER WITH BACKGROUND IMAGE & BRAND OVERLAY
          ========================================================================= -->
-    <div id="cho-dashboard-welcome-banner" class="relative overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs">
+    <div id="cho-dashboard-welcome-banner" class="relative overflow-hidden rounded-[22px] sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_rgba(11,42,91,0.12)] sm:shadow-xs">
         <!-- Background Imagery (Restored to previous center view) -->
         <div id="cho-dashboard-banner-bg-wrapper" class="absolute inset-0 w-full h-full">
             <img loading="lazy" decoding="async" id="cho-dashboard-banner-bg-img" src="<?= asset('images/landing/cho.webp') ?>" loading="lazy" decoding="async" alt="City Health Office Facility" class="w-full h-full object-cover object-center" />
@@ -30,14 +30,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div id="cho-dashboard-banner-overlay-vignette" class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
         <!-- Banner Content (Balanced medium height) -->
-        <div id="cho-dashboard-banner-content" class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-6 px-6 sm:py-7 sm:px-8 text-white">
+        <div id="cho-dashboard-banner-content" class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-5 px-4 sm:py-7 sm:px-8 text-white">
             <div id="cho-dashboard-banner-text-group" class="space-y-1.5 min-w-0">
                 <div id="cho-dashboard-banner-greeting" class="flex items-center gap-2">
                     <span id="cho-dashboard-banner-greeting-text" data-i18n="dashboard.greeting" class="inline-flex items-center text-xs sm:text-sm font-medium text-cho-gold-300">
                         Welcome back, CHO Health Team 👋
                     </span>
                 </div>
-                <h1 id="cho-dashboard-banner-heading" data-i18n="dashboard.heading" class="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading tracking-tight text-white leading-tight whitespace-nowrap">
+                <h1 id="cho-dashboard-banner-heading" data-i18n="dashboard.heading" class="text-[19px] sm:text-2xl lg:text-3xl font-extrabold font-heading tracking-tight text-white leading-snug sm:leading-tight sm:whitespace-nowrap">
                     How can we help make your workday easier today?
                 </h1>
             </div>
@@ -60,82 +60,82 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
          QUICK ACCESS TOOLS SECTION: Direct Fast Actions (Header trimmed per request)
          ========================================================================= -->
     <div id="cho-quick-access-section">
-        <!-- Grid of Transparent Clickable Action Tiles with Image/Icon on Left -->
-        <div id="cho-quick-access-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Grid of Clickable Action Tiles with Image/Icon on Left (2-col elevated cards on mobile) -->
+        <div id="cho-quick-access-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
 
             <!-- Tool 1: Export Master NIP Excel Sheet -->
-            <a href="<?= url('/api/v1/nip/download?file=MARAWI+NIP+DATA+-+UPGRADED.xlsx') ?>" id="qa-card-export" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-export" src="<?= asset('images/icons/export.svg') ?>" alt="Export Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="<?= url('/api/v1/nip/download?file=MARAWI+NIP+DATA+-+UPGRADED.xlsx') ?>" id="qa-card-export" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-export" src="<?= asset('images/icons/export.svg') ?>" alt="Export Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-export" class="min-w-0 flex-1">
-                    <div id="qa-title-export" data-i18n="dashboard.quickAccess.exportTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-export" data-i18n="dashboard.quickAccess.exportTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Export Master NIP Workbook
                     </div>
-                    <div id="qa-desc-export" data-i18n="dashboard.quickAccess.exportDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-export" data-i18n="dashboard.quickAccess.exportDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         Direct download formula-intact .xlsx file
                     </div>
                 </div>
             </a>
 
             <!-- Tool 2: Upload Updated Workbook -->
-            <a href="#" id="qa-card-upload" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-upload" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-upload" class="min-w-0 flex-1">
-                    <div id="qa-title-upload" data-i18n="dashboard.quickAccess.uploadTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-upload" data-i18n="dashboard.quickAccess.uploadTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Upload Excel Data Sheet
                     </div>
-                    <div id="qa-desc-upload" data-i18n="dashboard.quickAccess.uploadDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-upload" data-i18n="dashboard.quickAccess.uploadDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         Sync raw inputs from field health centers
                     </div>
                 </div>
             </a>
 
             <!-- Tool 3: Clean Period / Year Generator -->
-            <a href="#" id="qa-card-generate" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-generate" src="<?= asset('images/icons/generate.svg') ?>" alt="Generate Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-generate" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-generate" src="<?= asset('images/icons/generate.svg') ?>" alt="Generate Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-generate" class="min-w-0 flex-1">
-                    <div id="qa-title-generate" data-i18n="dashboard.quickAccess.generateTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-generate" data-i18n="dashboard.quickAccess.generateTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Generate Blank Year Sheet
                     </div>
-                    <div id="qa-desc-generate" data-i18n="dashboard.quickAccess.generateDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-generate" data-i18n="dashboard.quickAccess.generateDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         Zero 26k cells with 8,500+ formulas intact
                     </div>
                 </div>
             </a>
 
             <!-- Tool 4: Reset Quarter Inputs -->
-            <a href="#" id="qa-card-reset" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-reset" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-reset" class="min-w-0 flex-1">
-                    <div id="qa-title-reset" data-i18n="dashboard.quickAccess.resetTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-reset" data-i18n="dashboard.quickAccess.resetTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Quarter Input Reset
                     </div>
-                    <div id="qa-desc-reset" data-i18n="dashboard.quickAccess.resetDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-reset" data-i18n="dashboard.quickAccess.resetDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         Clear specific Q1-Q4 raw entries safely
                     </div>
                 </div>
             </a>
 
             <!-- Tool 5: Vaccine Stock-Out Alert -->
-            <a href="#" id="qa-card-stock-alert" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-stock-alert" src="<?= asset('images/icons/stock-alert.svg') ?>" alt="Stock Out Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-stock-alert" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-stock-alert" src="<?= asset('images/icons/stock-alert.svg') ?>" alt="Stock Out Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-stock-alert" class="min-w-0 flex-1">
-                    <div id="qa-title-stock-alert" data-i18n="dashboard.quickAccess.stockAlertTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-stock-alert" data-i18n="dashboard.quickAccess.stockAlertTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Stock-Out & Expiry Log
                     </div>
-                    <div id="qa-desc-stock-alert" data-i18n="dashboard.quickAccess.stockAlertDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-stock-alert" data-i18n="dashboard.quickAccess.stockAlertDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         Track BCG, PCV & cold chain shortages
                     </div>
                 </div>
             </a>
 
             <!-- Tool 6: 74 Barangay Population Sync -->
-            <a href="#" id="qa-card-census" class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-transparent hover:bg-white border border-transparent hover:border-slate-200/90 hover:shadow-xs transition-all duration-200">
-                <img id="qa-icon-census" src="<?= asset('images/icons/census.svg') ?>" alt="Census Icon" class="w-11 h-11 shrink-0 rounded-xl opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
+            <a href="#" id="qa-card-census" class="group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 sm:bg-transparent sm:hover:bg-white sm:dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-transparent sm:hover:border-slate-200/90 shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-none sm:hover:shadow-xs transition-all duration-200 cho-pressable">
+                <img id="qa-icon-census" src="<?= asset('images/icons/census.svg') ?>" alt="Census Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl opacity-95 sm:opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all" />
                 <div id="qa-text-census" class="min-w-0 flex-1">
-                    <div id="qa-title-census" data-i18n="dashboard.quickAccess.censusTitle" class="text-sm font-bold text-slate-800 group-hover:text-cho-blue-700 transition-colors truncate">
+                    <div id="qa-title-census" data-i18n="dashboard.quickAccess.censusTitle" class="text-[11.5px] leading-snug sm:text-sm font-bold text-[#0b2a5b] dark:text-white sm:text-slate-800 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:truncate">
                         Barangay Population Master
                     </div>
-                    <div id="qa-desc-census" data-i18n="dashboard.quickAccess.censusDesc" class="text-xs text-slate-500 truncate">
+                    <div id="qa-desc-census" data-i18n="dashboard.quickAccess.censusDesc" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 sm:mt-0">
                         176,029 census & eligible target baselines
                     </div>
                 </div>
@@ -147,10 +147,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <!-- =========================================================================
          CHO MARAWI SYSTEMS SECTION: Featured Sub-Systems (Design based on image)
          ========================================================================= -->
-    <div id="cho-systems-section" class="space-y-4 pt-1">
+    <div id="cho-systems-section" class="space-y-3 sm:space-y-4 pt-1">
         <!-- All-Caps Header -->
-        <div id="cho-systems-header" class="flex items-center justify-between px-1">
-            <h2 id="cho-systems-heading" class="text-base sm:text-lg font-bold font-heading tracking-wide uppercase text-slate-900">
+        <div id="cho-systems-header" class="flex items-center gap-2 px-0.5 sm:px-1">
+            <span aria-hidden="true" class="sm:hidden w-1 h-5 rounded-full bg-[#1d63e6] shrink-0"></span>
+            <h2 id="cho-systems-heading" class="text-sm sm:text-lg font-black sm:font-bold font-heading tracking-wide uppercase text-[#0b2a5b] dark:text-sky-300 sm:text-slate-900">
                 CHO MARAWI SYSTEMS
             </h2>
         </div>
@@ -176,7 +177,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-nip" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-100 bg-slate-50 flex items-center justify-center">
+                <div id="cho-system-img-wrap-nip" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-nip" src="<?= asset('images/systems/nip-preview.svg') ?>" alt="NIP Dashboard Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                 </div>
             </a>
@@ -202,7 +203,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-finance" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-finance" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-finance" src="<?= asset('images/systems/finance-preview.svg') ?>" alt="Finance System Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -228,7 +229,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-maternal" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-maternal" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-maternal" src="<?= asset('images/systems/maternal-preview.svg') ?>" alt="Maternal Health Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -254,7 +255,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-clinical" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-clinical" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-clinical" src="<?= asset('images/systems/clinical-preview.svg') ?>" alt="Clinical Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -280,7 +281,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-surveillance" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-surveillance" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-surveillance" src="<?= asset('images/systems/surveillance-preview.svg') ?>" alt="Surveillance Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -306,7 +307,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-tb" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-tb" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-tb" src="<?= asset('images/systems/tb-preview.svg') ?>" alt="TB DOTS Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -332,7 +333,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-sanitation" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-sanitation" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-sanitation" src="<?= asset('images/systems/sanitation-preview.svg') ?>" alt="Sanitation Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -358,7 +359,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-abtc" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-abtc" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-abtc" src="<?= asset('images/systems/abtc-preview.svg') ?>" alt="ABTC Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
@@ -384,7 +385,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
                 <!-- Right Side Graphic/Dashboard Preview -->
-                <div id="cho-system-img-wrap-dental" class="shrink-0 w-24 h-20 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100 flex items-center justify-center">
+                <div id="cho-system-img-wrap-dental" class="shrink-0 w-16 h-14 sm:w-28 sm:h-22 rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <img id="cho-system-img-dental" src="<?= asset('images/systems/dental-preview.svg') ?>" alt="Dental Services Preview" class="w-full h-full object-cover" />
                 </div>
             </button>
