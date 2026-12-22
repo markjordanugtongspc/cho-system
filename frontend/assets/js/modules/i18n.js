@@ -224,7 +224,7 @@ export class LanguageToastSwitcher {
   constructor(engine) {
     this.engine = engine;
     this.containerId = 'cho-lang-toast-switcher';
-    this.isCollapsed = false;
+    this.isCollapsed = true;
   }
 
   // START - init: Mounts the floating language switcher toast if sidebar is present (authenticated pages)
@@ -233,9 +233,10 @@ export class LanguageToastSwitcher {
     if (document.getElementById(this.containerId)) return;
 
     try {
-      this.isCollapsed = localStorage.getItem(TOAST_COLLAPSED_KEY) === '1';
+      const saved = localStorage.getItem(TOAST_COLLAPSED_KEY);
+      this.isCollapsed = saved === null ? true : saved === '1';
     } catch {
-      this.isCollapsed = false;
+      this.isCollapsed = true;
     }
 
     const wrap = document.createElement('div');
