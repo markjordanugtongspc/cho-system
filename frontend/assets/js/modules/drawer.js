@@ -2844,24 +2844,44 @@ export class TclInfantDrawer extends BaseDrawerController {
   }
   // END - init
 
-  // START - bindRowClicks: Opens #drawer-tcl-infant2 when clicking a table row (excluding action buttons)
+  // START - bindRowClicks: Opens #drawer-tcl-infant2 when clicking a table row or mobile EMR roster item (excluding action buttons)
   bindRowClicks() {
     const tbody = document.getElementById('cho-nip-pop-tbody2');
-    if (!tbody || tbody.dataset.tclRowBound === '1') return;
+    if (tbody && tbody.dataset.tclRowBound !== '1') {
+      tbody.dataset.tclRowBound = '1';
+      tbody.addEventListener('click', (e) => {
+        if (e.target.closest('td[data-col-key="actions"], button, a, input, select')) return;
+        const row = e.target.closest('tr[data-tcl-record]');
+        if (!row) return;
 
-    tbody.dataset.tclRowBound = '1';
-    tbody.addEventListener('click', (e) => {
-      if (e.target.closest('td[data-col-key="actions"], button, a, input, select')) return;
-      const row = e.target.closest('tr[data-tcl-record]');
-      if (!row) return;
+        try {
+          const record = JSON.parse(row.dataset.tclRecord || '{}');
+          this.openWithRecord(record);
+        } catch (err) {
+          console.warn('[TclInfantDrawer] Failed to parse row record:', err);
+        }
+      });
+    }
 
-      try {
-        const record = JSON.parse(row.dataset.tclRecord || '{}');
-        this.openWithRecord(record);
-      } catch (err) {
-        console.warn('[TclInfantDrawer] Failed to parse row record:', err);
-      }
-    });
+    const mobileRoster = document.getElementById('cho-nip-pop-mobile-roster2');
+    if (mobileRoster && mobileRoster.dataset.tclMobileRowBound !== '1') {
+      mobileRoster.dataset.tclMobileRowBound = '1';
+      mobileRoster.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, select')) return;
+        const item = e.target.closest('[data-tcl-mobile-row-id]');
+        if (!item) return;
+        const rowId = item.dataset.tclMobileRowId;
+        const tr = document.querySelector(`#cho-nip-pop-tbody2 tr[data-row-id="${CSS.escape(rowId || '')}"]`);
+        if (!tr) return;
+
+        try {
+          const record = JSON.parse(tr.dataset.tclRecord || '{}');
+          this.openWithRecord(record);
+        } catch (err) {
+          console.warn('[TclInfantDrawer] Failed to parse mobile roster record:', err);
+        }
+      });
+    }
   }
   // END - bindRowClicks
 
@@ -3472,6 +3492,22 @@ export class NipPopEditDrawer2 extends BaseDrawerController {
     this.setSexDropdown = bindSexDropdown('tcl-edit-sex-btn', 'tcl-edit-sex-dropdown', 'tcl-edit-sex-display', 'tcl-edit-sex');
     bindVaccineDateSync('tcl-edit');
 
+    const archiveTclRow = (tr) => {
+      if (!tr) return;
+      const parsed = JSON.parse(tr.dataset.tclRecord || '{}');
+      const rowId = parsed.id || tr.dataset.rowId;
+      tr.remove();
+      window.CHO_TCL_REFRESH_TABLE2?.();
+      Storage.offlineSync?.deleteTclRecord(rowId).catch(() => { });
+      ActivityLogger.log({
+        action: 'Archived',
+        target: `Newborn Record #${rowId} (${parsed.child || 'Child'})`,
+        where: `NIP Newborns (${parsed.barangay || 'TCL'})`,
+        module: 'NIP Newborns'
+      });
+      Notifications.success?.(`Archived "${parsed.child || 'Newborn record'}".`);
+    };
+
     const tbody = document.getElementById('cho-nip-pop-tbody2');
     if (tbody && tbody.dataset.tclEditBound !== '1') {
       tbody.dataset.tclEditBound = '1';
@@ -3486,21 +3522,27 @@ export class NipPopEditDrawer2 extends BaseDrawerController {
         const delBtn = e.target.closest('[id^="tcl-btn-delete-"]');
         if (delBtn) {
           e.stopPropagation();
-          const tr = delBtn.closest('tr');
-          if (tr) {
-            const parsed = JSON.parse(tr.dataset.tclRecord || '{}');
-            const rowId = parsed.id || tr.dataset.rowId;
-            tr.remove();
-            window.CHO_TCL_REFRESH_TABLE2?.();
-            Storage.offlineSync?.deleteTclRecord(rowId).catch(() => { });
-            ActivityLogger.log({
-              action: 'Archived',
-              target: `Newborn Record #${rowId} (${parsed.child || 'Child'})`,
-              where: `NIP Newborns (${parsed.barangay || 'TCL'})`,
-              module: 'NIP Newborns'
-            });
-            Notifications.success?.(`Archived "${parsed.child || 'Newborn record'}".`);
-          }
+          archiveTclRow(delBtn.closest('tr'));
+        }
+      });
+    }
+
+    const mobileRoster = document.getElementById('cho-nip-pop-mobile-roster2');
+    if (mobileRoster && mobileRoster.dataset.tclMobileEditBound !== '1') {
+      mobileRoster.dataset.tclMobileEditBound = '1';
+      mobileRoster.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-tcl-mobile-edit]');
+        if (editBtn) {
+          e.stopPropagation();
+          const tr = document.querySelector(`#cho-nip-pop-tbody2 tr[data-row-id="${CSS.escape(editBtn.dataset.tclMobileEdit || '')}"]`);
+          if (tr) this.openForRow(tr);
+          return;
+        }
+        const delBtn = e.target.closest('[data-tcl-mobile-delete]');
+        if (delBtn) {
+          e.stopPropagation();
+          const tr = document.querySelector(`#cho-nip-pop-tbody2 tr[data-row-id="${CSS.escape(delBtn.dataset.tclMobileDelete || '')}"]`);
+          archiveTclRow(tr);
         }
       });
     }

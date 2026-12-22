@@ -159,7 +159,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
          class="relative bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 rounded-2xl sm:rounded-xl shadow-[0_6px_20px_rgba(11,42,91,0.06)] sm:shadow-xs overflow-visible">
 
         <!-- Table Toolbar: Wided Search + Table Filter + Database Status -->
-        <div id="cho-nip-pop-toolbar2" class="p-4 border-b border-slate-200/90 bg-white rounded-t-xl flex flex-col lg:flex-row lg:items-center gap-3">
+        <div id="cho-nip-pop-toolbar2" class="p-3.5 sm:p-4 border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-t-2xl sm:rounded-t-xl flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3">
             <!-- Wided Table Search -->
             <div class="relative flex-1 min-w-0">
                 <label for="cho-nip-pop-search2" class="sr-only">Search Target Client List</label>
@@ -171,12 +171,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <input type="text"
                        id="cho-nip-pop-search2"
                        data-i18n-placeholder="nip.newborns.searchPlaceholder"
-                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
+                       class="block w-full ps-10 pe-9 py-2.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl sm:rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
                        placeholder="Search child name, barangay address, or registration date..." />
                 <button type="button"
                         id="cho-nip-pop-search-clear2"
                         data-i18n-title="nip.common.clearSearch"
-                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         title="Clear search">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -185,22 +185,23 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
 
             <!-- Table Filter, Order & Database Source -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-2.5 shrink-0">
                 <!-- Flowbite Multi-Level Dropdown Filter -->
-                <div class="relative flex items-center">
+                <div class="relative flex items-center min-w-0">
                     <button id="cho-nip-pop-filter2"
                             data-dropdown-toggle="cho-nip-pop-filter-dropdown2"
                             data-dropdown-placement="bottom-start"
                             type="button"
                             aria-label="Filter Records"
-                            class="inline-flex items-center justify-between gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full sm:w-52 px-3 py-2.5 cursor-pointer transition-colors">
-                        <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            class="inline-flex items-center justify-between gap-1.5 sm:gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold sm:font-medium rounded-xl sm:rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full sm:w-52 px-3 py-2.5 min-h-[42px] cursor-pointer transition-colors cho-pressable">
+                        <span class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <svg class="w-4 h-4 text-slate-500 dark:text-slate-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
                             </svg>
                             <span id="cho-nip-pop-filter-label2" data-i18n="nip.newborns.allInfants" class="truncate">All Infants</span>
+                            <span id="cho-nip-pop-filter-badge2" class="hidden sm:hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-extrabold rounded-full bg-cho-blue-800 dark:bg-sky-500 text-white leading-none shrink-0"></span>
                         </span>
-                        <svg class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
                         </svg>
                     </button>
@@ -324,20 +325,21 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
 
                 <!-- Flowbite Multi-Level Order & Date/Immunization Filter Dropdown -->
-                <div class="relative flex items-center">
+                <div class="relative flex items-center min-w-0">
                     <button id="cho-nip-pop-order2"
                             data-dropdown-toggle="cho-nip-pop-order-dropdown2"
                             data-dropdown-placement="bottom-start"
                             type="button"
                             aria-label="Order By"
-                            class="inline-flex items-center justify-between gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full sm:w-52 px-3 py-2.5 cursor-pointer transition-colors">
-                        <span class="inline-flex items-center gap-2 min-w-0">
-                            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            class="inline-flex items-center justify-between gap-1.5 sm:gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold sm:font-medium rounded-xl sm:rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full sm:w-52 px-3 py-2.5 min-h-[42px] cursor-pointer transition-colors cho-pressable">
+                        <span class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <svg class="w-4 h-4 text-slate-500 dark:text-slate-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
                             </svg>
                             <span id="cho-nip-pop-order-label2" class="truncate">By # (1 &rarr; N)</span>
+                            <span id="cho-nip-pop-order-badge2" class="hidden sm:hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-extrabold rounded-full bg-cho-blue-800 dark:bg-sky-500 text-white leading-none shrink-0"></span>
                         </span>
-                        <svg class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
                         </svg>
                     </button>
@@ -413,18 +415,21 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="hidden sm:flex items-center gap-2">
                     <span id="cho-nip-pop-active-workbook-badge2"
-                          class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium rounded-lg px-3 py-2.5 whitespace-nowrap">
+                          class="inline-flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium rounded-lg px-3 py-2.5 whitespace-nowrap">
                         <span class="w-2 h-2 rounded-full bg-emerald-500" id="cho-nip-pop-active-dot2"></span>
                         <span id="cho-nip-pop-active-workbook-name2">TCL Database (Mock)</span>
                     </span>
                 </div>
             </div>
+            <!-- Mobile Active Filter Chips (< 640px) -->
+            <div id="cho-nip-pop-active-chips2" class="hidden sm:hidden flex flex-wrap items-center gap-1.5 pt-0.5 lg:basis-full" aria-live="polite"></div>
         </div>
 
-        <!-- Infinite Scrollable Table Wrapper -->
-        <div id="cho-nip-pop-scroll-container2" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white">
+        <!-- Desktop Infinite Scrollable Table Wrapper (>= 640px) -->
+        <div id="cho-nip-pop-desktop-table2" class="hidden sm:block">
+        <div id="cho-nip-pop-scroll-container2" class="relative overflow-x-auto overflow-y-auto max-h-[58dvh] sm:max-h-[62dvh] bg-white dark:bg-slate-900">
             <table id="cho-nip-pop-table2" class="w-full text-sm text-center text-slate-600">
                 <thead class="text-xs text-white uppercase bg-cho-blue-900 sticky top-0 z-10 border-b border-cho-blue-800">
                     <tr>
@@ -786,11 +791,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Infinite Scroll Sentinel -->
             <div id="cho-nip-pop-scroll-sentinel2" class="h-4 w-full"></div>
         </div>
+        </div>
+
+        <!-- Mobile EMR Patient Roster (< 640px) -->
+        <div id="cho-nip-pop-mobile-wrap2" class="sm:hidden bg-white dark:bg-slate-900">
+            <div id="cho-nip-pop-mobile-list2" class="max-h-[62dvh] overflow-y-auto overscroll-contain">
+                <div id="cho-nip-pop-mobile-roster2" class="divide-y divide-slate-200/80 dark:divide-slate-800"></div>
+            </div>
+        </div>
 
         <!-- Table Footer Status -->
-        <div id="cho-nip-pop-footer2" class="px-4 py-3 border-t border-slate-200/90 bg-slate-50/70 rounded-b-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-            <span id="cho-nip-pop-count-status2" class="font-medium">Showing 40 of 40 infant records</span>
-            <span id="cho-nip-pop-source-status2" class="text-[11px] text-slate-400">Source: Target Client List (40 Mock Samples)</span>
+        <div id="cho-nip-pop-footer2" class="px-4 pr-16 sm:pr-4 py-3 border-t border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 rounded-b-2xl sm:rounded-b-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span id="cho-nip-pop-count-status2" class="font-medium text-slate-700 dark:text-slate-200">Showing 40 of 40 infant records</span>
+            <span id="cho-nip-pop-source-status2" class="text-[11px] text-slate-400 dark:text-slate-500">Source: Target Client List (40 Mock Samples)</span>
         </div>
     </div>
 
@@ -808,7 +821,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             const genderDropdownEl = document.getElementById('cho-nip-pop-gender-dropdown2');
             const immDropdownBtnEl = document.getElementById('cho-nip-pop-imm-dropdown-btn2');
             const immDropdownEl = document.getElementById('cho-nip-pop-imm-dropdown2');
+            const filterBadgeEl = document.getElementById('cho-nip-pop-filter-badge2');
+            const orderBtnEl = document.getElementById('cho-nip-pop-order2');
             const orderLabelEl = document.getElementById('cho-nip-pop-order-label2');
+            const orderBadgeEl = document.getElementById('cho-nip-pop-order-badge2');
             const orderDropdownEl = document.getElementById('cho-nip-pop-order-dropdown2');
             const dateDropdownEl = document.getElementById('cho-nip-pop-date-dropdown2');
             const dateImmEl = document.getElementById('cho-nip-pop-date-imm2');
@@ -816,8 +832,37 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             const dateApplyEl = document.getElementById('cho-nip-pop-date-apply2');
             const dateClearEl = document.getElementById('cho-nip-pop-date-clear2');
             const tbodyEl = document.getElementById('cho-nip-pop-tbody2');
+            const mobileRosterEl = document.getElementById('cho-nip-pop-mobile-roster2');
+            const activeChipsEl = document.getElementById('cho-nip-pop-active-chips2');
+            const mobileFilterSheet = document.getElementById('cho-nip-pop-mobile-filter-sheet2');
+            const mobileBrgySearchEl = document.getElementById('cho-nip-pop-mobile-brgy-search2');
+            const mobileBrgySearchClearEl = document.getElementById('cho-nip-pop-mobile-brgy-search-clear2');
+            const mobileBrgyListEl = document.getElementById('cho-nip-pop-mobile-brgy-list2');
+            const mobileBrgyCountEl = document.getElementById('cho-nip-pop-mobile-brgy-count2');
+            const mobileFilterResetEl = document.getElementById('cho-nip-pop-mobile-filter-reset2');
+            const mobileFilterClearBtnEl = document.getElementById('cho-nip-pop-mobile-filter-clear2');
+            const mobileFilterDoneEl = document.getElementById('cho-nip-pop-mobile-filter-done2');
+            const mobileOrderSheet = document.getElementById('cho-nip-pop-mobile-order-sheet2');
+            const mobileDateImmEl = document.getElementById('cho-nip-pop-mobile-date-imm2');
+            const mobileDateInputEl = document.getElementById('cho-nip-pop-mobile-date-input2');
+            const mobileDateApplyEl = document.getElementById('cho-nip-pop-mobile-date-apply2');
+            const mobileDateClearEl = document.getElementById('cho-nip-pop-mobile-date-clear2');
             const countEl = document.getElementById('cho-nip-pop-count-status2');
             if (!tbodyEl) return;
+
+            const escHtml = (str) => String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            const getInitials = (name) => {
+                const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+                if (parts.length === 0) return '??';
+                if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+                return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+            };
 
             let activeFilter = 'all';
             let activeBarangay = '';
@@ -908,6 +953,265 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         renderBarangayList(brgySearchEl?.value || '');
                     });
                 });
+
+                renderMobileBarangayList(mobileBrgySearchEl?.value || '');
+            };
+
+            const renderMobileBarangayList = (query = '') => {
+                if (!mobileBrgyListEl) return;
+                const rows = Array.from(tbodyEl.querySelectorAll('tr'));
+                const counts = new Map();
+                rows.forEach((tr) => {
+                    const b = getRowBarangay(tr).trim();
+                    if (b) counts.set(b, (counts.get(b) || 0) + 1);
+                });
+
+                const q = String(query || '').trim().toLowerCase();
+                const allSorted = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+                const items = allSorted.filter(([name]) => !q || name.toLowerCase().includes(q));
+                if (mobileBrgyCountEl) {
+                    mobileBrgyCountEl.textContent = q ? `${items.length} of ${allSorted.length}` : `${allSorted.length} total`;
+                }
+
+                const checkSvg = '<svg class="w-4 h-4 text-cho-blue-800 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>';
+                const isAll = activeFilter !== 'barangay' || !activeBarangay;
+
+                const allItem = !q ? `
+                    <li>
+                        <button type="button" data-mobile-tcl-brgy="" role="option" aria-selected="${isAll}"
+                                class="w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-sm transition-colors cursor-pointer cho-pressable ${isAll ? 'bg-cho-blue-50 dark:bg-sky-950/60 text-cho-blue-900 dark:text-sky-200 font-bold' : 'text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800'}">
+                            <span>All Barangays</span>
+                            <span class="inline-flex items-center gap-1.5 shrink-0">
+                                <span class="text-xs font-money text-slate-400">${rows.length}</span>
+                                ${isAll ? checkSvg : ''}
+                            </span>
+                        </button>
+                    </li>
+                ` : '';
+
+                const brgyItems = items.length
+                    ? items.map(([name, cnt]) => {
+                        const selected = activeFilter === 'barangay' && activeBarangay.toLowerCase() === name.toLowerCase();
+                        return `
+                            <li>
+                                <button type="button" data-mobile-tcl-brgy="${escHtml(name)}" role="option" aria-selected="${selected}"
+                                        class="w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-sm transition-colors cursor-pointer cho-pressable ${selected ? 'bg-cho-blue-50 dark:bg-sky-950/60 text-cho-blue-900 dark:text-sky-200 font-bold' : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'}">
+                                    <span class="truncate">${escHtml(name)}</span>
+                                    <span class="inline-flex items-center gap-1.5 shrink-0">
+                                        <span class="text-[11px] font-money px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">${cnt}</span>
+                                        ${selected ? checkSvg : ''}
+                                    </span>
+                                </button>
+                            </li>
+                        `;
+                    }).join('')
+                    : `<li class="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">No barangay matches &ldquo;${escHtml(query)}&rdquo;</li>`;
+
+                mobileBrgyListEl.innerHTML = allItem + brgyItems;
+            };
+
+            const syncMobileControlsUI = (visibleCount = null) => {
+                const filterLabels = {
+                    all: 'All Infants',
+                    injected: 'BCG Injected',
+                    not_yet: 'BCG Not Yet',
+                    male: 'Male',
+                    female: 'Female'
+                };
+                const filterActive = activeFilter !== 'all' || activeBarangay !== '';
+                const orderActive = activeOrder === 'newest' || activeDateIso !== '';
+
+                if (filterLabelEl) {
+                    if (window.innerWidth < 640) {
+                        filterLabelEl.textContent = 'Filter';
+                    } else if (activeFilter === 'barangay' && activeBarangay) {
+                        filterLabelEl.textContent = `Brgy: ${activeBarangay}`;
+                    } else if (activeFilter === 'male' || activeFilter === 'female') {
+                        filterLabelEl.textContent = `Genders: ${filterLabels[activeFilter]}`;
+                    } else if (activeFilter === 'injected' || activeFilter === 'not_yet') {
+                        filterLabelEl.textContent = `Immunizations: ${activeFilter === 'injected' ? 'INJECTED' : 'NOT YET'}`;
+                    } else {
+                        filterLabelEl.textContent = 'All Infants';
+                    }
+                }
+                if (filterBadgeEl) {
+                    filterBadgeEl.textContent = filterActive ? '1' : '';
+                    filterBadgeEl.classList.toggle('hidden', !filterActive);
+                }
+
+                if (orderLabelEl) {
+                    if (window.innerWidth < 640) {
+                        orderLabelEl.textContent = 'Order';
+                    } else if (activeDateIso) {
+                        const immText = dateImmEl?.options[dateImmEl.selectedIndex]?.text || 'Date';
+                        orderLabelEl.textContent = `${immText}: ${activeDateIso}`;
+                    } else {
+                        orderLabelEl.textContent = activeOrder === 'newest' ? 'Newly Added First' : 'By # (1 → N)';
+                    }
+                }
+                if (orderBadgeEl) {
+                    const orderCount = (activeOrder === 'newest' ? 1 : 0) + (activeDateIso ? 1 : 0);
+                    orderBadgeEl.textContent = orderCount > 0 ? String(orderCount) : '';
+                    orderBadgeEl.classList.toggle('hidden', orderCount === 0);
+                }
+
+                if (mobileFilterSheet) {
+                    mobileFilterSheet.querySelectorAll('[data-mobile-tcl-filter]').forEach((pill) => {
+                        const val = pill.dataset.mobileTclFilter || 'all';
+                        const isActive = activeFilter === val && (val !== 'all' || !activeBarangay);
+                        pill.setAttribute('aria-pressed', String(isActive));
+                        pill.className = isActive
+                            ? 'min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-[#0c2854] dark:border-sky-400 bg-[#0c2854] dark:bg-sky-500 text-white shadow-xs transition-colors cursor-pointer cho-pressable'
+                            : 'min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable';
+                    });
+                }
+
+                if (mobileOrderSheet) {
+                    mobileOrderSheet.querySelectorAll('[data-mobile-tcl-order]').forEach((pill) => {
+                        const isActive = activeOrder === (pill.dataset.mobileTclOrder || 'asc');
+                        pill.setAttribute('aria-pressed', String(isActive));
+                        pill.className = isActive
+                            ? 'min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold border border-[#0c2854] dark:border-sky-400 bg-[#0c2854] dark:bg-sky-500 text-white shadow-xs transition-colors cursor-pointer cho-pressable'
+                            : 'min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable';
+                    });
+                    if (mobileDateImmEl) mobileDateImmEl.value = activeDateImm || 'any';
+                    if (mobileDateInputEl) mobileDateInputEl.value = activeDateIso || '';
+                }
+
+                if (activeChipsEl) {
+                    const chips = [];
+                    if (activeFilter === 'barangay' && activeBarangay) {
+                        chips.push(`<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cho-blue-50 dark:bg-sky-950/70 border border-cho-blue-200 dark:border-sky-800 text-xs font-bold text-cho-blue-900 dark:text-sky-200 max-w-full"><span class="truncate">Brgy: ${escHtml(activeBarangay)}</span><button type="button" data-tcl-chip-clear="filter" aria-label="Remove barangay filter" class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-cho-blue-200/70 dark:hover:bg-sky-800 cursor-pointer shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></span>`);
+                    } else if (activeFilter !== 'all') {
+                        chips.push(`<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cho-blue-50 dark:bg-sky-950/70 border border-cho-blue-200 dark:border-sky-800 text-xs font-bold text-cho-blue-900 dark:text-sky-200"><span class="truncate">${escHtml(filterLabels[activeFilter] || activeFilter)}</span><button type="button" data-tcl-chip-clear="filter" aria-label="Remove status filter" class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-cho-blue-200/70 dark:hover:bg-sky-800 cursor-pointer shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></span>`);
+                    }
+                    if (activeOrder === 'newest') {
+                        chips.push(`<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200"><span>Newest First</span><button type="button" data-tcl-chip-clear="order" aria-label="Reset sort order" class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></span>`);
+                    }
+                    if (activeDateIso) {
+                        const immLbl = mobileDateImmEl?.options[mobileDateImmEl.selectedIndex]?.text || 'Date';
+                        chips.push(`<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-900 dark:text-amber-200 max-w-full"><span class="truncate">${escHtml(immLbl)}: ${escHtml(activeDateIso)}</span><button type="button" data-tcl-chip-clear="date" aria-label="Remove date filter" class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-amber-200/70 dark:hover:bg-amber-800 cursor-pointer shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></span>`);
+                    }
+                    if (chips.length === 0) {
+                        activeChipsEl.innerHTML = '';
+                        activeChipsEl.classList.add('hidden');
+                    } else {
+                        chips.push(`<button type="button" data-tcl-chip-clear="all" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-cho-blue-900 dark:hover:text-sky-300 underline underline-offset-2 px-1 cursor-pointer">Clear</button>`);
+                        activeChipsEl.innerHTML = chips.join('');
+                        activeChipsEl.classList.remove('hidden');
+                    }
+                }
+
+                if (mobileFilterDoneEl && typeof visibleCount === 'number') {
+                    mobileFilterDoneEl.textContent = visibleCount === 1 ? 'Show 1 Infant' : `Show ${visibleCount} Infants`;
+                }
+            };
+
+            const renderMobileRoster = (visibleRows) => {
+                if (!mobileRosterEl) return;
+                if (!visibleRows.length) {
+                    const hasAnyFilter = activeFilter !== 'all' || activeBarangay !== '' || activeDateIso !== '' || (searchEl?.value || '').trim() !== '';
+                    mobileRosterEl.innerHTML = `
+                        <div class="px-4 py-10 text-center space-y-3">
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">No matching infant records found.</p>
+                            ${hasAnyFilter ? `<button type="button" data-tcl-roster-reset="1" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer cho-pressable">Reset Filters</button>` : ''}
+                        </div>
+                    `;
+                    return;
+                }
+
+                mobileRosterEl.innerHTML = visibleRows.map((tr) => {
+                    let rec = {};
+                    try {
+                        rec = JSON.parse(tr.dataset.tclRecord || '{}');
+                    } catch {
+                        rec = {};
+                    }
+                    const id = rec.id ?? tr.dataset.rowId ?? '';
+                    const child = rec.child || 'Unnamed Infant';
+                    const brgy = rec.barangay || tr.dataset.barangay || '—';
+                    const age = rec.age || '—';
+                    const sexUpper = String(rec.sex || tr.dataset.sex || 'MALE').toUpperCase();
+                    const isMale = sexUpper === 'MALE';
+                    const regFmt = rec.reg_date_fmt || '—';
+                    const bcgStatus = rec.imm1?.bcg?.status || tr.dataset.bcg || 'NOT YET';
+                    const bcgDate = rec.imm1?.bcg?.date || '';
+                    const isFic = isRecordFullyCompleted(tr);
+
+                    const allDoses = [
+                        rec.imm1?.bcg,
+                        rec.imm1?.hepa,
+                        ...(rec.imm2?.dpt || []),
+                        ...(rec.imm2?.opv || []),
+                        ...(rec.imm2?.pcv || []),
+                        ...(rec.imm2?.ipv || []),
+                        ...(rec.imm2?.mcv1 || []),
+                        ...(rec.imm2?.mcv2 || [])
+                    ].filter(Boolean);
+                    const completed = allDoses.filter((d) => d.status === 'INJECTED').length;
+                    const total = allDoses.length || 15;
+                    const pct = Math.round((completed / total) * 100);
+
+                    const avatarCls = isMale
+                        ? 'bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-200'
+                        : 'bg-pink-100 dark:bg-pink-900/60 text-pink-700 dark:text-pink-200';
+                    const statusBadge = isFic
+                        ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-extrabold bg-emerald-600 text-white">FIC Complete</span>'
+                        : (bcgStatus === 'INJECTED'
+                            ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">BCG Done</span>'
+                            : '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300">BCG Pending</span>');
+                    const barColor = isFic || pct >= 80
+                        ? 'bg-emerald-500'
+                        : (pct >= 40 ? 'bg-amber-500' : 'bg-sky-500');
+
+                    return `
+                        <div class="px-3.5 py-3 flex items-start gap-3 active:bg-blue-50/50 dark:active:bg-slate-800/70 transition-colors cursor-pointer"
+                             data-tcl-mobile-row-id="${escHtml(id)}"
+                             role="button"
+                             tabindex="0">
+                            <div class="shrink-0 flex flex-col items-center gap-1 pt-0.5">
+                                <span class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold ${avatarCls}" aria-hidden="true">${escHtml(getInitials(child))}</span>
+                                <span class="font-money text-[10px] font-bold text-slate-400">#${escHtml(id)}</span>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-[14.5px] font-extrabold text-[#0b2a5b] dark:text-white leading-snug truncate">${escHtml(child)}</h3>
+                                    ${statusBadge}
+                                </div>
+                                <p class="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 leading-snug">
+                                    ${escHtml(age)} &middot; ${isMale ? 'Male' : 'Female'} &middot; <span class="font-semibold text-slate-700 dark:text-slate-200">${escHtml(brgy)}</span> &middot; Reg ${escHtml(regFmt)}
+                                </p>
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2 text-[11px] font-money">
+                                        <span class="font-bold text-slate-700 dark:text-slate-200">${completed}/${total} doses (${pct}%)</span>
+                                        <span class="text-slate-500 dark:text-slate-400 truncate">BCG: ${bcgDate ? escHtml(bcgDate) : 'Not yet'}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full rounded-full ${barColor}" style="width: ${Math.min(100, pct)}%"></div>
+                                    </div>
+                                </div>
+                                <div class="pt-1 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 inline-flex items-center gap-1">
+                                        <span>Tap for full vaccine chart</span>
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+                                    </span>
+                                    <div class="inline-flex items-center gap-1.5 shrink-0">
+                                        <button type="button" data-tcl-mobile-edit="${escHtml(id)}" aria-label="Edit ${escHtml(child)}"
+                                                class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3 py-1.5 text-xs font-bold text-cho-blue-900 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800 hover:bg-cho-blue-900 hover:text-white rounded-xl cursor-pointer transition-colors cho-pressable">
+                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                            <span>Edit</span>
+                                        </button>
+                                        <button type="button" data-tcl-mobile-delete="${escHtml(id)}" aria-label="Archive ${escHtml(child)}"
+                                                class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800 hover:bg-amber-600 hover:text-white rounded-xl cursor-pointer transition-colors cho-pressable">
+                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                                            <span>Archive</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             };
 
             const applyOrder = () => {
@@ -960,7 +1264,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 const q = (searchEl?.value || '').trim().toLowerCase();
                 if (clearEl) clearEl.classList.toggle('hidden', q.length === 0);
 
-                let visible = 0;
+                let visibleRows = [];
                 rows.forEach((tr) => {
                     const text = tr.textContent.toLowerCase();
                     const bcg = tr.dataset.bcg || '';
@@ -978,10 +1282,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
                     const show = matchQuery && matchFilter && matchDate;
                     tr.classList.toggle('hidden', !show);
-                    if (show) visible++;
+                    if (show) visibleRows.push(tr);
                 });
 
+                const visible = visibleRows.length;
                 if (countEl) countEl.textContent = `Showing ${visible} of ${rows.length} infant records`;
+                renderMobileRoster(visibleRows);
+                syncMobileControlsUI(visible);
             };
 
             const hydrateStats = () => {
@@ -1111,7 +1418,178 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             };
 
             renderBarangayList('');
+            applyFilter();
             setTimeout(hydrateStats, 220);
+
+            // Capture-phase mobile intercepts so Flowbite Popper dropdowns never launch on < 640px
+            const resetAllTclFilters = () => {
+                activeFilter = 'all';
+                activeBarangay = '';
+                activeOrder = 'asc';
+                activeDateImm = 'any';
+                activeDateIso = '';
+                if (searchEl) searchEl.value = '';
+                if (brgySearchEl) brgySearchEl.value = '';
+                if (mobileBrgySearchEl) mobileBrgySearchEl.value = '';
+                mobileBrgySearchClearEl?.classList.add('hidden');
+                if (dateImmEl) dateImmEl.value = 'any';
+                if (dateInputEl) dateInputEl.value = '';
+                if (mobileDateImmEl) mobileDateImmEl.value = 'any';
+                if (mobileDateInputEl) mobileDateInputEl.value = '';
+                applyOrder();
+                applyFilter();
+                hydrateStats();
+                renderBarangayList('');
+            };
+
+            const closeAllDesktopMenus = () => {
+                closeFilterMenus();
+                dateDropdownEl?.classList.add('hidden');
+                orderDropdownEl?.classList.add('hidden');
+            };
+
+            if (filterBtnEl && mobileFilterSheet) {
+                filterBtnEl.addEventListener('click', (e) => {
+                    if (window.innerWidth >= 640) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    closeAllDesktopMenus();
+                    renderMobileBarangayList(mobileBrgySearchEl?.value || '');
+                    syncMobileControlsUI(tbodyEl.querySelectorAll('tr:not(.hidden)').length);
+                    window.CHO?.Sidebar?.mobileShell?.openSheet('cho-nip-pop-mobile-filter-sheet2', filterBtnEl);
+                }, true);
+            }
+
+            if (orderBtnEl && mobileOrderSheet) {
+                orderBtnEl.addEventListener('click', (e) => {
+                    if (window.innerWidth >= 640) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    closeAllDesktopMenus();
+                    syncMobileControlsUI(tbodyEl.querySelectorAll('tr:not(.hidden)').length);
+                    window.CHO?.Sidebar?.mobileShell?.openSheet('cho-nip-pop-mobile-order-sheet2', orderBtnEl);
+                }, true);
+            }
+
+            mobileFilterSheet?.querySelectorAll('[data-mobile-tcl-filter]').forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    activeFilter = pill.dataset.mobileTclFilter || 'all';
+                    activeBarangay = '';
+                    applyFilter();
+                    hydrateStats();
+                    renderBarangayList(brgySearchEl?.value || '');
+                });
+            });
+
+            mobileBrgySearchEl?.addEventListener('input', () => {
+                const val = mobileBrgySearchEl.value || '';
+                mobileBrgySearchClearEl?.classList.toggle('hidden', val.trim() === '');
+                renderMobileBarangayList(val);
+            });
+
+            mobileBrgySearchClearEl?.addEventListener('click', () => {
+                if (mobileBrgySearchEl) mobileBrgySearchEl.value = '';
+                mobileBrgySearchClearEl.classList.add('hidden');
+                renderMobileBarangayList('');
+                mobileBrgySearchEl?.focus();
+            });
+
+            mobileBrgyListEl?.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-mobile-tcl-brgy]');
+                if (!btn) return;
+                const val = btn.dataset.mobileTclBrgy || '';
+                if (val) {
+                    activeFilter = 'barangay';
+                    activeBarangay = val;
+                } else {
+                    activeFilter = 'all';
+                    activeBarangay = '';
+                }
+                applyFilter();
+                hydrateStats();
+                renderBarangayList(brgySearchEl?.value || '');
+                window.CHO?.Sidebar?.mobileShell?.closeSheet(false);
+            });
+
+            const resetMobileFilterOnly = () => {
+                activeFilter = 'all';
+                activeBarangay = '';
+                if (brgySearchEl) brgySearchEl.value = '';
+                if (mobileBrgySearchEl) mobileBrgySearchEl.value = '';
+                mobileBrgySearchClearEl?.classList.add('hidden');
+                applyFilter();
+                hydrateStats();
+                renderBarangayList('');
+            };
+
+            mobileFilterResetEl?.addEventListener('click', resetMobileFilterOnly);
+            mobileFilterClearBtnEl?.addEventListener('click', resetMobileFilterOnly);
+
+            mobileOrderSheet?.querySelectorAll('[data-mobile-tcl-order]').forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    activeOrder = pill.dataset.mobileTclOrder || 'asc';
+                    applyOrder();
+                    applyFilter();
+                });
+            });
+
+            mobileDateApplyEl?.addEventListener('click', () => {
+                activeDateImm = mobileDateImmEl?.value || 'any';
+                activeDateIso = mobileDateInputEl?.value || '';
+                if (dateImmEl) dateImmEl.value = activeDateImm;
+                if (dateInputEl) dateInputEl.value = activeDateIso;
+                applyFilter();
+                window.CHO?.Sidebar?.mobileShell?.closeSheet(false);
+            });
+
+            mobileDateClearEl?.addEventListener('click', () => {
+                activeDateImm = 'any';
+                activeDateIso = '';
+                if (dateImmEl) dateImmEl.value = 'any';
+                if (dateInputEl) dateInputEl.value = '';
+                if (mobileDateImmEl) mobileDateImmEl.value = 'any';
+                if (mobileDateInputEl) mobileDateInputEl.value = '';
+                applyFilter();
+            });
+
+            activeChipsEl?.addEventListener('click', (e) => {
+                const chipBtn = e.target.closest('[data-tcl-chip-clear]');
+                if (!chipBtn) return;
+                const kind = chipBtn.dataset.tclChipClear;
+                if (kind === 'filter') {
+                    resetMobileFilterOnly();
+                } else if (kind === 'order') {
+                    activeOrder = 'asc';
+                    applyOrder();
+                    applyFilter();
+                } else if (kind === 'date') {
+                    activeDateImm = 'any';
+                    activeDateIso = '';
+                    if (dateImmEl) dateImmEl.value = 'any';
+                    if (dateInputEl) dateInputEl.value = '';
+                    applyFilter();
+                } else {
+                    resetAllTclFilters();
+                }
+            });
+
+            mobileRosterEl?.addEventListener('click', (e) => {
+                if (e.target.closest('[data-tcl-roster-reset]')) {
+                    resetAllTclFilters();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 640) {
+                    closeAllDesktopMenus();
+                } else {
+                    const activeSheet = window.CHO?.Sidebar?.mobileShell?.activeSheet;
+                    if (activeSheet === mobileFilterSheet || activeSheet === mobileOrderSheet) {
+                        window.CHO.Sidebar.mobileShell.closeSheet(false);
+                    }
+                }
+                syncMobileControlsUI();
+            });
 
             searchEl?.addEventListener('input', applyFilter);
             clearEl?.addEventListener('click', () => {
@@ -2494,6 +2972,157 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
     <div id="tcl-drawer-footer2" class="border-t border-slate-200 pt-3 mt-5 text-[11px] text-slate-400 text-center">
         City Health Office Marawi &bull; Target Client List (0&ndash;12 Months)
+    </div>
+</div>
+
+<!-- Mobile-Only Filter Bottom Sheet (< 640px) -->
+<div id="cho-nip-pop-mobile-filter-sheet2"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-nip-pop-mobile-filter-title2"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] flex flex-col overflow-hidden rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl hidden cho-mobile-sheet cho-mobile-sheet-flex print:hidden">
+    <div class="shrink-0 px-4 pt-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+            <h2 id="cho-nip-pop-mobile-filter-title2" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Filter Infants</h2>
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="cho-nip-pop-mobile-filter-reset2" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-cho-blue-800 dark:text-sky-300 hover:bg-cho-blue-50 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">Reset</button>
+                <button type="button" data-mobile-sheet-close aria-label="Close filter sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="shrink-0 px-4 pt-3 pb-2.5 space-y-2.5 border-b border-slate-100 dark:border-slate-800">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Immunization Status</p>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mobile-tcl-filter="all" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">All Infants</button>
+                <button type="button" data-mobile-tcl-filter="injected" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">BCG Injected</button>
+                <button type="button" data-mobile-tcl-filter="not_yet" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">BCG Not Yet</button>
+            </div>
+        </div>
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Sex</p>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mobile-tcl-filter="male" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">Male</button>
+                <button type="button" data-mobile-tcl-filter="female" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">Female</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="shrink-0 px-4 pt-3 pb-2 bg-white dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="cho-nip-pop-mobile-brgy-search2" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Barangay</label>
+            <span id="cho-nip-pop-mobile-brgy-count2" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 font-money">0 total</span>
+        </div>
+        <div class="relative">
+            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+            </div>
+            <input type="search"
+                   id="cho-nip-pop-mobile-brgy-search2"
+                   inputmode="search"
+                   autocomplete="off"
+                   placeholder="Search barangay name..."
+                   class="block w-full ps-9 pe-10 py-2.5 text-base text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400" />
+            <button type="button"
+                    id="cho-nip-pop-mobile-brgy-search-clear2"
+                    aria-label="Clear barangay search"
+                    class="hidden absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pb-3">
+        <ul id="cho-nip-pop-mobile-brgy-list2" class="divide-y divide-slate-100 dark:divide-slate-800" role="listbox" aria-label="Barangay filter options"></ul>
+    </div>
+
+    <div class="shrink-0 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2.5">
+        <button type="button"
+                id="cho-nip-pop-mobile-filter-clear2"
+                class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable">
+            Reset
+        </button>
+        <button type="button"
+                id="cho-nip-pop-mobile-filter-done2"
+                data-mobile-sheet-close
+                class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer cho-pressable">
+            Show Infants
+        </button>
+    </div>
+</div>
+
+<!-- Mobile-Only Order & Date Bottom Sheet (< 640px) -->
+<div id="cho-nip-pop-mobile-order-sheet2"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-nip-pop-mobile-order-title2"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+    <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h2 id="cho-nip-pop-mobile-order-title2" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Order &amp; Date</h2>
+        <button type="button" data-mobile-sheet-close aria-label="Close order sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <div class="py-3.5 space-y-4">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Sort Order</p>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" data-mobile-tcl-order="asc" class="min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">By # (1 &rarr; N)</button>
+                <button type="button" data-mobile-tcl-order="newest" class="min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer cho-pressable">Newly Added First</button>
+            </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Filter by Date &amp; Immunization</p>
+            <div>
+                <label for="cho-nip-pop-mobile-date-imm2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Immunization</label>
+                <select id="cho-nip-pop-mobile-date-imm2"
+                        data-no-flowbite-dropdown
+                        class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-base rounded-xl focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2.5">
+                    <option value="any">Any Immunization / Reg. Date</option>
+                    <option value="reg_date">Registration Date</option>
+                    <option value="bcg">BCG</option>
+                    <option value="hepa">Hepa - B</option>
+                    <option value="dpt">DPT-HiB-HepB</option>
+                    <option value="opv">OPV</option>
+                    <option value="pcv">PCV</option>
+                    <option value="ipv">IPV</option>
+                    <option value="mcv1">MCV1 (9 mos)</option>
+                    <option value="mcv2">MCV2 (12 mos)</option>
+                </select>
+            </div>
+            <div>
+                <label for="cho-nip-pop-mobile-date-input2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Select Date</label>
+                <input type="date"
+                       id="cho-nip-pop-mobile-date-input2"
+                       class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-base rounded-xl focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2.5" />
+            </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+            <button type="button"
+                    id="cho-nip-pop-mobile-date-clear2"
+                    class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer cho-pressable">
+                Clear Date
+            </button>
+            <button type="button"
+                    id="cho-nip-pop-mobile-date-apply2"
+                    class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer cho-pressable">
+                Apply
+            </button>
+        </div>
     </div>
 </div>
 
