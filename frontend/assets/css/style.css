@@ -22,6 +22,7 @@
 @import "@fontsource/outfit/800.css";
 @import "@fontsource/outfit/900.css";
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "flowbite/src/themes/default";
 @plugin "flowbite/plugin";
 
@@ -265,10 +266,20 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   }
 }
 
-/* Prevent stuck hover zoom/lift on touch devices */
-@media (hover: none) {
+/* Prevent stuck hover zoom/lift and opaque photo pop on mobile/touch devices */
+@media (hover: none), (max-width: 639.98px) {
   .cho-kpi-card:hover {
     transform: none !important;
+  }
+  .cho-kpi-card:hover img,
+  .cho-kpi-card:active img {
+    opacity: 0.25 !important;
+    mix-blend-mode: luminosity !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .cho-kpi-card:hover [id^="cho-stat-overlay-"] {
+    opacity: 0 !important;
   }
   html[data-cho-hover-zoom="on"] table tbody tr:hover,
   html[data-cho-hover-zoom="on"] table thead th[scope="col"]:hover,
@@ -276,6 +287,19 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     transform: none !important;
     box-shadow: none !important;
   }
+}
+
+/* Guarantee crisp ApexCharts axis label contrast in explicit dark mode */
+html.dark .apexcharts-yaxis-label,
+html.dark .apexcharts-yaxis-label tspan {
+  fill: #cbd5e1 !important;
+}
+html.dark .apexcharts-xaxis-label,
+html.dark .apexcharts-xaxis-label tspan {
+  fill: #94a3b8 !important;
+}
+html.dark .apexcharts-legend-text {
+  color: #cbd5e1 !important;
 }
 
 /* Respect reduced motion preferences */

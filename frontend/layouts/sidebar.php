@@ -591,7 +591,7 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
                <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
                </span>
-               <span class="min-w-0 text-xs font-bold leading-tight text-slate-800 dark:text-slate-100 truncate">Quarterly Reports</span>
+               <span class="min-w-0 text-[11.5px] font-bold leading-tight text-slate-800 dark:text-slate-100">Quarterly Reports</span>
             </a>
             <a href="<?= url('/frontend/pages/NIP/population/') ?>" data-mobile-route="/nip/population" class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
                <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
