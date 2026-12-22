@@ -700,29 +700,29 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
         <!-- Flowbite Loading Skeleton for #cho-systems-grid -->
         <div id="cho-systems-grid-skeleton" role="status" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 animate-pulse">
-            <div class="flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl shadow-xs">
-                <div class="flex-1 sm:pr-3 space-y-2">
+            <div class="overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl shadow-xs">
+                <div class="flex-1 min-w-0 space-y-2">
                     <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-200 dark:bg-slate-700"></div>
                     <div class="h-3 sm:h-3.5 bg-slate-200 dark:bg-slate-700 rounded-full w-3/4"></div>
                     <div class="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full w-5/6"></div>
                 </div>
-                <div class="shrink-0 w-9 h-9 sm:w-28 sm:h-18 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                <div class="shrink-0 w-9 h-9 sm:w-18 sm:h-16 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
             </div>
-            <div class="flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl shadow-xs">
-                <div class="flex-1 sm:pr-3 space-y-2">
+            <div class="overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl shadow-xs">
+                <div class="flex-1 min-w-0 space-y-2">
                     <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-200 dark:bg-slate-700"></div>
                     <div class="h-3 sm:h-3.5 bg-slate-200 dark:bg-slate-700 rounded-full w-2/3"></div>
                     <div class="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full w-4/5"></div>
                 </div>
-                <div class="shrink-0 w-9 h-9 sm:w-28 sm:h-18 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                <div class="shrink-0 w-9 h-9 sm:w-18 sm:h-16 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
             </div>
-            <div class="hidden lg:flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xs">
-                <div class="flex-1 pr-3 space-y-2.5">
+            <div class="hidden lg:flex overflow-hidden h-full items-center justify-between gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xs">
+                <div class="flex-1 min-w-0 space-y-2.5">
                     <div class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700"></div>
                     <div class="h-3.5 bg-slate-200 dark:bg-slate-700 rounded-full w-3/4"></div>
                     <div class="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full w-5/6"></div>
                 </div>
-                <div class="shrink-0 w-28 h-18 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                <div class="shrink-0 w-18 h-16 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
             </div>
             <span class="sr-only">Loading NIP program actions...</span>
         </div>
@@ -736,25 +736,25 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-generate" 
                     data-drawer-placement="right" 
                     aria-controls="drawer-nip-generate" 
-                    class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-all duration-200 text-left w-full cursor-pointer cho-pressable">
-                <div id="cho-nip-action-left-generate" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+                    class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out text-left w-full cursor-pointer cho-pressable">
+                <div id="cho-nip-action-left-generate" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-generate" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-sky-50 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m-6-8h2"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-generate" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-generate" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-generate" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-generate" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Update Population Registry
                         </h3>
-                        <p id="cho-nip-action-desc-generate" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-generate" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             Import .csv to update Regional Population table
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-generate" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1.5">
-                    <img id="cho-nip-action-img-generate" src="<?= asset('images/systems/nip-preview.svg') ?>" alt="Update Population Registry" class="w-full h-full object-cover rounded-lg sm:rounded-none group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-generate" class="shrink-0 w-8 h-8 sm:w-20 sm:h-14 xl:w-24 xl:h-16 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-generate" src="<?= asset('images/systems/nip-preview.svg') ?>" alt="Update Population Registry" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
 
@@ -764,24 +764,24 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-load" 
                     data-drawer-placement="right" 
                     aria-controls="drawer-nip-load" 
-                    class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-all duration-200 text-left w-full cursor-pointer cho-pressable">
-                <div id="cho-nip-action-left-load" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+                    class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out text-left w-full cursor-pointer cho-pressable">
+                <div id="cho-nip-action-left-load" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-load" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-load" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-load" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-load" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-load" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Fetch Regional to Population
                         </h3>
-                        <p id="cho-nip-action-desc-load" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-load" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             Fetch Regional data and update Local Population table
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-load" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-2">
-                    <img id="cho-nip-action-img-load" src="<?= asset('images/icons/generate.svg') ?>" alt="Fetch Regional to Population" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-load" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-load" src="<?= asset('images/icons/generate.svg') ?>" alt="Fetch Regional to Population" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
 
@@ -791,48 +791,48 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-reset" 
                     data-drawer-placement="right" 
                     aria-controls="drawer-nip-reset" 
-                    class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-all duration-200 text-left w-full cursor-pointer cho-pressable">
-                <div id="cho-nip-action-left-reset" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+                    class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out text-left w-full cursor-pointer cho-pressable">
+                <div id="cho-nip-action-left-reset" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-reset" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-amber-50 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-reset" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-reset" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-reset" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-reset" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Quarter Input Reset Tool
                         </h3>
-                        <p id="cho-nip-action-desc-reset" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-reset" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             Clear Q1–Q4 raw entries safely by date
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-reset" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-2">
-                    <img id="cho-nip-action-img-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-reset" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-reset" src="<?= asset('images/icons/reset.svg') ?>" alt="Reset Quarter" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
 
             <!-- Card 4: Direct Export Master Workbook (Formula Intact Download) -->
             <a href="<?= url('/api/v1/nip/download?file=MARAWI+NIP+DATA+-+UPGRADED.xlsx') ?>" 
                id="cho-nip-action-download-card" 
-               class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-all duration-200 cho-pressable">
-                <div id="cho-nip-action-left-download" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+               class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out cho-pressable">
+                <div id="cho-nip-action-left-download" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-download" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-sky-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-blue-600 dark:text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-download" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-download" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-download" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-download" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Save Workbook (.xlsx)
                         </h3>
-                        <p id="cho-nip-action-desc-download" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-download" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             Save updated formula-intact Excel file
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-download" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-2">
-                    <img id="cho-nip-action-img-download" src="<?= asset('images/icons/export.svg') ?>" alt="Export Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-download" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-download" src="<?= asset('images/icons/export.svg') ?>" alt="Export Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </a>
 
@@ -842,47 +842,47 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-nip-upload" 
                     data-drawer-placement="right" 
                     aria-controls="drawer-nip-upload" 
-                    class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-all duration-200 text-left w-full cursor-pointer cho-pressable">
-                <div id="cho-nip-action-left-upload" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+                    class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out text-left w-full cursor-pointer cho-pressable">
+                <div id="cho-nip-action-left-upload" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-upload" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-teal-50 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-upload" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-upload" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-upload" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-upload" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Upload Updated Workbook
                         </h3>
-                        <p id="cho-nip-action-desc-upload" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-upload" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             Sync raw inputs from health stations
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-upload" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-2">
-                    <img id="cho-nip-action-img-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Workbook" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-upload" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-upload" src="<?= asset('images/icons/upload.svg') ?>" alt="Upload Workbook" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </button>
 
             <!-- Card 6: 74 Barangay Population Baseline Master -->
             <div id="cho-nip-action-census-card" 
-                 class="group relative flex items-center justify-between gap-1.5 sm:gap-0 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs transition-all duration-200">
-                <div id="cho-nip-action-left-census" class="flex items-start sm:flex-col gap-1.5 sm:gap-0 sm:space-y-1.5 flex-1 min-w-0 pr-0 sm:pr-3">
+                 class="group relative overflow-hidden h-full flex items-center justify-between gap-1.5 sm:gap-3 p-2.5 sm:p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800 sm:border-slate-200/90 hover:border-slate-300 rounded-2xl shadow-[0_4px_14px_rgba(11,42,91,0.06)] sm:shadow-xs transition-[background-color,border-color,box-shadow] duration-200 ease-out">
+                <div id="cho-nip-action-left-census" class="flex items-start sm:flex-col sm:items-stretch gap-1.5 sm:gap-2 flex-1 min-w-0">
                     <div id="cho-nip-action-icon-census" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-rose-50 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                         <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                         </svg>
                     </div>
-                    <div id="cho-nip-action-text-census" class="min-w-0 flex-1">
-                        <h3 id="cho-nip-action-title-census" class="text-[10.5px] leading-[1.2] sm:text-base font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                    <div id="cho-nip-action-text-census" class="min-w-0 flex-1 sm:flex-none w-full">
+                        <h3 id="cho-nip-action-title-census" class="text-[10.5px] leading-[1.2] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             74 Barangay Cohorts
                         </h3>
-                        <p id="cho-nip-action-desc-census" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 truncate sm:line-clamp-1">
+                        <p id="cho-nip-action-desc-census" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
                             4 CHO Catchments &amp; Target Matrix
                         </p>
                     </div>
                 </div>
-                <div id="cho-nip-action-img-wrap-census" class="shrink-0 w-8 h-8 sm:w-28 sm:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-2">
-                    <img id="cho-nip-action-img-census" src="<?= asset('images/icons/census.svg') ?>" alt="Barangay Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                <div id="cho-nip-action-img-wrap-census" class="shrink-0 w-8 h-8 sm:w-16 sm:h-16 xl:w-18 xl:h-18 rounded-lg sm:rounded-xl bg-slate-50/80 dark:bg-slate-800/70 sm:bg-transparent flex items-center justify-center p-0.5 sm:p-1">
+                    <img id="cho-nip-action-img-census" src="<?= asset('images/icons/census.svg') ?>" alt="Barangay Master" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200 ease-out" />
                 </div>
             </div>
 
