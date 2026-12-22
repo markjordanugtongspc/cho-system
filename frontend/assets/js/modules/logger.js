@@ -432,12 +432,17 @@ export class BaseActivityLogger {
   }
   // END - persistLogs
 
-  // START - syncSidebarBadge: Updates #cho-sidebar-logger-badge with active (non-archived) log count
+  // START - syncSidebarBadge: Updates desktop & mobile logger badges and notification dot with active (non-archived) log count
   syncSidebarBadge() {
-    const badge = document.getElementById('cho-sidebar-logger-badge');
-    if (!badge) return;
     const activeCount = this.logs.filter((l) => !l.archived).length;
-    badge.textContent = String(activeCount);
+    const badge = document.getElementById('cho-sidebar-logger-badge');
+    if (badge) badge.textContent = String(activeCount);
+    const mobileBadge = document.getElementById('cho-mobile-logger-badge');
+    if (mobileBadge) mobileBadge.textContent = String(activeCount);
+    const mobileNotifCount = document.getElementById('cho-mobile-notif-logger-count');
+    if (mobileNotifCount) mobileNotifCount.textContent = String(activeCount);
+    const mobileDot = document.getElementById('cho-mobile-notif-dot');
+    if (mobileDot) mobileDot.classList.toggle('hidden', activeCount <= 0);
   }
   // END - syncSidebarBadge
 

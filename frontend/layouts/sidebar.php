@@ -5,24 +5,71 @@
  * Desktop: Left-docked (w-72).
  * Mobile: Right-side off-canvas drawer (translate-x-full to right-0).
  */
+$sidebarUser = class_exists(\App\Services\AuthService::class) ? \App\Services\AuthService::user() : null;
+$sidebarFullName = $sidebarUser
+    ? trim(($sidebarUser['first_name'] ?? '') . ' ' . ($sidebarUser['last_name'] ?? ''))
+    : 'Mark Jordan';
+if ($sidebarFullName === '') {
+    $sidebarFullName = $sidebarUser['full_name'] ?? ($sidebarUser['username'] ?? 'CHO User');
+}
+$sidebarUsername = (string) ($sidebarUser['username'] ?? 'admin');
+$sidebarAvatarUrl = !empty($sidebarUser['avatar_url']) ? (string) $sidebarUser['avatar_url'] : '';
+$sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
 ?>
 
-<!-- Mobile Drawer Trigger Button (Positioned at top right for right-side drawer) -->
-<div id="cho-sidebar-mobile-topbar" class="sm:hidden sticky top-0 z-30 w-full flex items-center justify-between gap-3 px-4 py-2.5 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-xs">
-   <a href="<?= url('/dashboard') ?>" class="flex items-center gap-2 min-w-0">
-      <img loading="lazy" decoding="async" src="<?= asset('images/cho-logo.png') ?>" class="h-7 w-7 shrink-0" alt="CHO Logo" />
-      <span class="text-sm font-black text-cho-blue-900 tracking-tight truncate">CHO MARAWI</span>
-   </a>
-   <button id="cho-sidebar-mobile-open-btn" data-drawer-placement="right" aria-controls="logo-sidebar" aria-expanded="false" type="button" class="shrink-0 inline-flex items-center justify-center w-9 h-9 text-cho-blue-900 bg-slate-100 hover:bg-cho-blue-50 border border-slate-200 focus:ring-2 focus:ring-cho-blue-400/50 rounded-lg transition-colors cursor-pointer">
-      <span class="sr-only">Open sidebar</span>
-      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-         <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/>
-      </svg>
-   </button>
-</div>
+<!-- Mobile Curved Navy Wave Header (< 640px only; desktop sidebar unchanged) -->
+<header id="cho-sidebar-mobile-topbar" class="sm:hidden sticky top-0 z-[30] w-full overflow-hidden rounded-b-[24px] bg-gradient-to-br from-[#071e3d] via-[#0c2d5c] to-[#0f3a75] text-white shadow-[0_8px_24px_rgba(7,30,61,0.22)] pt-[max(0.65rem,env(safe-area-inset-top))] pb-3.5 px-4 print:hidden">
+   <!-- Layered organic wave ribbons matching reference -->
+   <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 390 88">
+      <path d="M180 0 C220 35, 290 12, 390 52 L390 0 Z" fill="rgba(56, 128, 224, 0.16)" />
+      <path d="M-10 66 C85 28, 175 86, 285 44 C330 27, 362 42, 400 32 L400 92 L-10 92 Z" fill="rgba(26, 79, 156, 0.24)" />
+      <path d="M140 88 C210 42, 305 68, 395 18 L395 88 Z" fill="rgba(11, 34, 68, 0.35)" />
+   </svg>
+
+   <div class="relative z-10 flex items-center justify-between gap-3">
+      <a href="<?= url('/dashboard') ?>" class="flex items-center gap-2.5 min-w-0 cho-pressable">
+         <img loading="eager" decoding="async" src="<?= asset('images/cho-logo.png') ?>" class="h-9 w-9 rounded-full ring-2 ring-white/90 bg-white object-cover shrink-0 shadow-sm" alt="CHO Logo" />
+         <span class="text-[17px] font-black text-white tracking-wide uppercase truncate">CHO MARAWI</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+         <!-- Notification Bell -->
+         <button id="cho-mobile-notif-btn"
+                 type="button"
+                 aria-controls="cho-mobile-notif-sheet"
+                 aria-expanded="false"
+                 aria-label="Open notifications"
+                 class="relative inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-sky-300/60 transition-colors cursor-pointer cho-pressable">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+            </svg>
+            <span id="cho-mobile-notif-dot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#0c2d5c]"></span>
+         </button>
+
+         <!-- User Avatar + Chevron Trigger -->
+         <button id="cho-mobile-avatar-btn"
+                 type="button"
+                 aria-controls="cho-mobile-account-sheet"
+                 aria-expanded="false"
+                 aria-label="Open account menu"
+                 class="inline-flex items-center gap-1.5 py-0.5 pl-0.5 pr-1 rounded-full hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-sky-300/60 transition-colors cursor-pointer cho-pressable">
+            <?php if ($sidebarAvatarUrl !== ''): ?>
+               <img src="<?= e($sidebarAvatarUrl) ?>" alt="<?= e($sidebarFullName) ?>" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/25 shadow-xs shrink-0" />
+            <?php else: ?>
+               <span class="w-9 h-9 rounded-full bg-[#8ea4e8] text-white font-bold text-sm flex items-center justify-center ring-2 ring-white/25 shadow-xs shrink-0">
+                  <?= e($sidebarInitial) ?>
+               </span>
+            <?php endif; ?>
+            <svg class="w-3.5 h-3.5 text-white/85 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+               <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/>
+            </svg>
+         </button>
+      </div>
+   </div>
+</header>
 
 <!-- Sidebar: Desktop Left (w-72), Mobile Right Drawer (right-0 translate-x-full sm:translate-x-0 sm:left-0 sm:right-auto) -->
-<aside id="logo-sidebar" class="fixed inset-y-0 right-0 sm:left-0 sm:right-auto z-40 w-72 max-w-[85vw] sm:max-w-none transition-transform duration-300 ease-in-out translate-x-full sm:translate-x-0" tabindex="-1" aria-label="Sidebar">
+<aside id="logo-sidebar" class="fixed inset-y-0 right-0 sm:left-0 sm:right-auto z-[48] sm:z-40 h-dvh sm:h-auto w-72 max-w-[85vw] sm:max-w-none transition-transform duration-300 ease-in-out translate-x-full sm:translate-x-0" tabindex="-1" aria-label="Sidebar">
    <div class="relative h-full overflow-hidden bg-cho-blue-900 text-white border-s sm:border-s-0 sm:border-e border-cho-blue-800">
       <!-- Background Slideshow: CHO Building 1 & 2 (full top-to-bottom fill with 85% primary overlay) -->
       <div id="cho-sidebar-bg-slideshow" class="absolute inset-0 pointer-events-none">
@@ -272,18 +319,6 @@
       </div>
       </div>
 
-      <?php
-      $sidebarUser = class_exists(\App\Services\AuthService::class) ? \App\Services\AuthService::user() : null;
-      $sidebarFullName = $sidebarUser
-          ? trim(($sidebarUser['first_name'] ?? '') . ' ' . ($sidebarUser['last_name'] ?? ''))
-          : 'Mark Jordan';
-      if ($sidebarFullName === '') {
-          $sidebarFullName = $sidebarUser['full_name'] ?? ($sidebarUser['username'] ?? 'CHO User');
-      }
-      $sidebarUsername = (string) ($sidebarUser['username'] ?? 'admin');
-      $sidebarAvatarUrl = !empty($sidebarUser['avatar_url']) ? (string) $sidebarUser['avatar_url'] : '';
-      ?>
-
       <!-- Bottom Utility Links & Expandable User Profile Section -->
       <div id="cho-sidebar-bottom-section" class="shrink-0 pt-2 space-y-2">
          <!-- Trimmed Sidebar Bottom-Left Offline Banner (shown when bottom-center banner was dismissed, 5-day cookie) -->
@@ -316,7 +351,7 @@
          <!-- Settings & Contact Support (temporarily hidden when User Profile menu is expanded) -->
          <ul id="cho-sidebar-bottom-links" class="space-y-1 font-medium">
             <li id="cho-sidebar-item-settings">
-               <a href="#" id="cho-sidebar-link-settings" class="flex items-center px-3 py-2 text-white/90 rounded-lg hover:bg-white/10 hover:text-white group transition-colors">
+               <a href="<?= url('/frontend/pages/settings/') ?>" id="cho-sidebar-link-settings" class="flex items-center px-3 py-2 text-white/90 rounded-lg hover:bg-white/10 hover:text-white group transition-colors">
                   <svg class="w-5 h-5 shrink-0 text-white/85 group-hover:hidden group-aria-current:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                   </svg>
@@ -437,3 +472,332 @@
       <div class="tooltip-arrow" data-popper-arrow></div>
    </div>
 </aside>
+
+<!-- Mobile Bottom Wave Decorative Backdrop (< 640px) -->
+<div id="cho-mobile-bottom-wave" aria-hidden="true" class="sm:hidden fixed bottom-0 inset-x-0 z-[32] h-24 pointer-events-none overflow-hidden print:hidden">
+   <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 390 96">
+      <path d="M0 38 C72 6, 168 62, 260 28 C316 8, 358 34, 390 22 L390 96 L0 96 Z" fill="rgba(31, 90, 178, 0.22)" />
+      <path d="M0 54 C96 28, 210 76, 322 36 C355 24, 376 34, 390 30 L390 96 L0 96 Z" fill="rgba(18, 57, 118, 0.34)" />
+   </svg>
+</div>
+
+<!-- Mobile Docked Curved Navy 5-Tab Bottom Navigation (< 640px) -->
+<nav id="cho-mobile-bottom-nav" aria-label="Mobile navigation" class="sm:hidden fixed bottom-0 inset-x-0 z-[35] rounded-t-[26px] bg-gradient-to-b from-[#0e2a54] to-[#071a36] border-t border-white/10 shadow-[0_-10px_28px_rgba(7,30,61,0.28)] pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] px-2 print:hidden">
+   <div class="grid grid-cols-5 items-center gap-0.5">
+      <!-- 1. Dashboard -->
+      <a id="cho-mobile-tab-dashboard"
+         data-mobile-tab="dashboard"
+         href="<?= url('/frontend/pages/NIP/dashboard/') ?>"
+         class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
+         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/>
+            <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/>
+         </svg>
+         <span class="leading-none">Dashboard</span>
+         <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
+      </a>
+
+      <!-- 2. Reports (Opens Reports & Modules Bottom Sheet) -->
+      <button type="button"
+              id="cho-mobile-tab-reports"
+              data-mobile-tab="reports"
+              data-mobile-sheet-trigger="cho-mobile-reports-sheet"
+              aria-controls="cho-mobile-reports-sheet"
+              aria-expanded="false"
+              class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+         </svg>
+         <span class="leading-none">Reports</span>
+         <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
+      </button>
+
+      <!-- 3. Settings -->
+      <a id="cho-mobile-tab-settings"
+         data-mobile-tab="settings"
+         href="<?= url('/frontend/pages/settings/') ?>"
+         class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+         </svg>
+         <span class="leading-none">Settings</span>
+         <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
+      </a>
+
+      <!-- 4. Support (Opens Support Bottom Sheet) -->
+      <button type="button"
+              id="cho-mobile-tab-support"
+              data-mobile-tab="support"
+              data-mobile-sheet-trigger="cho-mobile-support-sheet"
+              aria-controls="cho-mobile-support-sheet"
+              aria-expanded="false"
+              class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/>
+         </svg>
+         <span class="leading-none">Support</span>
+         <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
+      </button>
+
+      <!-- 5. Account (Opens Account Bottom Sheet + Full Sidebar Drawer fallback) -->
+      <button type="button"
+              id="cho-mobile-tab-account"
+              data-mobile-tab="account"
+              data-mobile-sheet-trigger="cho-mobile-account-sheet"
+              aria-controls="cho-mobile-account-sheet"
+              aria-expanded="false"
+              class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+         </svg>
+         <span class="leading-none">Account</span>
+         <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
+      </button>
+   </div>
+</nav>
+
+<!-- Shared Mobile Bottom Sheet Backdrop -->
+<div id="cho-mobile-sheet-backdrop" class="sm:hidden fixed inset-0 z-[40] bg-slate-950/50 backdrop-blur-[2px] opacity-0 pointer-events-none hidden cho-mobile-sheet-backdrop print:hidden"></div>
+
+<!-- BOTTOM SHEET 1: Reports & Modules Navigation -->
+<div id="cho-mobile-reports-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-mobile-reports-sheet-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+   <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3" aria-hidden="true"></div>
+   <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <h2 id="cho-mobile-reports-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Reports &amp; Modules</h2>
+      <button type="button" data-mobile-sheet-close aria-label="Close reports menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+   </div>
+
+   <div class="py-3.5 space-y-4">
+      <div>
+         <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 mb-2">NIP Program Modules</p>
+         <div class="grid grid-cols-2 gap-2">
+            <a href="<?= url('/frontend/pages/NIP/dashboard/') ?>" data-mobile-route="/nip/dashboard" class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
+               <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-[#005bf8] dark:text-sky-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"/></svg>
+               </span>
+               <span class="min-w-0 text-xs font-bold leading-tight text-slate-800 dark:text-slate-100 truncate">NIP Dashboard</span>
+            </a>
+            <a href="<?= url('/frontend/pages/NIP/quarterly/') ?>" data-mobile-route="/nip/quarterly" class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
+               <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
+               </span>
+               <span class="min-w-0 text-xs font-bold leading-tight text-slate-800 dark:text-slate-100 truncate">Quarterly Reports</span>
+            </a>
+            <a href="<?= url('/frontend/pages/NIP/population/') ?>" data-mobile-route="/nip/population" class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
+               <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+               </span>
+               <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-bold leading-tight text-slate-800 dark:text-slate-100 truncate">Local Pop</span>
+                  <span class="inline-block mt-0.5 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white">Priority</span>
+               </span>
+            </a>
+            <a href="<?= url('/frontend/pages/NIP/region/') ?>" data-mobile-route="/nip/region" class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
+               <span class="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/></svg>
+               </span>
+               <span class="min-w-0 text-xs font-bold leading-tight text-slate-800 dark:text-slate-100 truncate">Regional Pop</span>
+            </a>
+            <a href="<?= url('/frontend/pages/NIP/newborns/') ?>" data-mobile-route="/nip/newborns" class="col-span-2 flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 hover:border-cho-blue-400 transition-colors cho-pressable">
+               <span class="w-8 h-8 rounded-xl bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+               </span>
+               <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">Newborns Baby TCL</span>
+                  <span class="block text-[10.5px] text-slate-500 dark:text-slate-400">Target Client List (0–12 Months)</span>
+               </span>
+               <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+            </a>
+         </div>
+      </div>
+
+      <div>
+         <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 mb-2">Portal &amp; Exports</p>
+         <div class="space-y-1.5">
+            <a href="<?= url('/dashboard') ?>" data-mobile-route="/dashboard" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
+               <span class="flex items-center gap-3 min-w-0">
+                  <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">Portal Homepage</span>
+               </span>
+               <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <a href="<?= url('/frontend/pages/exports/') ?>" data-mobile-route="/exports" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
+               <span class="flex items-center gap-3 min-w-0">
+                  <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/></svg>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">Exports Data</span>
+               </span>
+               <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <a href="<?= url('/frontend/pages/logger/') ?>" data-mobile-route="/logger" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
+               <span class="flex items-center gap-3 min-w-0">
+                  <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4.5M15 3H9a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1ZM9 10h6M9 14h3"/><circle cx="17.5" cy="17.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M17.5 16v1.5l1 1"/></svg>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">Activity Logger</span>
+               </span>
+               <span class="flex items-center gap-2 shrink-0">
+                  <span id="cho-mobile-logger-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-bold text-[#0b2a5b] bg-sky-100 dark:bg-sky-900/60 dark:text-sky-200 rounded-full">0</span>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+               </span>
+            </a>
+         </div>
+      </div>
+
+      <button type="button" data-open-full-sidebar="1" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer cho-pressable">
+         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+         <span>Open Full Sidebar Menu</span>
+      </button>
+   </div>
+</div>
+
+<!-- BOTTOM SHEET 2: Account & Full Sidebar Navigation -->
+<div id="cho-mobile-account-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-mobile-account-sheet-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+   <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3" aria-hidden="true"></div>
+   <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <h2 id="cho-mobile-account-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Account</h2>
+      <button type="button" data-mobile-sheet-close aria-label="Close account menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+   </div>
+
+   <div class="py-3.5 space-y-3">
+      <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#f2f6fc] dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+         <?php if ($sidebarAvatarUrl !== ''): ?>
+            <img src="<?= e($sidebarAvatarUrl) ?>" alt="<?= e($sidebarFullName) ?>" class="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-white dark:ring-slate-700" />
+         <?php else: ?>
+            <span class="w-12 h-12 rounded-full bg-[#8ea4e8] text-white font-bold text-lg flex items-center justify-center shrink-0 ring-2 ring-white dark:ring-slate-700">
+               <?= e($sidebarInitial) ?>
+            </span>
+         <?php endif; ?>
+         <div class="min-w-0 flex-1">
+            <p class="text-sm font-extrabold text-[#0b2a5b] dark:text-white truncate"><?= e($sidebarFullName) ?></p>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">@<?= e($sidebarUsername) ?></p>
+            <span class="inline-flex items-center mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-cho-blue-100 dark:bg-sky-900/60 text-[#0b3366] dark:text-sky-200">CHO Marawi Personnel</span>
+         </div>
+      </div>
+
+      <div class="space-y-1">
+         <a href="<?= url('/frontend/pages/settings/') ?>" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
+            <span class="flex items-center gap-3">
+               <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+               <span class="text-sm font-semibold">Account &amp; Display Settings</span>
+            </span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+         </a>
+         <button type="button" data-mobile-sheet-trigger="cho-mobile-notif-sheet" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+            <span class="flex items-center gap-3">
+               <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
+               <span class="text-sm font-semibold">Notifications</span>
+            </span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+         </button>
+         <button id="cho-sidebar-mobile-open-btn" data-open-full-sidebar="1" data-drawer-placement="right" aria-controls="logo-sidebar" aria-expanded="false" type="button" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+            <span class="flex items-center gap-3">
+               <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+               <span class="text-sm font-semibold">Full Sidebar Navigation</span>
+            </span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+         </button>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+         <a href="#" data-logout-trigger data-cho-logout class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/80 text-sm font-bold transition-colors cho-pressable">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/></svg>
+            <span data-i18n="sidebar.logout">Log out</span>
+         </a>
+      </div>
+   </div>
+</div>
+
+<!-- BOTTOM SHEET 3: Notifications & Activity -->
+<div id="cho-mobile-notif-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-mobile-notif-sheet-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+   <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3" aria-hidden="true"></div>
+   <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <h2 id="cho-mobile-notif-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Notifications &amp; Activity</h2>
+      <button type="button" data-mobile-sheet-close aria-label="Close notifications" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+   </div>
+   <div class="py-3.5 space-y-3">
+      <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/70">
+         <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+         </span>
+         <div class="min-w-0">
+            <p id="cho-mobile-notif-sync-title" class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">Portal Sync Ready</p>
+            <p id="cho-mobile-notif-sync-desc" class="text-[11px] text-emerald-700 dark:text-emerald-300/90 mt-0.5">Changes sync with MySQL and cache safely in IndexedDB when offline.</p>
+         </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#f2f6fc] dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+         <div class="min-w-0">
+            <p class="text-xs font-bold text-[#0b2a5b] dark:text-white">Active Audit Entries</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Logged actions across NIP &amp; Portal modules</p>
+         </div>
+         <span id="cho-mobile-notif-logger-count" class="px-2.5 py-1 rounded-full bg-[#0c2854] dark:bg-sky-600 text-white text-xs font-extrabold font-money shrink-0">0</span>
+      </div>
+      <a href="<?= url('/frontend/pages/logger/') ?>" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-xs font-bold shadow-xs transition-colors cho-pressable">
+         <span>Open Activity Logger</span>
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+      </a>
+   </div>
+</div>
+
+<!-- BOTTOM SHEET 4: CHO Marawi Support -->
+<div id="cho-mobile-support-sheet"
+     data-cho-mobile-sheet
+     data-sheet-open="false"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cho-mobile-support-sheet-title"
+     aria-hidden="true"
+     class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
+   <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3" aria-hidden="true"></div>
+   <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <h2 id="cho-mobile-support-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">CHO Marawi Support</h2>
+      <button type="button" data-mobile-sheet-close aria-label="Close support menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+   </div>
+   <div class="py-3.5 space-y-3">
+      <div class="p-3.5 rounded-2xl bg-[#f2f6fc] dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+         <p class="text-xs font-extrabold text-[#0b2a5b] dark:text-white">City Health Office — Islamic City of Marawi</p>
+         <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">Ministry of Health – BARMM. For account resets, workbook sync assistance, or barangay cohort updates, contact the CHO Marawi IT Services desk.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+         <div class="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/50">
+            <p class="font-bold text-[#0b2a5b] dark:text-sky-300">Offline Resilience</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Local entries save to IndexedDB and resync automatically.</p>
+         </div>
+         <div class="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/50">
+            <p class="font-bold text-[#0b2a5b] dark:text-sky-300">NIP Coverage</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">18 antigen indicators across 74 Marawi barangays.</p>
+         </div>
+      </div>
+      <a href="<?= url('/dashboard') ?>" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0c2854] hover:bg-[#091e40] text-white text-xs font-bold shadow-xs transition-colors cho-pressable">
+         <span>Go to Portal Homepage</span>
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+      </a>
+   </div>
+</div>

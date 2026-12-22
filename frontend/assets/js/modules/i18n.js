@@ -240,7 +240,7 @@ export class LanguageToastSwitcher {
 
     const wrap = document.createElement('div');
     wrap.id = this.containerId;
-    wrap.className = 'fixed bottom-4 right-4 z-40 print:hidden';
+    wrap.className = 'fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom,0px))] inset-x-3 sm:inset-x-auto sm:bottom-4 sm:right-4 z-[34] print:hidden';
     document.body.appendChild(wrap);
     this.wrapEl = wrap;
 
@@ -266,12 +266,13 @@ export class LanguageToastSwitcher {
     const activeMeta = SUPPORTED_LANGUAGES.find((l) => l.code === activeCode) || SUPPORTED_LANGUAGES[0];
 
     if (this.isCollapsed) {
+      this.wrapEl.className = 'fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom,0px))] left-auto right-3 sm:bottom-4 sm:right-4 z-[34] print:hidden';
       this.wrapEl.innerHTML = `
         <button type="button"
                 id="cho-lang-toast-open"
                 aria-label="Open language switcher"
-                class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-cho-blue-900 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-full shadow-lg hover:bg-cho-blue-50 hover:border-cho-blue-300 transition-colors cursor-pointer">
-          <svg class="w-4 h-4 text-cho-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0c2854] dark:text-sky-200 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700 rounded-full shadow-[0_8px_24px_rgba(7,30,61,0.16)] sm:shadow-lg hover:bg-cho-blue-50 dark:hover:bg-slate-800 hover:border-cho-blue-300 transition-colors cursor-pointer cho-pressable">
+          <svg class="w-4 h-4 text-[#0c2854] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
           </svg>
           <span>${activeMeta.short}</span>
@@ -280,6 +281,8 @@ export class LanguageToastSwitcher {
       this.wrapEl.querySelector('#cho-lang-toast-open')?.addEventListener('click', () => this.setCollapsed(false));
       return;
     }
+
+    this.wrapEl.className = 'fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom,0px))] inset-x-3 sm:inset-x-auto sm:bottom-4 sm:right-4 z-[34] print:hidden';
 
     const soonLabel = this.engine.t('language.soon');
     const titleLabel = this.engine.t('language.title');
@@ -292,20 +295,20 @@ export class LanguageToastSwitcher {
                   disabled
                   aria-disabled="true"
                   title="${lang.label} (${soonLabel})"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-400 bg-slate-100 border border-slate-200 rounded-lg cursor-not-allowed opacity-75">
+                  class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-400 bg-slate-100 border border-slate-200 rounded-full sm:rounded-lg cursor-not-allowed opacity-75">
             <span>${lang.label}</span>
             <span class="text-[9px] font-bold uppercase px-1 py-0.5 rounded bg-slate-200 text-slate-500">${soonLabel}</span>
           </button>
         `;
       }
       const cls = isActive
-        ? 'bg-cho-blue-900 text-white border-cho-blue-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:bg-cho-blue-50 hover:border-cho-blue-300 hover:text-cho-blue-900';
+        ? 'bg-[#0c2854] dark:bg-sky-500 text-white border-[#0c2854] dark:border-sky-500 font-bold shadow-xs'
+        : 'bg-[#f1f5fb] dark:bg-slate-800 sm:bg-white text-[#0c2854] dark:text-slate-200 sm:text-slate-700 border-slate-200/90 dark:border-slate-700 hover:bg-cho-blue-50 dark:hover:bg-slate-700 hover:border-cho-blue-300 hover:text-cho-blue-900 font-semibold sm:font-bold';
       return `
         <button type="button"
                 data-cho-lang-btn="${lang.code}"
                 aria-pressed="${String(isActive)}"
-                class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold border rounded-lg transition-colors cursor-pointer ${cls}">
+                class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-2.5 py-1 text-[11px] border rounded-full sm:rounded-lg transition-colors cursor-pointer cho-pressable whitespace-nowrap ${cls}">
           <span>${lang.label}</span>
         </button>
       `;
@@ -313,25 +316,30 @@ export class LanguageToastSwitcher {
 
     this.wrapEl.innerHTML = `
       <div role="region" aria-label="Language switcher"
-           class="flex flex-col gap-2 px-3 py-2.5 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl shadow-lg max-w-[calc(100vw-2rem)]">
-        <div class="flex items-center justify-between gap-3">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            <svg class="w-3.5 h-3.5 text-cho-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
-            </svg>
-            <span data-i18n="language.title">${titleLabel}</span>
+           class="flex items-start gap-2.5 sm:flex-col sm:items-stretch sm:gap-2 px-3.5 py-2.5 sm:px-3 sm:py-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 rounded-[22px] sm:rounded-xl shadow-[0_10px_30px_rgba(7,30,61,0.16)] sm:shadow-lg sm:max-w-[calc(100vw-2rem)]">
+        <svg class="sm:hidden w-6 h-6 text-[#0b3366] dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
+        </svg>
+        <div class="flex-1 min-w-0 flex flex-col gap-1.5 sm:gap-2">
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-extrabold sm:font-bold uppercase tracking-wider text-[#0c2854] dark:text-sky-300 sm:text-slate-500">
+              <svg class="hidden sm:block w-3.5 h-3.5 text-cho-blue-700 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
+              </svg>
+              <span data-i18n="language.title">${titleLabel}</span>
+            </div>
+            <button type="button"
+                    id="cho-lang-toast-close"
+                    aria-label="Minimize language switcher"
+                    class="text-[#0c2854]/70 dark:text-slate-400 sm:text-slate-400 hover:text-[#0c2854] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md p-0.5 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18 18 6M6 6l12 12"/>
+              </svg>
+            </button>
           </div>
-          <button type="button"
-                  id="cho-lang-toast-close"
-                  aria-label="Minimize language switcher"
-                  class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md p-0.5 transition-colors cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          ${buttonsHtml}
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${buttonsHtml}
+          </div>
         </div>
       </div>
     `;
