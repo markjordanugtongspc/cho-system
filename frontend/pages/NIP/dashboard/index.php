@@ -922,7 +922,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <!-- Flowbite Charts Skeleton (Mirrors Enlarged Full-Width Default | Switches to 2x1 Grid if preferred) -->
     <div id="cho-nip-charts-skeleton" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Top Action Button Skeleton -->
-        <div role="status" class="lg:col-span-12 flex justify-end animate-pulse">
+        <div role="status" class="lg:col-span-12 hidden sm:flex justify-end animate-pulse">
             <div class="h-8 bg-slate-200 rounded-lg w-24"></div>
             <span class="sr-only">Loading chart controls...</span>
         </div>
@@ -1020,7 +1020,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <!-- Top Chart Switcher Container (Default: Enlarged Full-Width | Optional: 2x1 Grid) -->
             <div id="cho-nip-chart-slidebar" data-expanded="true" class="lg:col-span-12 w-full min-w-0 space-y-2.5">
                 <!-- Chart Switcher Button Row -->
-                <div id="chart-switcher-bar" class="flex flex-wrap items-center justify-end gap-2">
+                <div id="chart-switcher-bar" class="hidden sm:flex flex-wrap items-center justify-end gap-2">
                     <button type="button"
                             id="cho-nip-chart-expand-btn"
                             aria-expanded="true"
