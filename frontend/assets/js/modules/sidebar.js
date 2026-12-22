@@ -649,14 +649,11 @@ class MobileShellManager {
     if (path.includes('/settings')) {
       activeTab = 'settings';
     } else if (
-      path.includes('/nip/population') ||
-      path.includes('/nip/region') ||
-      path.includes('/nip/newborns') ||
-      path.includes('/nip/quarterly') ||
+      path.includes('/nip/') ||
       path.includes('/logger') ||
       path.includes('/exports')
     ) {
-      activeTab = 'reports';
+      activeTab = 'nip';
     }
 
     document.querySelectorAll('[data-mobile-tab]').forEach((tab) => {

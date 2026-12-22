@@ -487,7 +487,7 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
       <!-- 1. Dashboard -->
       <a id="cho-mobile-tab-dashboard"
          data-mobile-tab="dashboard"
-         href="<?= url('/frontend/pages/NIP/dashboard/') ?>"
+         href="<?= url('/dashboard') ?>"
          class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/>
@@ -497,18 +497,18 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
          <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
       </a>
 
-      <!-- 2. Reports (Opens Reports & Modules Bottom Sheet) -->
+      <!-- 2. NIP (Opens NIP & Portal Tools Bottom Sheet) -->
       <button type="button"
               id="cho-mobile-tab-reports"
-              data-mobile-tab="reports"
+              data-mobile-tab="nip"
               data-mobile-sheet-trigger="cho-mobile-reports-sheet"
               aria-controls="cho-mobile-reports-sheet"
               aria-expanded="false"
               class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] font-semibold text-white/60 hover:text-white transition-colors cursor-pointer cho-pressable">
          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/>
          </svg>
-         <span class="leading-none">Reports</span>
+         <span class="leading-none">NIP</span>
          <span data-tab-indicator class="opacity-0 w-9 h-[3px] rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)] mt-0.5 transition-opacity duration-150"></span>
       </button>
 
@@ -571,8 +571,8 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
      class="sm:hidden fixed inset-x-0 bottom-0 z-[45] overflow-y-auto rounded-t-[26px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-t border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-4 pt-2.5 hidden cho-mobile-sheet print:hidden">
    <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3" aria-hidden="true"></div>
    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-      <h2 id="cho-mobile-reports-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Reports &amp; Modules</h2>
-      <button type="button" data-mobile-sheet-close aria-label="Close reports menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+      <h2 id="cho-mobile-reports-sheet-title" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">NIP &amp; Portal Tools</h2>
+      <button type="button" data-mobile-sheet-close aria-label="Close NIP menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
       </button>
    </div>
@@ -622,15 +622,8 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
       </div>
 
       <div>
-         <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 mb-2">Portal &amp; Exports</p>
+         <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 mb-2">Exports &amp; Logs</p>
          <div class="space-y-1.5">
-            <a href="<?= url('/dashboard') ?>" data-mobile-route="/dashboard" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
-               <span class="flex items-center gap-3 min-w-0">
-                  <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/></svg>
-                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">Portal Homepage</span>
-               </span>
-               <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
-            </a>
             <a href="<?= url('/frontend/pages/exports/') ?>" data-mobile-route="/exports" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cho-pressable">
                <span class="flex items-center gap-3 min-w-0">
                   <svg class="w-5 h-5 text-[#0b3366] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/></svg>
