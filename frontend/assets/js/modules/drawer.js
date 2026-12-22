@@ -60,7 +60,7 @@ export class BaseDrawerController {
     if (!backdrop) {
       backdrop = document.createElement('div');
       backdrop.id = `${this.drawerId}-backdrop`;
-      backdrop.className = 'fixed inset-0 z-[45] bg-slate-900/50 backdrop-blur-xs transition-opacity opacity-0 pointer-events-none hidden';
+      backdrop.className = 'fixed inset-0 z-[45] bg-slate-950/50 sm:backdrop-blur-xs transition-opacity duration-[180ms] ease-[var(--cho-ease-out)] opacity-0 pointer-events-none hidden';
       backdrop.addEventListener('click', () => this.hide());
       document.body.appendChild(backdrop);
     }
@@ -125,9 +125,17 @@ export class BaseDrawerController {
     const scrollBody = this.drawerEl.querySelector('[data-drawer-scroll]');
     if (scrollBody) scrollBody.scrollTop = 0;
 
+    if (this._backdropCloseTimer) {
+      window.clearTimeout(this._backdropCloseTimer);
+      this._backdropCloseTimer = null;
+    }
+
     if (this.backdropEl) {
-      this.backdropEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-      this.backdropEl.classList.add('opacity-100');
+      this.backdropEl.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        this.backdropEl?.classList.remove('opacity-0');
+        this.backdropEl?.classList.add('opacity-100');
+      });
     }
 
     this.isOpen = true;
@@ -150,14 +158,20 @@ export class BaseDrawerController {
     this.drawerEl.setAttribute('aria-hidden', 'true');
     this.drawerEl.removeAttribute('aria-modal');
 
+    if (this._backdropCloseTimer) {
+      window.clearTimeout(this._backdropCloseTimer);
+      this._backdropCloseTimer = null;
+    }
+
     if (this.backdropEl) {
       this.backdropEl.classList.remove('opacity-100');
       this.backdropEl.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      this._backdropCloseTimer = window.setTimeout(() => {
         if (!this.isOpen && this.backdropEl) {
           this.backdropEl.classList.add('hidden');
         }
-      }, 200);
+        this._backdropCloseTimer = null;
+      }, 190);
     }
 
     this.isOpen = false;
@@ -499,12 +513,22 @@ export class NipLoadDrawer extends BaseDrawerController {
 
     let secondsLeft = 5;
     if (msgEl) msgEl.textContent = `Importing Regional data in ${secondsLeft}s...`;
-    if (progressEl) progressEl.style.width = '100%';
+    if (progressEl) {
+      progressEl.style.width = '100%';
+      progressEl.style.transformOrigin = 'left center';
+      progressEl.style.transition = 'none';
+      progressEl.style.transform = 'scaleX(1)';
+    }
 
     toast.classList.remove('hidden');
 
     requestAnimationFrame(() => {
-      if (progressEl) progressEl.style.width = '0%';
+      requestAnimationFrame(() => {
+        if (progressEl) {
+          progressEl.style.transition = 'transform 5000ms linear';
+          progressEl.style.transform = 'scaleX(0)';
+        }
+      });
     });
 
     this.undoCountdownInterval = window.setInterval(() => {
@@ -817,7 +841,7 @@ export class NipLoadDrawer extends BaseDrawerController {
     files.forEach((file, idx) => {
       const isSelected = file.name === this.activeFile;
       html += `
-        <label id="nip-file-item-${idx}" class="flex items-start gap-3 p-3 rounded-xl border ${isSelected ? 'border-slate-800 bg-slate-50 shadow-xs ring-1 ring-slate-800/10' : 'border-slate-200 bg-white hover:border-slate-300'} cursor-pointer transition-all">
+        <label id="nip-file-item-${idx}" class="flex items-start gap-3 p-3 rounded-xl border ${isSelected ? 'border-slate-800 bg-slate-50 shadow-xs ring-1 ring-slate-800/10' : 'border-slate-200 bg-white hover:border-slate-300'} cursor-pointer transition-[background-color,border-color,box-shadow] duration-150">
           <input type="radio" name="nip_active_file" value="${file.name}" ${isSelected ? 'checked' : ''} class="mt-1 text-slate-900 focus:ring-slate-800" />
           <div id="nip-file-meta-${idx}" class="min-w-0 flex-1">
             <div id="nip-file-name-${idx}" class="text-xs font-bold text-slate-900 truncate">
@@ -3324,7 +3348,7 @@ function renderTclRowCells(tr, record) {
        <div id="tcl-vax-tooltip-${id}-2" role="tooltip" class="absolute z-30 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">${vaxFmt}<div class="tooltip-arrow" data-popper-arrow></div></div>`
     : `<span id="tcl-vax-date-${id}-2" class="text-xs font-medium text-slate-400">&mdash;</span>`;
 
-  tr.className = 'group hover:bg-sky-100 hover:shadow-sm transition-all duration-150 cursor-pointer';
+  tr.className = 'group hover:bg-sky-100 cursor-pointer transition-colors duration-150';
   tr.dataset.rowId = String(id);
   tr.dataset.barangay = record.barangay || '';
   tr.dataset.bcg = bcg;
@@ -4368,15 +4392,23 @@ export class NipTallyLocalPopComparator {
 
     if (allPop > 0) {
       const rawPct = (drawerTotalDoses / allPop) * 100;
-      const clampedWidth = Math.min(100, Math.max(0, rawPct));
+      const clampedRatio = Math.min(1, Math.max(0, rawPct / 100));
       const remaining = Math.max(0, allPop - drawerTotalDoses);
       if (deltaEl) deltaEl.textContent = `${drawerTotalDoses.toLocaleString()} FIC / ${allPop.toLocaleString()}`;
-      if (barEl) barEl.style.width = `${Math.round(clampedWidth)}%`;
+      if (barEl) {
+        barEl.style.width = '100%';
+        barEl.style.transformOrigin = 'left center';
+        barEl.style.transform = `scaleX(${clampedRatio.toFixed(4)})`;
+      }
       if (pctEl) pctEl.textContent = `${Math.round(rawPct)}% FIC of local population`;
       if (remEl) remEl.textContent = remaining > 0 ? `${remaining.toLocaleString()} pending` : 'Target reached';
     } else {
       if (deltaEl) deltaEl.textContent = `${drawerTotalDoses.toLocaleString()} FIC / —`;
-      if (barEl) barEl.style.width = '0%';
+      if (barEl) {
+        barEl.style.width = '100%';
+        barEl.style.transformOrigin = 'left center';
+        barEl.style.transform = 'scaleX(0)';
+      }
       if (pctEl) pctEl.textContent = 'No local population match';
       if (remEl) remEl.textContent = '— pending';
     }
@@ -4576,7 +4608,7 @@ export class NipTallyAntigenCarousel {
         <button type="button"
                 data-slide-idx="${idx}"
                 aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                class="nip-tally-antigen-slide shrink-0 snap-start w-[178px] sm:w-[192px] text-left relative overflow-hidden p-3 rounded-xl border text-white shadow-xs cursor-pointer transition-all ${colorCls} ${idx === 0 ? 'ring-2 ring-inset ring-white/60' : ''}">
+                class="nip-tally-antigen-slide shrink-0 snap-start w-[178px] sm:w-[192px] text-left relative overflow-hidden p-3 rounded-xl border text-white shadow-xs cursor-pointer transition-[border-color,box-shadow,transform] duration-150 cho-pressable ${colorCls} ${idx === 0 ? 'ring-2 ring-inset ring-white/60' : ''}">
           <svg class="absolute -right-2 -bottom-2 w-14 h-14 text-[#e5e5e0]/30 pointer-events-none transform -rotate-6" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M13 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM14 15a4 4 0 0 0-8 0v3h8v-3ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 18v-3a5.972 5.972 0 0 0-.75-2.906A3.005 3.005 0 0 1 19 15v3h-3ZM4.75 12.094A5.973 5.973 0 0 0 4 15v3H1v-3a3 3 0 0 1 3.75-2.906Z"/>
           </svg>

@@ -16,7 +16,7 @@ export const Components = {
       : 'text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400';
 
     return `
-      <div id="${id}" class="p-5 bg-white rounded-2xl border border-gray-100 dark:border-gray-800 dark:bg-gray-900 shadow-xs hover:shadow-md transition-all duration-200">
+      <div id="${id}" class="p-5 bg-white rounded-2xl border border-gray-100 dark:border-gray-800 dark:bg-gray-900 shadow-xs hover:shadow-md transition-shadow duration-200">
         <div id="${id}-header" class="flex items-center justify-between">
           <span id="${id}-title" class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">${title}</span>
           <div id="${id}-icon-wrap" class="w-10 h-10 rounded-xl bg-cho-blue-50 dark:bg-cho-blue-900/40 text-cho-blue-800 dark:text-cho-blue-300 flex items-center justify-center">
@@ -98,9 +98,8 @@ export class FlowbiteSelectDropdown {
 
     document.addEventListener('click', (e) => {
       this.instances.forEach(({ wrapper, menu, button }) => {
-        if (!wrapper.contains(e.target)) {
-          menu.classList.add('hidden');
-          button.setAttribute('aria-expanded', 'false');
+        if (!wrapper.contains(e.target) && !menu.classList.contains('hidden')) {
+          this.closeMenu(menu, button);
         }
       });
     });
@@ -113,12 +112,34 @@ export class FlowbiteSelectDropdown {
   }
   // END - bindGlobalClose
 
+  // START - closeMenu: Closes a single dropdown menu with origin-aware fade/scale
+  closeMenu(menu, button) {
+    if (!menu || menu.classList.contains('hidden')) return;
+    menu.dataset.popoverOpen = 'false';
+    button?.setAttribute('aria-expanded', 'false');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+    if (menu._choHideTimer) {
+      clearTimeout(menu._choHideTimer);
+      menu._choHideTimer = null;
+    }
+    if (reduced) {
+      menu.classList.add('hidden');
+      return;
+    }
+    menu._choHideTimer = setTimeout(() => {
+      if (menu.dataset.popoverOpen !== 'true') {
+        menu.classList.add('hidden');
+      }
+      menu._choHideTimer = null;
+    }, 140);
+  }
+  // END - closeMenu
+
   // START - closeAll: Collapses all open Flowbite dropdown menus
   closeAll(exceptMenu = null) {
     this.instances.forEach(({ menu, button }) => {
       if (menu !== exceptMenu) {
-        menu.classList.add('hidden');
-        button.setAttribute('aria-expanded', 'false');
+        this.closeMenu(menu, button);
       }
     });
   }
@@ -169,7 +190,8 @@ export class FlowbiteSelectDropdown {
 
     const menu = document.createElement('div');
     menu.id = menuId;
-    menu.className = 'z-50 hidden absolute left-0 mt-1.5 min-w-full w-max max-w-[280px] bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden';
+    menu.dataset.popoverOpen = 'false';
+    menu.className = 'z-50 hidden absolute left-0 mt-1.5 min-w-full w-max max-w-[280px] bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden cho-popover-menu';
 
     const ul = document.createElement('ul');
     ul.id = listId;
@@ -222,8 +244,7 @@ export class FlowbiteSelectDropdown {
           const newVal = optBtn.dataset.selectOptVal ?? '';
           const changed = selectEl.value !== newVal;
           selectEl.value = newVal;
-          menu.classList.add('hidden');
-          button.setAttribute('aria-expanded', 'false');
+          this.closeMenu(menu, button);
           syncMenu();
           if (changed) {
             selectEl.dispatchEvent(new Event('change', { bubbles: true }));
@@ -255,21 +276,29 @@ export class FlowbiteSelectDropdown {
 
     button.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isHidden = menu.classList.contains('hidden');
+      const isClosed = menu.classList.contains('hidden') || menu.dataset.popoverOpen !== 'true';
       this.closeAll(menu);
-      if (isHidden) {
+      if (isClosed) {
+        if (menu._choHideTimer) {
+          clearTimeout(menu._choHideTimer);
+          menu._choHideTimer = null;
+        }
         syncMenu();
         menu.classList.remove('hidden', 'left-auto', 'right-0');
         menu.classList.add('left-0');
+        menu.style.setProperty('--cho-popover-origin', 'top left');
         button.setAttribute('aria-expanded', 'true');
         const rect = menu.getBoundingClientRect();
         if (rect.right > window.innerWidth - 12) {
           menu.classList.remove('left-0');
           menu.classList.add('left-auto', 'right-0');
+          menu.style.setProperty('--cho-popover-origin', 'top right');
         }
+        requestAnimationFrame(() => {
+          menu.dataset.popoverOpen = 'true';
+        });
       } else {
-        menu.classList.add('hidden');
-        button.setAttribute('aria-expanded', 'false');
+        this.closeMenu(menu, button);
       }
     });
 

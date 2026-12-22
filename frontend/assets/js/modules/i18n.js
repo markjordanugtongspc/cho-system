@@ -245,6 +245,28 @@ export class LanguageToastSwitcher {
     document.body.appendChild(wrap);
     this.wrapEl = wrap;
 
+    this.mobileTriggerEl = document.getElementById('cho-mobile-lang-btn');
+    this.mobileCodeEl = document.getElementById('cho-mobile-lang-code');
+    if (this.mobileTriggerEl) {
+      this.mobileTriggerEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.setCollapsed(!this.isCollapsed);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (this.isCollapsed || window.innerWidth >= 640) return;
+      if (!this.wrapEl?.contains(e.target) && !this.mobileTriggerEl?.contains(e.target)) {
+        this.setCollapsed(true);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.isCollapsed && window.innerWidth < 640) {
+        this.setCollapsed(true);
+      }
+    });
+
     this.render();
     window.addEventListener('cho:language-changed', () => this.render());
   }
@@ -260,19 +282,26 @@ export class LanguageToastSwitcher {
   }
   // END - setCollapsed
 
-  // START - render: Renders either the compact globe pill or the temporary floating language toast
+  // START - render: Renders either the compact desktop pill (hidden on mobile; docked in header) or expanded switcher
   render() {
     if (!this.wrapEl) return;
     const activeCode = this.engine.getLanguage();
     const activeMeta = SUPPORTED_LANGUAGES.find((l) => l.code === activeCode) || SUPPORTED_LANGUAGES[0];
 
+    if (this.mobileCodeEl) {
+      this.mobileCodeEl.textContent = activeMeta.short;
+    }
+    if (this.mobileTriggerEl) {
+      this.mobileTriggerEl.setAttribute('aria-expanded', String(!this.isCollapsed));
+    }
+
     if (this.isCollapsed) {
-      this.wrapEl.className = 'fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom,0px))] left-auto right-3 sm:bottom-4 sm:right-4 z-[34] print:hidden';
+      this.wrapEl.className = 'hidden sm:block fixed sm:bottom-4 sm:right-4 z-[34] print:hidden';
       this.wrapEl.innerHTML = `
         <button type="button"
                 id="cho-lang-toast-open"
                 aria-label="Open language switcher"
-                class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0c2854] dark:text-sky-200 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700 rounded-full shadow-[0_8px_24px_rgba(7,30,61,0.16)] sm:shadow-lg hover:bg-cho-blue-50 dark:hover:bg-slate-800 hover:border-cho-blue-300 transition-colors cursor-pointer cho-pressable">
+                class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0c2854] dark:text-sky-200 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700 rounded-full shadow-lg hover:bg-cho-blue-50 dark:hover:bg-slate-800 hover:border-cho-blue-300 transition-colors duration-150 cursor-pointer cho-pressable">
           <svg class="w-4 h-4 text-[#0c2854] dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
           </svg>
@@ -283,7 +312,7 @@ export class LanguageToastSwitcher {
       return;
     }
 
-    this.wrapEl.className = 'fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom,0px))] inset-x-3 sm:inset-x-auto sm:bottom-4 sm:right-4 z-[34] print:hidden';
+    this.wrapEl.className = 'fixed top-[calc(4.5rem+env(safe-area-inset-top,0px))] inset-x-3 sm:top-auto sm:bottom-4 sm:inset-x-auto sm:right-4 z-[34] print:hidden';
 
     const soonLabel = this.engine.t('language.soon');
     const titleLabel = this.engine.t('language.title');
@@ -309,7 +338,7 @@ export class LanguageToastSwitcher {
         <button type="button"
                 data-cho-lang-btn="${lang.code}"
                 aria-pressed="${String(isActive)}"
-                class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-2.5 py-1 text-[11px] border rounded-full sm:rounded-lg transition-colors cursor-pointer cho-pressable whitespace-nowrap ${cls}">
+                class="inline-flex items-center justify-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 text-[11px] border rounded-full sm:rounded-lg transition-colors duration-150 cursor-pointer cho-pressable whitespace-nowrap ${cls}">
           <span>${lang.label}</span>
         </button>
       `;
@@ -317,7 +346,9 @@ export class LanguageToastSwitcher {
 
     this.wrapEl.innerHTML = `
       <div role="region" aria-label="Language switcher"
-           class="flex items-start gap-2.5 sm:flex-col sm:items-stretch sm:gap-2 px-3.5 py-2.5 sm:px-3 sm:py-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 rounded-[22px] sm:rounded-xl shadow-[0_10px_30px_rgba(7,30,61,0.16)] sm:shadow-lg sm:max-w-[calc(100vw-2rem)]">
+           data-popover-open="false"
+           style="--cho-popover-origin: top right;"
+           class="cho-popover-menu flex items-start gap-2.5 sm:flex-col sm:items-stretch sm:gap-2 px-3.5 py-2.5 sm:px-3 sm:py-2.5 bg-white dark:bg-slate-900 sm:bg-white/95 sm:dark:bg-slate-900/95 sm:backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 rounded-[22px] sm:rounded-xl shadow-[0_12px_32px_rgba(7,30,61,0.18)] sm:shadow-lg sm:max-w-[calc(100vw-2rem)]">
         <svg class="sm:hidden w-6 h-6 text-[#0b3366] dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
         </svg>
@@ -332,7 +363,7 @@ export class LanguageToastSwitcher {
             <button type="button"
                     id="cho-lang-toast-close"
                     aria-label="Minimize language switcher"
-                    class="text-[#0c2854]/70 dark:text-slate-400 sm:text-slate-400 hover:text-[#0c2854] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md p-0.5 transition-colors cursor-pointer">
+                    class="text-[#0c2854]/70 dark:text-slate-400 sm:text-slate-400 hover:text-[#0c2854] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md p-1 transition-colors duration-150 cursor-pointer">
               <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18 18 6M6 6l12 12"/>
               </svg>
@@ -345,10 +376,16 @@ export class LanguageToastSwitcher {
       </div>
     `;
 
+    const panel = this.wrapEl.querySelector('.cho-popover-menu');
+    requestAnimationFrame(() => {
+      if (panel) panel.dataset.popoverOpen = 'true';
+    });
+
     this.wrapEl.querySelector('#cho-lang-toast-close')?.addEventListener('click', () => this.setCollapsed(true));
     this.wrapEl.querySelectorAll('[data-cho-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.engine.setLanguage(btn.dataset.choLangBtn);
+        if (window.innerWidth < 640) this.setCollapsed(true);
       });
     });
   }

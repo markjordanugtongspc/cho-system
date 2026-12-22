@@ -108,33 +108,72 @@ export const Notifications = {
 
     const config = typeStyles[type] || typeStyles.info;
 
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
     const toastEl = document.createElement('div');
     toastEl.id = id;
-    toastEl.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-lg transition-all duration-300 translate-y-2 opacity-0 ${config.bg}`;
+    toastEl.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-lg transition-[transform,opacity] duration-[220ms] ease-[var(--cho-ease-out)] ${prefersReduced ? '' : 'translate-y-2 '}opacity-0 ${config.bg}`;
     toastEl.innerHTML = `
       <div id="${id}-icon" class="shrink-0 mt-0.5">${config.icon}</div>
       <div id="${id}-content" class="flex-1 text-sm font-medium leading-relaxed">${message}</div>
-      <button id="${id}-dismiss-btn" type="button" class="shrink-0 text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg p-1 transition" aria-label="Close">
+      <button id="${id}-dismiss-btn" type="button" class="shrink-0 text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg p-1 transition-colors duration-150 cursor-pointer cho-pressable" aria-label="Close">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     `;
 
     container.appendChild(toastEl);
 
-    // Trigger enter transition
     requestAnimationFrame(() => {
       toastEl.classList.remove('translate-y-2', 'opacity-0');
       toastEl.classList.add('translate-y-0', 'opacity-100');
     });
 
-    const dismiss = () => {
-      toastEl.classList.add('translate-y-2', 'opacity-0');
-      setTimeout(() => toastEl.remove(), 300);
+    let dismissed = false;
+    let remaining = durationMs;
+    let startedAt = 0;
+    let timerId = null;
+
+    const cleanupListeners = () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
 
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      cleanupListeners();
+      toastEl.classList.remove('duration-[220ms]');
+      toastEl.classList.add('duration-[150ms]', 'opacity-0', ...(prefersReduced ? [] : ['translate-y-2']));
+      setTimeout(() => toastEl.remove(), prefersReduced ? 60 : 160);
+    };
+
+    const pauseTimer = () => {
+      if (timerId === null) return;
+      clearTimeout(timerId);
+      timerId = null;
+      remaining = Math.max(0, remaining - (Date.now() - startedAt));
+    };
+
+    const startTimer = () => {
+      if (dismissed || durationMs <= 0 || document.hidden || remaining <= 0) return;
+      startedAt = Date.now();
+      timerId = setTimeout(dismiss, remaining);
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) pauseTimer();
+      else startTimer();
+    };
+
+    toastEl.addEventListener('mouseenter', pauseTimer);
+    toastEl.addEventListener('mouseleave', startTimer);
+    toastEl.addEventListener('focusin', pauseTimer);
+    toastEl.addEventListener('focusout', startTimer);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     toastEl.querySelector(`#${id}-dismiss-btn`).addEventListener('click', dismiss);
-    if (durationMs > 0) {
-      setTimeout(dismiss, durationMs);
-    }
+    startTimer();
   }
 };

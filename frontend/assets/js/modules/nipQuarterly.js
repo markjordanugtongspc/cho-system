@@ -896,8 +896,8 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     document.querySelectorAll('[data-nip-quarter-btn]').forEach((btn) => {
       const active = btn.dataset.nipQuarterBtn === this.activeQuarter;
       btn.className = active
-        ? 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-cho-blue-900 text-white shadow-xs transition-all cursor-pointer'
-        : 'px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer';
+        ? 'px-3.5 py-1.5 text-xs font-bold rounded-lg bg-cho-blue-900 text-white shadow-xs transition-colors duration-150 cursor-pointer cho-pressable'
+        : 'px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors duration-150 cursor-pointer cho-pressable';
     });
   }
   // END - updateQuarterButtonsUI
@@ -907,8 +907,8 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
     document.querySelectorAll('[data-nip-tab-btn]').forEach((btn) => {
       const active = btn.dataset.nipTabBtn === this.activeTab;
       btn.className = active
-        ? 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs transition-all cursor-pointer whitespace-nowrap'
-        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all cursor-pointer whitespace-nowrap';
+        ? 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs transition-colors duration-150 cursor-pointer whitespace-nowrap cho-pressable'
+        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cursor-pointer whitespace-nowrap cho-pressable';
     });
   }
   // END - updateTabButtonsUI
@@ -1467,7 +1467,7 @@ export class NipTallyEncodeDrawer {
     if (!backdrop) {
       backdrop = document.createElement('div');
       backdrop.id = `${this.drawerId}-backdrop`;
-      backdrop.className = 'fixed inset-0 z-45 bg-slate-900/50 backdrop-blur-xs transition-opacity opacity-0 pointer-events-none hidden';
+      backdrop.className = 'fixed inset-0 z-45 bg-slate-950/50 sm:backdrop-blur-xs transition-opacity duration-[180ms] ease-[var(--cho-ease-out)] opacity-0 pointer-events-none hidden';
       backdrop.addEventListener('click', () => this.hide());
       document.body.appendChild(backdrop);
     }

@@ -175,6 +175,7 @@ class DrawerManager {
     this.mobileCloseBtnId = 'cho-sidebar-mobile-close-btn';
     this.backdropId = 'cho-sidebar-mobile-backdrop';
     this.backdropEl = null;
+    this._closeTimer = null;
   }
 
   // START - createBackdrop: Builds dedicated backdrop for mobile offcanvas sidebar
@@ -183,7 +184,7 @@ class DrawerManager {
     if (!backdrop) {
       backdrop = document.createElement('div');
       backdrop.id = this.backdropId;
-      backdrop.className = 'fixed inset-0 z-[44] bg-slate-900/50 backdrop-blur-xs transition-opacity opacity-0 pointer-events-none hidden sm:hidden';
+      backdrop.className = 'fixed inset-0 z-[44] bg-slate-950/50 transition-opacity duration-[180ms] ease-[var(--cho-ease-out)] opacity-0 pointer-events-none hidden sm:hidden';
       backdrop.addEventListener('click', () => this.closeSidebar());
       document.body.appendChild(backdrop);
     }
@@ -197,13 +198,21 @@ class DrawerManager {
     const openBtn = document.getElementById(this.mobileOpenBtnId);
     if (!sidebar) return;
 
+    if (this._closeTimer) {
+      window.clearTimeout(this._closeTimer);
+      this._closeTimer = null;
+    }
+
     sidebar.classList.remove('translate-x-full');
     sidebar.classList.add('translate-x-0');
     openBtn?.setAttribute('aria-expanded', 'true');
     if (!this.backdropEl) this.createBackdrop();
     if (this.backdropEl) {
-      this.backdropEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-      this.backdropEl.classList.add('opacity-100');
+      this.backdropEl.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        this.backdropEl?.classList.remove('opacity-0');
+        this.backdropEl?.classList.add('opacity-100');
+      });
     }
     document.body.classList.add('overflow-hidden');
   }
@@ -219,14 +228,20 @@ class DrawerManager {
     }
     openBtn?.setAttribute('aria-expanded', 'false');
 
+    if (this._closeTimer) {
+      window.clearTimeout(this._closeTimer);
+      this._closeTimer = null;
+    }
+
     if (this.backdropEl) {
       this.backdropEl.classList.remove('opacity-100');
       this.backdropEl.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      this._closeTimer = window.setTimeout(() => {
         if (this.backdropEl) {
           this.backdropEl.classList.add('hidden');
         }
-      }, 200);
+        this._closeTimer = null;
+      }, 190);
     }
     document.body.classList.remove('overflow-hidden');
 
@@ -393,6 +408,7 @@ class BackgroundSlideshow {
     this.slide1 = document.getElementById('cho-sidebar-bg-slide-1');
     this.slide2 = document.getElementById('cho-sidebar-bg-slide-2');
     if (!this.slide1 || !this.slide2) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
 
     this.slide2.addEventListener('error', () => {
       this.slide2Failed = true;
@@ -405,14 +421,30 @@ class BackgroundSlideshow {
       }
     });
 
-    this.timerId = window.setInterval(() => this.swapSlide(), this.intervalMs);
+    const syncTimer = () => {
+      if (this.isPaused || document.hidden) {
+        if (this.timerId !== null) {
+          window.clearInterval(this.timerId);
+          this.timerId = null;
+        }
+        return;
+      }
+      if (this.timerId === null) {
+        this.timerId = window.setInterval(() => this.swapSlide(), this.intervalMs);
+      }
+    };
+
+    document.addEventListener('visibilitychange', syncTimer);
+    syncTimer();
   }
 
   /**
    * Crossfades between CHO-Building.webp and CHO-Building2.webp; falls back to CHO-Building.webp on missing image
    */
   swapSlide() {
-    if (this.isPaused || !this.slide1 || !this.slide2) return;
+    if (this.isPaused || document.hidden || !this.slide1 || !this.slide2) return;
+    const sidebar = document.getElementById('logo-sidebar');
+    if (window.innerWidth < 640 && sidebar?.classList.contains('translate-x-full')) return;
 
     if (!this.showingSecond) {
       const isSlide2Ready = !this.slide2Failed && this.slide2.complete && this.slide2.naturalWidth > 0;
@@ -731,6 +763,8 @@ class MobileShellManager {
 
     sheet.classList.remove('hidden');
     sheet.setAttribute('aria-hidden', 'false');
+    // Force layout flush so the first open animates smoothly from translateY(100%)
+    void sheet.offsetHeight;
     requestAnimationFrame(() => {
       sheet.dataset.sheetOpen = 'true';
     });
@@ -762,7 +796,7 @@ class MobileShellManager {
         this.backdropEl.classList.add('hidden');
       }
       if (restoreFocus) trigger?.focus();
-    }, 260);
+    }, 190);
   }
 
   bindEvents() {

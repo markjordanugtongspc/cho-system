@@ -32,7 +32,20 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
          <span class="text-[17px] font-black text-white tracking-wide uppercase truncate">CHO MARAWI</span>
       </a>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
+         <!-- Mobile Language Switcher Dock (replaces floating bottom-right EN pill on < 640px) -->
+         <button id="cho-mobile-lang-btn"
+                 type="button"
+                 aria-controls="cho-lang-toast-switcher"
+                 aria-expanded="false"
+                 aria-label="Change language"
+                 class="inline-flex items-center justify-center gap-1 min-h-[40px] min-w-[40px] px-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-sky-300/60 transition-colors cursor-pointer cho-pressable">
+            <svg class="w-4 h-4 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.4 6h16.8M3.6 15h16.8"/>
+            </svg>
+            <span id="cho-mobile-lang-code">EN</span>
+         </button>
+
          <!-- Notification Bell -->
          <button id="cho-mobile-notif-btn"
                  type="button"
@@ -69,23 +82,21 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
 </header>
 
 <!-- Sidebar: Desktop Left (w-72), Mobile Right Drawer (right-0 translate-x-full sm:translate-x-0 sm:left-0 sm:right-auto) -->
-<aside id="logo-sidebar" class="fixed inset-y-0 right-0 sm:left-0 sm:right-auto z-[48] sm:z-40 h-dvh sm:h-auto w-72 max-w-[85vw] sm:max-w-none transition-transform duration-300 ease-in-out translate-x-full sm:translate-x-0" tabindex="-1" aria-label="Sidebar">
+<aside id="logo-sidebar" class="fixed inset-y-0 right-0 sm:left-0 sm:right-auto z-[48] sm:z-40 h-dvh sm:h-auto w-72 max-w-[85vw] sm:max-w-none transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full sm:translate-x-0" tabindex="-1" aria-label="Sidebar">
    <div class="relative h-full overflow-hidden bg-cho-blue-900 text-white border-s sm:border-s-0 sm:border-e border-cho-blue-800">
       <!-- Background Slideshow: CHO Building 1 & 2 (full top-to-bottom fill with 85% primary overlay) -->
       <div id="cho-sidebar-bg-slideshow" class="absolute inset-0 pointer-events-none">
          <img loading="lazy" decoding="async" id="cho-sidebar-bg-slide-1"
               src="<?= asset('images/CHO-Building.webp') ?>"
-              loading="lazy" decoding="async"
               alt=""
               aria-hidden="true"
-              class="absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-700 ease-in-out" />
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-700 ease-out" />
          <img loading="lazy" decoding="async" id="cho-sidebar-bg-slide-2"
               src="<?= asset('images/CHO-Building2.webp') ?>"
-              loading="lazy" decoding="async"
               data-fallback-src="<?= asset('images/CHO-Building.webp') ?>"
               alt=""
               aria-hidden="true"
-              class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700 ease-in-out" />
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700 ease-out" />
       </div>
       <div class="absolute inset-0 bg-cho-blue-900/85 pointer-events-none"></div>
 
@@ -326,7 +337,7 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
               role="alert"
               data-tooltip-target="cho-sidebar-offline-tooltip"
               data-tooltip-placement="top"
-              class="hidden w-full px-3 py-2 text-white bg-rose-600/95 border border-rose-400/70 rounded-xl shadow-md opacity-80 hover:opacity-100 transition-all duration-200 cursor-help">
+              class="hidden w-full px-3 py-2 text-white bg-rose-600/95 border border-rose-400/70 rounded-xl shadow-md opacity-80 hover:opacity-100 transition-[opacity,background-color] duration-150 cursor-help">
             <div class="flex items-center justify-between gap-2">
                <div class="flex items-center gap-2 min-w-0">
                   <svg class="w-4 h-4 shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -558,7 +569,7 @@ $sidebarInitial = strtoupper(substr(ltrim($sidebarFullName), 0, 1)) ?: 'M';
 </nav>
 
 <!-- Shared Mobile Bottom Sheet Backdrop -->
-<div id="cho-mobile-sheet-backdrop" class="sm:hidden fixed inset-0 z-[40] bg-slate-950/50 backdrop-blur-[2px] opacity-0 pointer-events-none hidden cho-mobile-sheet-backdrop print:hidden"></div>
+<div id="cho-mobile-sheet-backdrop" class="sm:hidden fixed inset-0 z-[40] bg-slate-950/50 opacity-0 pointer-events-none hidden cho-mobile-sheet-backdrop print:hidden"></div>
 
 <!-- BOTTOM SHEET 1: Reports & Modules Navigation -->
 <div id="cho-mobile-reports-sheet"
