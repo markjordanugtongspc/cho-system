@@ -60,7 +60,7 @@ export class BaseDrawerController {
     if (!backdrop) {
       backdrop = document.createElement('div');
       backdrop.id = `${this.drawerId}-backdrop`;
-      backdrop.className = 'fixed inset-0 z-45 bg-slate-900/50 backdrop-blur-xs transition-opacity opacity-0 pointer-events-none hidden';
+      backdrop.className = 'fixed inset-0 z-[45] bg-slate-900/50 backdrop-blur-xs transition-opacity opacity-0 pointer-events-none hidden';
       backdrop.addEventListener('click', () => this.hide());
       document.body.appendChild(backdrop);
     }
@@ -3776,7 +3776,7 @@ export class OfflineSyncMonitor {
     const toast = document.createElement('div');
     toast.id = 'cho-nip-offline-toast';
     toast.setAttribute('role', 'banner');
-    toast.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl px-4 py-2 text-white bg-rose-600 border-2 border-rose-700 rounded-xl shadow-lg opacity-60 hover:opacity-100 transition-all duration-200';
+    toast.className = 'fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:bottom-4 left-1/2 -translate-x-1/2 z-[50] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-4xl px-4 py-2 text-white bg-rose-600 border-2 border-rose-700 rounded-xl shadow-lg opacity-85 sm:opacity-60 hover:opacity-100 transition-opacity duration-200';
     toast.innerHTML = `
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -4756,7 +4756,7 @@ export const Drawers = {
     const toast = document.createElement('div');
     toast.id = 'cho-nip-resync-toast';
     toast.setAttribute('role', 'banner');
-    toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl px-4 py-3 text-slate-700 bg-white border border-slate-200 rounded-xl shadow-xl transition-all';
+    toast.className = 'fixed top-[calc(4.5rem+env(safe-area-inset-top,0px))] sm:top-4 left-1/2 -translate-x-1/2 z-[50] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-4xl px-4 py-3 text-slate-700 bg-white dark:bg-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl transition-opacity duration-200';
     toast.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">

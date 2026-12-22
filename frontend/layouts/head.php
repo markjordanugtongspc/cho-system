@@ -15,7 +15,7 @@ $prefs     = prefs();
 <html lang="en" class="overflow-x-hidden" <?= html_attributes() ?>>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <meta name="app-base" content="<?= e(rtrim(url('/'), '/')) ?>">
@@ -49,4 +49,4 @@ $prefs     = prefs();
     <!-- Vite Scripts & CSS (hot in dev, hashed in prod) -->
     <?= vite_tags() ?>
 </head>
-<body id="cho-body-root" class="overflow-x-clip w-full max-w-full bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 antialiased min-h-screen selection:bg-cho-blue-800 selection:text-white">
+<body id="cho-body-root" class="overflow-x-clip w-full max-w-full bg-[#f2f6fc] sm:bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 antialiased min-h-dvh selection:bg-cho-blue-800 selection:text-white">

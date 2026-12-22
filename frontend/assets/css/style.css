@@ -168,7 +168,13 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   aside,
   nav,
   #drawer-exports-config,
-  #drawer-exports-config-backdrop {
+  #drawer-exports-config-backdrop,
+  #cho-sidebar-mobile-topbar,
+  #cho-mobile-bottom-nav,
+  #cho-mobile-bottom-wave,
+  #cho-lang-toast-switcher,
+  [data-cho-mobile-sheet],
+  #cho-mobile-sheet-backdrop {
     display: none !important;
   }
 
@@ -184,6 +190,106 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   #cho-exports-panel-excel,
   #cho-exports-panel-csv {
     display: none !important;
+  }
+}
+
+/* =====================================================================
+   MOBILE APP-SHELL TOKENS, DYNAMIC VIEWPORT HEIGHT (dvh) & KPI GRADIENTS
+   Scoped strictly so desktop (>= 640px) remains unchanged.
+   ===================================================================== */
+:root {
+  --cho-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cho-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --cho-safe-top: env(safe-area-inset-top, 0px);
+  --cho-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --cho-mobile-bottomnav-h: 4.5rem;
+}
+
+.cho-dvh-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.cho-pressable {
+  transition: transform 150ms var(--cho-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.cho-pressable:active {
+  transform: scale(0.97);
+}
+
+.cho-mobile-sheet {
+  transform: translateY(100%);
+  transition: transform 260ms var(--cho-ease-drawer);
+  max-height: calc(86dvh - var(--cho-safe-top));
+  padding-bottom: max(1rem, var(--cho-safe-bottom));
+}
+.cho-mobile-sheet[data-sheet-open="true"] {
+  transform: translateY(0);
+}
+
+.cho-mobile-sheet-backdrop {
+  transition: opacity 200ms var(--cho-ease-out);
+}
+
+/* Mobile-only (< 640px) rich gradient KPI cards matching reference design */
+.cho-kpi-blue {
+  background-image: linear-gradient(135deg, #0073ff 0%, #005bf8 52%, #003cc5 100%);
+  box-shadow: 0 8px 20px rgba(0, 91, 248, 0.24);
+}
+.cho-kpi-orange {
+  background-image: linear-gradient(135deg, #fa9809 0%, #e66a00 55%, #c74f00 100%);
+  box-shadow: 0 8px 20px rgba(230, 106, 0, 0.24);
+}
+.cho-kpi-green {
+  background-image: linear-gradient(135deg, #1ea859 0%, #0d8759 55%, #006347 100%);
+  box-shadow: 0 8px 20px rgba(0, 122, 100, 0.24);
+}
+.cho-kpi-cyan {
+  background-image: linear-gradient(135deg, #1aa8e3 0%, #0284c7 55%, #03659c 100%);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.24);
+}
+.cho-kpi-crimson {
+  background-image: linear-gradient(135deg, #e11d48 0%, #c00030 55%, #8f0024 100%);
+  box-shadow: 0 8px 20px rgba(192, 0, 48, 0.24);
+}
+
+@media (min-width: 640px) {
+  .cho-kpi-blue,
+  .cho-kpi-orange,
+  .cho-kpi-green,
+  .cho-kpi-cyan,
+  .cho-kpi-crimson {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+/* Prevent stuck hover zoom/lift on touch devices */
+@media (hover: none) {
+  .cho-kpi-card:hover {
+    transform: none !important;
+  }
+  html[data-cho-hover-zoom="on"] table tbody tr:hover,
+  html[data-cho-hover-zoom="on"] table thead th[scope="col"]:hover,
+  html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .cho-mobile-sheet {
+    transition: opacity 180ms ease;
+    transform: translateY(0);
+    opacity: 0;
+  }
+  .cho-mobile-sheet[data-sheet-open="true"] {
+    opacity: 1;
+  }
+  .cho-pressable:active {
+    transform: none;
   }
 }
 
