@@ -13,6 +13,7 @@ namespace App\Core;
 final class Vite
 {
     public const ENTRY = 'frontend/assets/js/main.js';
+    public const CSS_ENTRY = 'frontend/assets/css/style.css';
 
     private static ?array $manifest = null;
 
@@ -42,10 +43,10 @@ final class Vite
         $reqHost = explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0];
         $host    = $reqHost !== '' ? $reqHost : $hotHost;
 
-        // Verify Vite dev server is actually listening (prevents broken scripts from stale vite.hot)
-        $sock = @fsockopen($host, $port, $errno, $errstr, 0.15);
+        // Verify Vite dev server is actually listening (probe 127.0.0.1 first to avoid Windows localhost delay)
+        $sock = @fsockopen('127.0.0.1', $port, $errno, $errstr, 0.15);
         if (!$sock && $host !== '127.0.0.1') {
-            $sock = @fsockopen('127.0.0.1', $port, $errno, $errstr, 0.15);
+            $sock = @fsockopen($host, $port, $errno, $errstr, 0.15);
         }
         if (!$sock) {
             return $origin = '';
@@ -61,10 +62,12 @@ final class Vite
 
         if ($dev !== '') {
             return sprintf(
-                '<script type="module" src="%1$s/@vite/client"></script>' . "\n" .
+                '<link id="cho-vite-dev-css" rel="stylesheet" href="%1$s/%3$s?direct">' . "\n" .
+                '    <script type="module" src="%1$s/@vite/client"></script>' . "\n" .
                 '    <script type="module" src="%1$s/%2$s"></script>',
                 e($dev),
-                e($entry)
+                e($entry),
+                e(self::CSS_ENTRY)
             );
         }
 

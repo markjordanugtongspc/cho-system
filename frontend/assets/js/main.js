@@ -7,22 +7,13 @@
  * via Vite Dev Server during development with zero manual imports in PHP!
  */
 
-// 1) Import Self-Hosted Fonts, Stylesheet & Flowbite bundle
-import '@fontsource/poppins/300.css';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
-import '@fontsource/poppins/800.css';
-import '@fontsource/poppins/400-italic.css';
-import '@fontsource/poppins/600-italic.css';
-import '@fontsource/outfit/500.css';
-import '@fontsource/outfit/600.css';
-import '@fontsource/outfit/700.css';
-import '@fontsource/outfit/800.css';
-import '@fontsource/outfit/900.css';
+// 1) Import Stylesheet (includes self-hosted fonts) & Flowbite bundle
 import '../css/style.css';
 import 'flowbite';
+
+if (import.meta.hot) {
+  document.getElementById('cho-vite-dev-css')?.remove();
+}
 
 // 2) Import all modular sub-scripts
 import { Storage } from './modules/storage.js';
