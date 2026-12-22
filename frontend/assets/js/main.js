@@ -31,6 +31,7 @@ import { NipQuarterlyModule } from './modules/nipQuarterly.js';
 import { ActivityLogger } from './modules/logger.js';
 import { ExportsDataModule } from './modules/exportsData.js';
 import { I18n } from './modules/i18n.js';
+import { PWA } from './modules/pwa.js';
 
 // 3) Expose global namespace for PHP inline helpers or console debugging
 window.CHO = {
@@ -50,8 +51,12 @@ window.CHO = {
   Logger: ActivityLogger,
   Exports: ExportsDataModule,
   Animations: AppAnimations,
+  PWA,
   version: '1.0.0'
 };
+
+// Capture `beforeinstallprompt` early before DOMContentLoaded finishes
+PWA.init();
 
 // 4) Flowbite Image Loading Skeleton Helper (for all lazy-loaded images)
 function initImageSkeletons() {
