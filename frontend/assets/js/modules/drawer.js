@@ -87,7 +87,7 @@ export class BaseDrawerController {
 
     // Close on Escape key press
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isOpen) {
+      if (e.key === 'Escape' && this.isOpen && this.drawerEl?.dataset.drawerOpen === 'true') {
         this.hide();
       }
     });
@@ -102,6 +102,7 @@ export class BaseDrawerController {
     // Close any other open drawers first
     document.querySelectorAll('[data-cho-nip-drawer]').forEach((el) => {
       if (el.id !== this.drawerId) {
+        el.dataset.drawerOpen = 'false';
         el.classList.add('translate-x-full');
         el.classList.remove('transform-none');
         el.setAttribute('aria-hidden', 'true');
@@ -114,10 +115,15 @@ export class BaseDrawerController {
       }
     });
 
+    this.drawerEl.dataset.drawerOpen = 'true';
+    this.drawerEl.setAttribute('role', 'dialog');
     this.drawerEl.classList.remove('translate-x-full');
     this.drawerEl.classList.add('transform-none');
     this.drawerEl.setAttribute('aria-modal', 'true');
     this.drawerEl.removeAttribute('aria-hidden');
+
+    const scrollBody = this.drawerEl.querySelector('[data-drawer-scroll]');
+    if (scrollBody) scrollBody.scrollTop = 0;
 
     if (this.backdropEl) {
       this.backdropEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
@@ -138,6 +144,7 @@ export class BaseDrawerController {
     if (!this.drawerEl) this.drawerEl = document.getElementById(this.drawerId);
     if (!this.drawerEl) return;
 
+    this.drawerEl.dataset.drawerOpen = 'false';
     this.drawerEl.classList.remove('transform-none');
     this.drawerEl.classList.add('translate-x-full');
     this.drawerEl.setAttribute('aria-hidden', 'true');
@@ -154,7 +161,9 @@ export class BaseDrawerController {
     }
 
     this.isOpen = false;
-    document.body.classList.remove('overflow-hidden');
+    if (!document.querySelector('[data-cho-nip-drawer][data-drawer-open="true"], [data-modal-open="true"]')) {
+      document.body.classList.remove('overflow-hidden');
+    }
 
     // Clean up any stray Flowbite-generated or unmanaged backdrops
     document.querySelectorAll('[drawer-backdrop]').forEach((el) => el.remove());
@@ -1948,7 +1957,7 @@ export class NipPopAddDrawer extends BaseDrawerController {
     if (maleLabel) maleLabel.textContent = isUnderOne ? 'Male (Under 1)' : 'Male';
     if (femaleLabel) femaleLabel.textContent = isUnderOne ? 'Female (Under 1)' : 'Female';
     if (totalLabel) totalLabel.textContent = isUnderOne ? 'Under 1 - Total Pop (Optional)' : 'All Ages - Total Pop (Optional)';
-    if (btnText) btnText.textContent = isUnderOne ? 'Save Under 1 Entry' : 'Save New Entry to Excel';
+    if (btnText) btnText.textContent = isUnderOne ? 'Save Under 1' : 'Save Entry';
   }
   // END - syncScopeIndicator
 
@@ -2141,7 +2150,7 @@ export class NipPopAddDrawer extends BaseDrawerController {
     } finally {
       if (btnSubmit) btnSubmit.disabled = false;
       if (btnSpinner) btnSpinner.classList.add('hidden');
-      if (btnText) btnText.textContent = 'Save New Entry to Excel';
+      if (btnText) btnText.textContent = 'Save Entry';
     }
   }
   // END - handleAdd
@@ -2170,7 +2179,7 @@ export class NipPopViewDrawer extends BaseDrawerController {
         if (!this.activeRow) return;
         const row = this.activeRow;
         const scope = this.activeScope;
-        this.hide();
+        this.isOpen = false;
         if (scope === 'under1') {
           Drawers.popEdit?.openForUnderOneRow?.(row);
         } else {
@@ -2346,7 +2355,7 @@ export class NipPopEditDrawer extends BaseDrawerController {
     if (maleLabel) maleLabel.textContent = isUnderOne ? 'Male (Under 1)' : 'Male';
     if (femaleLabel) femaleLabel.textContent = isUnderOne ? 'Female (Under 1)' : 'Female';
     if (totalLabel) totalLabel.textContent = isUnderOne ? 'Under 1 - Total Pop' : 'All Ages - Total Pop';
-    if (btnText) btnText.textContent = isUnderOne ? 'Update Under 1 Entry' : 'Save Changes to Excel';
+    if (btnText) btnText.textContent = isUnderOne ? 'Save Under 1' : 'Save Changes';
   }
   // END - syncScopeIndicator
 
@@ -2545,7 +2554,7 @@ export class NipPopEditDrawer extends BaseDrawerController {
     minDelayPromise.then(() => {
       if (btnSubmit) btnSubmit.disabled = false;
       if (btnSpinner) btnSpinner.classList.add('hidden');
-      if (btnText) btnText.textContent = 'Update Excel Cells';
+      if (btnText) btnText.textContent = 'Save Changes';
       this.hide();
     });
 
@@ -2568,8 +2577,8 @@ export class NipPopEditDrawer extends BaseDrawerController {
         ActivityLogger.log({
           action: 'Edited',
           target: `${payload.barangay} (PSGC10: ${payload.psgc10 || '-'}, Year: ${payload.year}, Male: ${payload.total_pop}, Female: ${payload.household_pop}, All Ages: ${payload.nip_pop}, Annual Target: ${payload.nip_target})`,
-          where: 'NIP Population (Local — All Ages)',
-          module: 'NIP Population'
+          where: isRegional ? 'NIP Regional (All Ages)' : 'NIP Population (Local — All Ages)',
+          module: isRegional ? 'NIP Regional' : 'NIP Population'
         });
         Drawers.showResyncToast(sourceFile);
       } catch (err) {
@@ -2594,7 +2603,7 @@ export class NipPopEditDrawer extends BaseDrawerController {
 
 // =============================================================================
 // SUBCHILD CLASS 8: NipPopDeleteModal
-// Handles deleting a Barangay row's raw data in MARAWI POP 2024 (#modal-nip-pop-delete)
+// Handles archiving a Barangay row's raw data (#modal-nip-pop-delete)
 // while preserving any detected Excel formulas
 // =============================================================================
 export class NipPopDeleteModal {
@@ -2603,9 +2612,10 @@ export class NipPopDeleteModal {
     this.modalEl = null;
     this.activeRow = null;
     this.targetScope = 'all_ages';
+    this.hideTimer = null;
   }
 
-  // START - init: Binds modal close, cancel, backdrop click, and confirm delete button
+  // START - init: Binds modal close, cancel, backdrop click, Escape key, and confirm archive button
   init() {
     this.modalEl = document.getElementById(this.modalId);
     if (!this.modalEl) return;
@@ -2617,10 +2627,31 @@ export class NipPopDeleteModal {
     this.modalEl.addEventListener('click', (e) => {
       if (e.target === this.modalEl) this.hide();
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.modalEl?.dataset.modalOpen === 'true') {
+        this.hide();
+      }
+    });
   }
   // END - init
 
-  // START - openForRow: Populates delete confirmation modal with target row details
+  // START - show: Opens the centered archive confirmation modal with smooth scale/opacity enter
+  show() {
+    if (!this.modalEl) return;
+    if (this.hideTimer) {
+      window.clearTimeout(this.hideTimer);
+      this.hideTimer = null;
+    }
+    this.modalEl.classList.remove('hidden');
+    void this.modalEl.offsetWidth;
+    this.modalEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('overflow-hidden');
+    this.modalEl.dataset.modalOpen = 'true';
+  }
+  // END - show
+
+  // START - openForRow: Populates archive confirmation modal with target row details
   openForRow(row) {
     if (!row || !this.modalEl) return;
     this.targetScope = 'all_ages';
@@ -2640,12 +2671,11 @@ export class NipPopDeleteModal {
     const feedbackBox = document.getElementById('nip-pop-delete-feedback');
     if (feedbackBox) feedbackBox.classList.add('hidden');
 
-    this.modalEl.classList.remove('hidden');
-    this.modalEl.setAttribute('aria-hidden', 'false');
+    this.show();
   }
   // END - openForRow
 
-  // START - openForUnderOneRow: Reuses delete modal for Under 1 (Babies) rows
+  // START - openForUnderOneRow: Reuses archive modal for Under 1 (Babies) rows
   openForUnderOneRow(row) {
     if (!row || !this.modalEl) return;
     this.targetScope = 'under1';
@@ -2664,22 +2694,31 @@ export class NipPopDeleteModal {
     const feedbackBox = document.getElementById('nip-pop-delete-feedback');
     if (feedbackBox) feedbackBox.classList.add('hidden');
 
-    this.modalEl.classList.remove('hidden');
-    this.modalEl.setAttribute('aria-hidden', 'false');
+    this.show();
   }
   // END - openForUnderOneRow
 
-  // START - hide: Closes the delete confirmation modal
+  // START - hide: Closes the archive confirmation modal
   hide() {
     if (!this.modalEl) return;
-    this.modalEl.classList.add('hidden');
+    this.modalEl.dataset.modalOpen = 'false';
     this.modalEl.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('[data-cho-nip-drawer][data-drawer-open="true"]')) {
+      document.body.classList.remove('overflow-hidden');
+    }
+    this.hideTimer = window.setTimeout(() => {
+      if (this.modalEl && this.modalEl.dataset.modalOpen !== 'true') {
+        this.modalEl.classList.add('hidden');
+      }
+    }, 200);
   }
   // END - hide
 
-  // START - handleDelete: Instantly removes row from table & updates cache, then persists Excel deletion in background before showing toasts
+  // START - handleDelete: Instantly removes row from scoped cache & table, then persists archive mutation
   async handleDelete() {
-    const cachedPop = Storage.nipPopulationCache?.get?.();
+    const isRegional = document.getElementById('cho-nip-population-main-container')?.dataset?.popScope === 'regional';
+    const popCacheApi = isRegional ? Storage.nipRegionalPopulationCache : Storage.nipPopulationCache;
+    const cachedPop = popCacheApi?.get?.();
     const sourceFile = cachedPop?.source_file || Storage.nipWorkbooks?.getActiveWorkbook?.() || 'MARAWI NIP DATA - UPGRADED.xlsx';
 
     const rowIndex = Number(document.getElementById('nip-pop-delete-row-index')?.value || 0);
@@ -2688,7 +2727,6 @@ export class NipPopDeleteModal {
     const barangayName = this.activeRow?.barangay || 'Barangay';
 
     if (this.targetScope === 'under1') {
-      const isRegional = document.getElementById('cho-nip-population-main-container')?.dataset?.popScope === 'regional';
       const u1CacheApi = isRegional ? Storage.nipRegionalUnderOneCache : Storage.nipUnderOnePopulationCache;
       const currentU1 = u1CacheApi?.get?.();
       this.hide();
@@ -2707,7 +2745,7 @@ export class NipPopDeleteModal {
         window.CHO?.Tables?.marawiUnderOnePopulation?.loadFromStorage?.();
       }
       if (typeof Notifications.success === 'function') {
-        Notifications.success(`Archived "${barangayName}" from Under 1 (Babies) registry.`);
+        Notifications.success(`Archived "${barangayName}" from ${isRegional ? 'Regional' : 'Local'} Under 1 (Babies) registry.`);
       }
       ActivityLogger.log({
         action: 'Archived',
@@ -2725,25 +2763,24 @@ export class NipPopDeleteModal {
       barangay: barangayName
     };
 
-    // Snapshot cache for rollback if background Excel mutation fails
+    // Snapshot scoped cache for rollback if background mutation fails
     const previousCacheSnapshot = cachedPop ? JSON.parse(JSON.stringify(cachedPop)) : null;
 
-    // 1. Instant UI update: close modal, remove row from table & cache immediately
+    // 1. Instant UI update: close modal, remove row from scoped cache & table immediately
     this.hide();
 
     if (cachedPop && Array.isArray(cachedPop.rows)) {
-      const deletedRow = cachedPop.rows.find((r) => r.row_index === rowIndex || r.excel_row === excelRow);
       cachedPop.rows = cachedPop.rows.filter((r) => r.row_index !== rowIndex && r.excel_row !== excelRow);
       cachedPop.rows.forEach((r, idx) => {
         r.row_index = idx + 1;
       });
-
-      if (deletedRow && cachedPop.citySummary) {
-        cachedPop.citySummary.totalPop = Math.max(0, (cachedPop.citySummary.totalPop || 0) - (deletedRow.total_pop || 0));
-        cachedPop.citySummary.householdPop = Math.max(0, (cachedPop.citySummary.householdPop || 0) - (deletedRow.household_pop || 0));
-        cachedPop.citySummary.households = Math.max(0, (cachedPop.citySummary.households || 0) - (deletedRow.households || 0));
-      }
-      Storage.nipPopulationCache?.save(cachedPop);
+      cachedPop.meta = { ...(cachedPop.meta || {}), totalRows: cachedPop.rows.length };
+      cachedPop.citySummary = {
+        totalPop: cachedPop.rows.reduce((sum, r) => sum + Number(r.nip_pop || r.total_pop || 0), 0),
+        householdPop: cachedPop.rows.reduce((sum, r) => sum + Number(r.nip_target || 0), 0),
+        households: cachedPop.rows.reduce((sum, r) => sum + Number(r.nip_pop || r.total_pop || 0), 0)
+      };
+      popCacheApi?.save?.(cachedPop);
     }
 
     if (window.CHO?.Tables?.marawiPopulation) {
@@ -2754,7 +2791,7 @@ export class NipPopDeleteModal {
     try {
       const res = await Api.post('/api/v1/nip/population/delete', payload);
       if (!res || !res.success) {
-        throw new Error(res?.message || 'Failed to delete row data from Excel.');
+        throw new Error(res?.message || 'Could not archive barangay data.');
       }
 
       if (typeof Notifications.success === 'function') {
@@ -2763,8 +2800,8 @@ export class NipPopDeleteModal {
       ActivityLogger.log({
         action: 'Archived',
         target: `${barangayName} (Excel Row ${excelRow})`,
-        where: 'NIP Population (Local — All Ages)',
-        module: 'NIP Population'
+        where: isRegional ? 'NIP Regional (All Ages)' : 'NIP Population (Local — All Ages)',
+        module: isRegional ? 'NIP Regional' : 'NIP Population'
       });
 
       Storage.nipResyncState?.setPending(sourceFile);
@@ -2775,13 +2812,13 @@ export class NipPopDeleteModal {
     } catch (err) {
       // Rollback optimistic removal on failure
       if (previousCacheSnapshot) {
-        Storage.nipPopulationCache?.save(previousCacheSnapshot);
+        popCacheApi?.save?.(previousCacheSnapshot);
         if (window.CHO?.Tables?.marawiPopulation) {
           window.CHO.Tables.marawiPopulation.loadFromStorage();
         }
       }
       if (typeof Notifications.error === 'function') {
-        Notifications.error(err.message || 'Could not delete row data from Excel.');
+        Notifications.error(err.message || 'Could not archive barangay data.');
       }
     }
   }

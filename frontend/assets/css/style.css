@@ -233,6 +233,51 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   transition: opacity 200ms var(--cho-ease-out);
 }
 
+/* Responsive drawers: right drawer on desktop (>= 640px), curved bottom sheet on mobile (< 640px) */
+.cho-responsive-sheet {
+  transition: transform 260ms var(--cho-ease-out);
+}
+@media (max-width: 639.98px) {
+  .cho-responsive-sheet {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: calc(92dvh - var(--cho-safe-top)) !important;
+    border-radius: 26px 26px 0 0 !important;
+    border-left-width: 0 !important;
+    border-top-width: 1px !important;
+    transition: transform 280ms var(--cho-ease-drawer) !important;
+  }
+  .cho-responsive-sheet:not([data-drawer-open="true"]) {
+    transform: translateY(100%) !important;
+  }
+  .cho-responsive-sheet[data-drawer-open="true"] {
+    transform: translateY(0) !important;
+  }
+}
+
+/* Modal enter/exit transitions (scale from 0.95 + opacity, never scale(0)) */
+.cho-modal-backdrop {
+  opacity: 0;
+  transition: opacity 180ms var(--cho-ease-out);
+}
+.cho-modal-backdrop[data-modal-open="true"] {
+  opacity: 1;
+}
+.cho-modal-panel {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: transform 200ms var(--cho-ease-out), opacity 180ms var(--cho-ease-out);
+}
+.cho-modal-backdrop[data-modal-open="true"] .cho-modal-panel {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* Mobile-only (< 640px) rich gradient KPI cards matching reference design */
 .cho-kpi-blue {
   background-image: linear-gradient(135deg, #0073ff 0%, #005bf8 52%, #003cc5 100%);
@@ -312,8 +357,28 @@ html.dark .apexcharts-legend-text {
   .cho-mobile-sheet[data-sheet-open="true"] {
     opacity: 1;
   }
+  .cho-responsive-sheet {
+    transition: opacity 180ms ease !important;
+  }
+  .cho-responsive-sheet:not([data-drawer-open="true"]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cho-responsive-sheet[data-drawer-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .cho-modal-panel {
+    transform: none !important;
+  }
   .cho-pressable:active {
     transform: none;
+  }
+}
+@media (max-width: 639.98px) and (prefers-reduced-motion: reduce) {
+  .cho-responsive-sheet:not([data-drawer-open="true"]),
+  .cho-responsive-sheet[data-drawer-open="true"] {
+    transform: translateY(0) !important;
   }
 }
 

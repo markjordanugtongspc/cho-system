@@ -649,175 +649,185 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 </div>
 
 <!-- =============================================================================
-     FLOWBITE RIGHT DRAWER: VIEW BARANGAY ENTRY DETAILS
+     RESPONSIVE DRAWER / BOTTOM SHEET: VIEW BARANGAY ENTRY DETAILS
      ============================================================================= -->
 <div id="drawer-nip-pop-view"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     data-drawer-open="false"
+     class="cho-responsive-sheet fixed top-0 right-0 z-50 h-dvh w-full sm:w-[520px] md:w-[560px] max-w-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 sm:rounded-l-2xl shadow-2xl translate-x-full flex flex-col overflow-hidden"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-view-label"
      aria-hidden="true">
 
-    <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-pop-view-label" class="inline-flex flex-wrap items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-                <svg class="w-5 h-5 text-cho-blue-900 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Pinned Header -->
+    <div class="shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-5 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+            <h5 id="drawer-nip-pop-view-label" class="min-w-0 inline-flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                <svg class="w-5 h-5 text-cho-blue-900 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                 </svg>
-                <span>Barangay Entry Details</span>
-                <span id="nip-pop-view-scope-badge" class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white">ALL AGES</span>
+                <span class="truncate">Barangay Entry Details</span>
+                <span id="nip-pop-view-scope-badge" class="inline-flex items-center px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white whitespace-nowrap shrink-0">ALL AGES</span>
             </h5>
             <button type="button"
                     data-cho-drawer-hide="drawer-nip-pop-view"
                     aria-controls="drawer-nip-pop-view"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
-                <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                    class="cho-pressable shrink-0 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-sm w-10 h-10 inline-flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
                 <span class="sr-only">Close drawer</span>
             </button>
         </div>
+    </div>
 
-        <!-- Barangay Header Info (No outer container, filled-color output badge) -->
-        <div id="nip-pop-view-header-block" class="space-y-2.5 pb-1">
+    <!-- Scrollable Body -->
+    <div data-drawer-scroll class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-3">
+        <!-- Barangay Identity Block -->
+        <div id="nip-pop-view-header-block" class="space-y-2 pb-1">
             <div id="nip-pop-view-header-top" class="flex items-start justify-between gap-3">
-                <div id="nip-pop-view-brgy-wrap">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Barangay / Locality</span>
-                    <h4 id="nip-pop-view-barangay" class="text-xl font-extrabold text-slate-900 mt-0.5">—</h4>
+                <div id="nip-pop-view-brgy-wrap" class="min-w-0">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Barangay / Locality</span>
+                    <h4 id="nip-pop-view-barangay" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-tight break-words">—</h4>
                 </div>
                 <span id="nip-pop-view-row-index" class="inline-flex items-center px-3 py-1 rounded-lg bg-[#005bf8] text-white font-money text-xs font-extrabold shadow-xs shrink-0">#—</span>
             </div>
             <div id="nip-pop-view-psgc-wrap" class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold shadow-2xs">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold shadow-2xs">
                     <span class="text-white/75 uppercase tracking-wider text-[10px]">PSGC10:</span>
                     <span id="nip-pop-view-psgc10" class="font-mono font-bold">—</span>
                 </span>
             </div>
         </div>
 
-        <!-- Stacked Banner 1: FIC (Fully Immunized Children - Completed) -->
-        <div id="nip-pop-view-fic-completed-card" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white p-4 sm:p-5 shadow-sm">
-            <svg class="absolute right-3 bottom-1 w-20 h-20 text-white/15 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <div class="relative z-10 flex items-center justify-between gap-3">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- 2-Column FIC Comparison Grid -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- FIC Completed -->
+            <div id="nip-pop-view-fic-completed-card" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-3.5 sm:p-4 shadow-sm flex flex-col justify-between">
+                <svg class="absolute right-2 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/15 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div class="relative z-10 flex items-start justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-white/90 leading-tight min-w-0">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                         </svg>
-                        <span>FIC (Fully Immunized Children)</span>
+                        <span>FIC Done</span>
                     </span>
-                    <div id="nip-pop-view-fic-completed" class="font-money text-2xl sm:text-3xl font-black text-white mt-1">0</div>
-                    <span class="text-[11px] text-white/80">Completed All Required Doses</span>
+                    <span id="nip-pop-view-fic-completed-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
                 </div>
-                <span id="nip-pop-view-fic-completed-pct" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/20 text-white font-money text-xs font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
+                <div class="relative z-10 mt-2">
+                    <div id="nip-pop-view-fic-completed" class="font-money text-2xl sm:text-3xl font-black text-white leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Completed doses</span>
+                </div>
             </div>
-        </div>
 
-        <!-- Stacked Banner 2: Not Completed FIC -->
-        <div id="nip-pop-view-fic-pending-card" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#c00030] to-rose-900 text-white p-4 sm:p-5 shadow-sm">
-            <svg class="absolute right-3 bottom-1 w-20 h-20 text-white/15 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <div class="relative z-10 flex items-center justify-between gap-3">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <!-- Not Completed FIC -->
+            <div id="nip-pop-view-fic-pending-card" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#c00030] to-rose-900 text-white p-3.5 sm:p-4 shadow-sm flex flex-col justify-between">
+                <svg class="absolute right-2 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/15 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div class="relative z-10 flex items-start justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-white/90 leading-tight min-w-0">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.66 18.5h16.68a1 1 0 00.87-1.5l-7.5-13a1 1 0 00-1.74 0z"/>
                         </svg>
-                        <span>Not Completed FIC</span>
+                        <span>Not FIC</span>
                     </span>
-                    <div id="nip-pop-view-fic-pending" class="font-money text-2xl sm:text-3xl font-black text-white mt-1">0</div>
-                    <span class="text-[11px] text-white/80">Pending / Incomplete Immunization</span>
+                    <span id="nip-pop-view-fic-pending-pct" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md bg-white/20 text-white font-money text-[11px] font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
                 </div>
-                <span id="nip-pop-view-fic-pending-pct" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/20 text-white font-money text-xs font-extrabold backdrop-blur-xs shrink-0">0.0%</span>
+                <div class="relative z-10 mt-2">
+                    <div id="nip-pop-view-fic-pending" class="font-money text-2xl sm:text-3xl font-black text-white leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Pending / incomplete</span>
+                </div>
             </div>
         </div>
 
-        <!-- 2x2 Filled Color Grid: Male, Female, All Ages / Under 1 Pop, Annual Target -->
-        <div id="nip-pop-view-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- 2x2 Population Grid: Male, Female, All Ages / Under 1 Pop, Annual Target -->
+        <div id="nip-pop-view-grid" class="grid grid-cols-2 gap-2.5 sm:gap-3">
             <!-- Male Card -->
-            <div id="nip-pop-view-male-card" class="relative overflow-hidden rounded-xl bg-[#0284c7] text-white p-5 shadow-xs">
-                <svg class="absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <div id="nip-pop-view-male-card" class="relative overflow-hidden rounded-xl bg-[#0369a1] text-white p-3.5 sm:p-4 shadow-xs">
+                <svg class="absolute right-1.5 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                     <path d="M19 5l-5.4 5.4" />
                     <path d="M19 5h-5" />
                     <path d="M19 5v5" />
                 </svg>
                 <div class="relative z-10">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/90">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M19 5l-5.4 5.4" /><path d="M19 5h-5" /><path d="M19 5v5" />
                         </svg>
                         <span>Male</span>
                     </span>
-                    <div id="nip-pop-view-male" class="font-money text-3xl font-black text-white mt-1.5">0</div>
-                    <span class="text-xs text-white/80">Male Population</span>
+                    <div id="nip-pop-view-male" class="font-money text-2xl sm:text-3xl font-black text-white mt-1.5 leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Male Population</span>
                 </div>
             </div>
 
             <!-- Female Card -->
-            <div id="nip-pop-view-female-card" class="relative overflow-hidden rounded-xl bg-[#db2777] text-white p-5 shadow-xs">
-                <svg class="absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <div id="nip-pop-view-female-card" class="relative overflow-hidden rounded-xl bg-[#be185d] text-white p-3.5 sm:p-4 shadow-xs">
+                <svg class="absolute right-1.5 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                     <path d="M12 14v7" />
                     <path d="M9 18h6" />
                 </svg>
                 <div class="relative z-10">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/90">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M12 14v7" /><path d="M9 18h6" />
                         </svg>
                         <span>Female</span>
                     </span>
-                    <div id="nip-pop-view-female" class="font-money text-3xl font-black text-white mt-1.5">0</div>
-                    <span class="text-xs text-white/80">Female Population</span>
+                    <div id="nip-pop-view-female" class="font-money text-2xl sm:text-3xl font-black text-white mt-1.5 leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Female Population</span>
                 </div>
             </div>
 
             <!-- All Ages / Under 1 Pop Card -->
-            <div id="nip-pop-view-total-card" class="relative overflow-hidden rounded-xl bg-green-900 text-white p-5 shadow-xs">
-                <svg class="absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <div id="nip-pop-view-total-card" class="relative overflow-hidden rounded-xl bg-green-900 text-white p-3.5 sm:p-4 shadow-xs">
+                <svg class="absolute right-1.5 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/20 pointer-events-none transform -rotate-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
                 </svg>
                 <div class="relative z-10">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/90">
-                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Z" clip-rule="evenodd"/>
                         </svg>
                         <span id="nip-pop-view-total-label">All Ages Pop</span>
                     </span>
-                    <div id="nip-pop-view-total" class="font-money text-3xl font-black text-white mt-1.5">0</div>
-                    <span class="text-xs text-white/80">Total Eligible Cohort</span>
+                    <div id="nip-pop-view-total" class="font-money text-2xl sm:text-3xl font-black text-white mt-1.5 leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Eligible Cohort</span>
                 </div>
             </div>
 
             <!-- Annual Target Card -->
-            <div id="nip-pop-view-annual-card" class="relative overflow-hidden rounded-xl bg-[#e66a00] text-white p-5 shadow-xs">
-                <svg class="absolute right-2 bottom-1.5 w-20 h-20 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <div id="nip-pop-view-annual-card" class="relative overflow-hidden rounded-xl bg-[#c2410c] text-white p-3.5 sm:p-4 shadow-xs">
+                <svg class="absolute right-1.5 bottom-1 w-14 h-14 sm:w-16 sm:h-16 text-white/20 pointer-events-none transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
                 </svg>
                 <div class="relative z-10">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/90">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
                         </svg>
                         <span>Annual Target</span>
                     </span>
-                    <div id="nip-pop-view-annual" class="font-money text-3xl font-black text-white mt-1.5">0</div>
-                    <span class="text-xs text-white/80">Annual Immunization Target</span>
+                    <div id="nip-pop-view-annual" class="font-money text-2xl sm:text-3xl font-black text-white mt-1.5 leading-none">0</div>
+                    <span class="block text-[11px] text-white/85 mt-1 leading-tight">Yearly Target</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="nip-pop-view-footer" class="pt-4 mt-4 border-t border-slate-200 grid grid-cols-2 gap-3">
+    <!-- Pinned Footer -->
+    <div id="nip-pop-view-footer" class="shrink-0 px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 grid grid-cols-2 gap-2.5">
         <button type="button"
                 id="nip-pop-view-edit-btn"
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
             </svg>
             <span>Edit Entry</span>
@@ -825,87 +835,95 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <button type="button"
                 id="nip-pop-view-close-btn"
                 data-cho-drawer-hide="drawer-nip-pop-view"
-                class="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-600 hover:text-white hover:border-rose-600 rounded-xl transition-colors cursor-pointer">
+                class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-600 hover:text-white hover:border-rose-600 rounded-xl transition-colors cursor-pointer">
             Close
         </button>
     </div>
 </div>
 
 <!-- =============================================================================
-     FLOWBITE RIGHT DRAWER 1: ADD BARANGAY POPULATION ENTRY
+     RESPONSIVE DRAWER / BOTTOM SHEET: ADD BARANGAY POPULATION ENTRY
      ============================================================================= -->
 <div id="drawer-nip-pop-add"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     data-drawer-open="false"
+     class="cho-responsive-sheet fixed top-0 right-0 z-50 h-dvh w-full sm:w-[520px] md:w-[560px] max-w-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 sm:rounded-l-2xl shadow-2xl translate-x-full flex flex-col overflow-hidden"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-add-label"
      aria-hidden="true">
 
-    <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-pop-add-label" class="inline-flex flex-wrap items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-                <svg class="w-5 h-5 text-cho-blue-900 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Pinned Header -->
+    <div class="shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-5 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+            <h5 id="drawer-nip-pop-add-label" class="min-w-0 inline-flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                <svg class="w-5 h-5 text-cho-blue-900 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
-                <span data-i18n="buttons.addBarangay">Add Barangay Entry</span>
-                <span id="nip-pop-add-scope-badge" class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white">ALL AGES</span>
+                <span class="truncate" data-i18n="buttons.addBarangay">Add Barangay Entry</span>
+                <span id="nip-pop-add-scope-badge" class="inline-flex items-center px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white whitespace-nowrap shrink-0">ALL AGES</span>
             </h5>
             <button type="button"
                     data-cho-drawer-hide="drawer-nip-pop-add"
                     aria-controls="drawer-nip-pop-add"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
-                <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                    class="cho-pressable shrink-0 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-sm w-10 h-10 inline-flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
                 <span class="sr-only">Close drawer</span>
             </button>
         </div>
+    </div>
 
-        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-            <p class="text-xs text-slate-600 leading-relaxed">
-                <span data-i18n="nip.popDrawer.addGuidePrefix">Add a barangay census entry or attach a</span> <code class="px-1 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-mono">.csv</code> <span data-i18n="nip.popDrawer.addGuideSuffix">file to auto-fill.</span>
-            </p>
-            <div class="shrink-0">
-                <input type="file" id="nip-pop-add-csv-input" accept=".csv,text/csv" class="hidden" />
-                <button type="button"
-                        id="nip-pop-add-csv-btn"
-                        data-tooltip-target="nip-pop-add-csv-tooltip"
-                        data-tooltip-placement="left"
-                        aria-label="Attach CSV file"
-                        class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-slate-300 text-cho-blue-900 hover:bg-cho-blue-900 hover:text-white hover:border-cho-blue-900 shadow-xs transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
-                    </svg>
-                </button>
-                <div id="nip-pop-add-csv-tooltip" role="tooltip" class="absolute z-50 invisible inline-block px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
-                    Attach a CSV file to auto-fill form
-                    <div class="tooltip-arrow" data-popper-arrow></div>
+    <form id="nip-pop-add-form" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <!-- Scrollable Fields -->
+        <div data-drawer-scroll class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5">
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <span data-i18n="nip.popDrawer.addGuidePrefix">Add a barangay census entry or attach a</span> <code class="px-1 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-700 dark:text-slate-200 font-mono">.csv</code> <span data-i18n="nip.popDrawer.addGuideSuffix">file to auto-fill.</span>
+                </p>
+                <div class="shrink-0">
+                    <input type="file" id="nip-pop-add-csv-input" accept=".csv,text/csv" class="hidden" />
+                    <button type="button"
+                            id="nip-pop-add-csv-btn"
+                            data-tooltip-target="nip-pop-add-csv-tooltip"
+                            data-tooltip-placement="left"
+                            aria-label="Attach CSV file"
+                            class="cho-pressable inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-cho-blue-900 dark:text-blue-400 hover:bg-cho-blue-900 hover:text-white hover:border-cho-blue-900 shadow-xs transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </button>
+                    <div id="nip-pop-add-csv-tooltip" role="tooltip" class="hidden sm:inline-block absolute z-50 invisible px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-lg opacity-0 tooltip whitespace-nowrap">
+                        Attach a CSV file to auto-fill form
+                        <div class="tooltip-arrow" data-popper-arrow></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <form id="nip-pop-add-form" class="space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 items-end">
                 <div>
-                    <label for="nip-pop-add-psgc10" class="block mb-1.5 text-sm font-semibold text-slate-700">PSGC10 Code</label>
+                    <div class="flex items-center min-h-[24px] mb-1.5">
+                        <label for="nip-pop-add-psgc10" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">PSGC10 Code</label>
+                    </div>
                     <input type="text" id="nip-pop-add-psgc10" placeholder="e.g. 1903617144" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div class="relative">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label for="nip-pop-add-year-btn" class="block text-sm font-semibold text-slate-700">Census Year</label>
+                    <div class="flex items-center justify-between gap-2 min-h-[24px] mb-1.5">
+                        <label for="nip-pop-add-year-btn" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">Census Year</label>
                         <button type="button" id="nip-pop-add-year-trigger-btn"
                                 data-tooltip-target="nip-pop-add-year-tooltip"
                                 data-tooltip-placement="top"
                                 aria-label="Add New Census Year"
-                                class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-600 hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-300/60 text-white shadow-2xs transition-colors cursor-pointer shrink-0">
+                                class="cho-pressable inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-600 hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-300/60 text-white shadow-2xs transition-colors cursor-pointer shrink-0">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
                             </svg>
                         </button>
                         <div id="nip-pop-add-year-tooltip"
                              role="tooltip"
-                             class="absolute z-50 invisible inline-block px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">
+                             class="hidden sm:inline-block absolute z-50 invisible px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">
                             Add New Census Year
                             <div class="tooltip-arrow" data-popper-arrow></div>
                         </div>
@@ -914,161 +932,175 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     <button type="button" id="nip-pop-add-year-btn"
                             aria-haspopup="listbox"
                             aria-expanded="false"
-                            class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-colors">
-                        <span id="nip-pop-add-year-display" class="truncate text-slate-400">Select census year...</span>
-                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full px-3 flex items-center justify-between gap-2 cursor-pointer transition-colors">
+                        <span id="nip-pop-add-year-display" class="truncate text-slate-400 dark:text-slate-500">Select year...</span>
+                        <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                     <div id="nip-pop-add-year-dropdown"
-                         class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100">
+                         class="hidden absolute left-0 right-0 mt-1 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700">
                     </div>
                     <div id="nip-pop-add-year-custom-wrap" class="hidden mt-2 flex items-center gap-1.5">
                         <input type="number" id="nip-pop-add-year-custom-input" min="2000" max="2100" step="1"
                                placeholder="e.g. <?= e((string) ((int) $currentYear + 1)) ?>"
-                               class="bg-white border border-emerald-300 text-slate-900 text-xs sm:text-sm rounded-lg focus:ring-emerald-600 focus:border-emerald-600 block w-full px-3 py-1.5" />
+                               class="bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-emerald-600 focus:border-emerald-600 block w-full px-3 py-1.5" />
                         <button type="button" id="nip-pop-add-year-custom-save"
                                 class="px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors cursor-pointer shrink-0">
                             Add
                         </button>
                         <button type="button" id="nip-pop-add-year-custom-cancel"
-                                class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer shrink-0">
+                                class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors cursor-pointer shrink-0">
                             Cancel
                         </button>
                     </div>
                 </div>
             </div>
-            <!-- Searchable Marawi City Barangay with Flowbite Dropdown -->
+
+            <!-- Searchable Marawi City Barangay with Dropdown -->
             <div class="relative">
-                <label for="nip-pop-add-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality (Marawi City)</label>
+                <label for="nip-pop-add-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </div>
                     <input type="text"
                            id="nip-pop-add-barangay"
                            autocomplete="off"
-                           placeholder="Search 96 Marawi City barangays..."
+                           placeholder="Search Marawi barangays..."
                            required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                           class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-9" />
                     <button type="button"
                             id="nip-pop-add-brgy-toggle"
                             aria-label="Toggle barangay list"
-                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
                 <div id="nip-pop-add-brgy-dropdown"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700">
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <div>
-                    <label id="nip-pop-add-total-pop-label" for="nip-pop-add-total-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">Male</label>
+                    <label id="nip-pop-add-total-pop-label" for="nip-pop-add-total-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Male</label>
                     <input type="number" min="0" id="nip-pop-add-total-pop" placeholder="e.g. 625" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-household-pop-label" for="nip-pop-add-household-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">Female</label>
+                    <label id="nip-pop-add-household-pop-label" for="nip-pop-add-household-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Female</label>
                     <input type="number" min="0" id="nip-pop-add-household-pop" placeholder="e.g. 672" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
             </div>
+
             <input type="hidden" id="nip-pop-add-households" value="0" />
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                    <label id="nip-pop-add-nip-pop-label" for="nip-pop-add-nip-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">All Ages - Total Pop (Optional)</label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 items-end">
+                <div class="col-span-2 sm:col-span-1">
+                    <label id="nip-pop-add-nip-pop-label" for="nip-pop-add-nip-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">All Ages - Total Pop (Optional)</label>
                     <input type="number" min="0" id="nip-pop-add-nip-pop" value="0"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-q-target-label" for="nip-pop-add-q-target" class="block mb-1.5 text-sm font-semibold text-slate-700">Q Target (Optional)</label>
+                    <label id="nip-pop-add-q-target-label" for="nip-pop-add-q-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Q Target (Optional)</label>
                     <input type="number" min="0" step="1" id="nip-pop-add-q-target" value="0" placeholder="e.g. 2"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-annual-target-label" for="nip-pop-add-annual-target" class="block mb-1.5 text-sm font-semibold text-slate-700">Annual Target (Optional)</label>
+                    <label id="nip-pop-add-annual-target-label" for="nip-pop-add-annual-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Annual Target (Optional)</label>
                     <input type="number" min="0" step="any" id="nip-pop-add-annual-target" value="0" placeholder="e.g. 9"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
             </div>
 
             <div id="nip-pop-add-feedback" class="hidden"></div>
+        </div>
 
+        <!-- Pinned Footer -->
+        <div class="shrink-0 px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 grid grid-cols-2 gap-2.5">
+            <button type="button"
+                    data-cho-drawer-hide="drawer-nip-pop-add"
+                    class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+                Cancel
+            </button>
             <button type="submit"
                     id="nip-btn-submit-pop-add"
                     disabled
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-[background-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-add-spinner" role="status" class="hidden text-center">
-                    <svg aria-hidden="true" class="inline w-5 h-5 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg aria-hidden="true" class="inline w-4 h-4 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
                         <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
                     </svg>
                     <span class="sr-only">Loading...</span>
                 </div>
-                <span id="nip-btn-submit-pop-add-text">Save New Entry to Excel</span>
+                <span id="nip-btn-submit-pop-add-text" class="truncate">Save Entry</span>
             </button>
-        </form>
-    </div>
-
-    <div class="border-t border-slate-200 pt-3 text-[11px] text-slate-400 text-center">
-        City Health Office Marawi &bull; NIP Excel Mutator
-    </div>
+        </div>
+    </form>
 </div>
 
 <!-- =============================================================================
-     FLOWBITE RIGHT DRAWER 2: EDIT BARANGAY POPULATION ENTRY (CLONE OF ADD DRAWER)
+     RESPONSIVE DRAWER / BOTTOM SHEET: EDIT BARANGAY POPULATION ENTRY
      ============================================================================= -->
 <div id="drawer-nip-pop-edit"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     data-drawer-open="false"
+     class="cho-responsive-sheet fixed top-0 right-0 z-50 h-dvh w-full sm:w-[520px] md:w-[560px] max-w-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 sm:rounded-l-2xl shadow-2xl translate-x-full flex flex-col overflow-hidden"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-edit-label"
      aria-hidden="true">
 
-    <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-pop-edit-label" class="inline-flex flex-wrap items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-                <svg class="w-5 h-5 text-cho-blue-900 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Pinned Header -->
+    <div class="shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-5 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+            <h5 id="drawer-nip-pop-edit-label" class="min-w-0 inline-flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                <svg class="w-5 h-5 text-cho-blue-900 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                 </svg>
-                <span>Edit Barangay Entry</span>
-                <span id="nip-pop-edit-scope-badge" class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white">ALL AGES</span>
+                <span class="truncate">Edit Barangay Entry</span>
+                <span id="nip-pop-edit-scope-badge" class="inline-flex items-center px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-emerald-600 text-white whitespace-nowrap shrink-0">ALL AGES</span>
             </h5>
             <button type="button"
                     data-cho-drawer-hide="drawer-nip-pop-edit"
                     aria-controls="drawer-nip-pop-edit"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
-                <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                    class="cho-pressable shrink-0 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-sm w-10 h-10 inline-flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
                 <span class="sr-only">Close drawer</span>
             </button>
         </div>
+    </div>
 
-        <p class="text-xs text-slate-500 leading-relaxed">
-            Modifies the exact Excel cells in <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700 font-mono">MARAWI POP 2024</code> (<span id="nip-pop-edit-row-badge" class="font-semibold text-slate-700">Row --</span>) while preserving all workbook formulas.
-        </p>
+    <form id="nip-pop-edit-form" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <input type="hidden" id="nip-pop-edit-excel-row" />
+        <input type="hidden" id="nip-pop-edit-nip-row" />
+        <input type="hidden" id="nip-pop-edit-row-index" />
 
-        <form id="nip-pop-edit-form" class="space-y-3.5">
-            <input type="hidden" id="nip-pop-edit-excel-row" />
-            <input type="hidden" id="nip-pop-edit-nip-row" />
-            <input type="hidden" id="nip-pop-edit-row-index" />
+        <!-- Scrollable Fields -->
+        <div data-drawer-scroll class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-3.5">
+            <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                Modifies the exact Excel cells in <code class="px-1 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-700 dark:text-slate-200 font-mono">MARAWI POP 2024</code> (<span id="nip-pop-edit-row-badge" class="font-semibold text-slate-800 dark:text-slate-100">Row --</span>) while preserving all workbook formulas.
+            </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 items-end">
                 <div>
-                    <label for="nip-pop-edit-psgc10" class="block mb-1.5 text-sm font-semibold text-slate-700">PSGC10 Code</label>
+                    <label for="nip-pop-edit-psgc10" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">PSGC10 Code</label>
                     <input type="text" id="nip-pop-edit-psgc10" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label for="nip-pop-edit-year" class="block mb-1.5 text-sm font-semibold text-slate-700">Census Year</label>
+                    <label for="nip-pop-edit-year" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Census Year</label>
                     <select id="nip-pop-edit-year" required
-                            class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 cursor-pointer">
+                            class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 cursor-pointer">
                         <option value="" disabled>Select census year...</option>
                         <option value="<?= e($currentYear) ?>"><?= e($currentYear) ?> (Current)</option>
                         <option value="<?= e((string) ((int) $currentYear - 1)) ?>"><?= e((string) ((int) $currentYear - 1)) ?></option>
@@ -1077,84 +1109,92 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
             </div>
             <div>
-                <label for="nip-pop-edit-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality</label>
+                <label for="nip-pop-edit-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality</label>
                 <input type="text" id="nip-pop-edit-barangay" required
-                       class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                       class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <div>
-                    <label id="nip-pop-edit-total-pop-label" for="nip-pop-edit-total-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">Male</label>
+                    <label id="nip-pop-edit-total-pop-label" for="nip-pop-edit-total-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Male</label>
                     <input type="number" min="0" id="nip-pop-edit-total-pop" placeholder="e.g. 625" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-edit-household-pop-label" for="nip-pop-edit-household-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">Female</label>
+                    <label id="nip-pop-edit-household-pop-label" for="nip-pop-edit-household-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Female</label>
                     <input type="number" min="0" id="nip-pop-edit-household-pop" placeholder="e.g. 672" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
             </div>
             <input type="hidden" id="nip-pop-edit-households" value="0" />
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                    <label id="nip-pop-edit-nip-pop-label" for="nip-pop-edit-nip-pop" class="block mb-1.5 text-sm font-semibold text-slate-700">All Ages - Total Pop</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 items-end">
+                <div class="col-span-2 sm:col-span-1">
+                    <label id="nip-pop-edit-nip-pop-label" for="nip-pop-edit-nip-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">All Ages - Total Pop</label>
                     <input type="number" min="0" id="nip-pop-edit-nip-pop"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-edit-q-target-label" for="nip-pop-edit-q-target" class="block mb-1.5 text-sm font-semibold text-slate-700">Q Target</label>
+                    <label id="nip-pop-edit-q-target-label" for="nip-pop-edit-q-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Q Target</label>
                     <input type="number" min="0" step="1" id="nip-pop-edit-q-target" placeholder="e.g. 2"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-edit-annual-target-label" for="nip-pop-edit-annual-target" class="block mb-1.5 text-sm font-semibold text-slate-700">Annual Target</label>
+                    <label id="nip-pop-edit-annual-target-label" for="nip-pop-edit-annual-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Annual Target</label>
                     <input type="number" min="0" step="any" id="nip-pop-edit-annual-target" placeholder="e.g. 15"
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
             </div>
 
             <div id="nip-pop-edit-feedback" class="hidden"></div>
+        </div>
 
+        <!-- Pinned Footer -->
+        <div class="shrink-0 px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 grid grid-cols-2 gap-2.5">
+            <button type="button"
+                    data-cho-drawer-hide="drawer-nip-pop-edit"
+                    class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+                Cancel
+            </button>
             <button type="submit"
                     id="nip-btn-submit-pop-edit"
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="cho-pressable min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-xl shadow-xs transition-[background-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-edit-spinner" role="status" class="hidden text-center">
-                    <svg aria-hidden="true" class="inline w-5 h-5 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg aria-hidden="true" class="inline w-4 h-4 text-cho-blue-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
                         <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
                     </svg>
                     <span class="sr-only">Loading...</span>
                 </div>
-                <span id="nip-btn-submit-pop-edit-text">Update Excel Cells</span>
+                <span id="nip-btn-submit-pop-edit-text" class="truncate">Save Changes</span>
             </button>
-        </form>
-    </div>
-
-    <div class="border-t border-slate-200 pt-3 text-[11px] text-slate-400 text-center">
-        City Health Office Marawi &bull; NIP Excel Mutator
-    </div>
+        </div>
+    </form>
 </div>
 
 <!-- =============================================================================
-     FLOWBITE CONFIRMATION MODAL: DELETE BARANGAY POPULATION DATA
+     CONFIRMATION MODAL: ARCHIVE BARANGAY POPULATION DATA
      ============================================================================= -->
 <div id="modal-nip-pop-delete"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="nip-pop-delete-modal-title"
+     data-modal-open="false"
      tabindex="-1"
      aria-hidden="true"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
-    <div class="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-            <div class="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-600">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+     class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs cho-modal-backdrop">
+    <div class="cho-modal-panel relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <div class="inline-flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
                     </svg>
                 </span>
-                <span>Delete Barangay Data</span>
+                <span id="nip-pop-delete-modal-title">Archive Barangay Data</span>
             </div>
             <button type="button"
                     id="nip-pop-delete-close-btn"
                     aria-label="Close modal"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                    class="cho-pressable text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-sm w-9 h-9 inline-flex items-center justify-center transition-colors cursor-pointer">
                 <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
@@ -1162,11 +1202,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <div class="p-5 space-y-3">
-            <p class="text-sm text-slate-700 leading-relaxed">
-                Are you sure you want to delete <strong id="nip-pop-delete-barangay-name" class="text-slate-900">--</strong> (<span id="nip-pop-delete-row-badge" class="font-mono text-xs text-slate-600">Row --</span>)?
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                Are you sure you want to archive <strong id="nip-pop-delete-barangay-name" class="text-slate-900 dark:text-white">--</strong> (<span id="nip-pop-delete-row-badge" class="font-mono text-xs text-slate-600 dark:text-slate-400">Row --</span>)?
             </p>
-            <p class="text-xs text-slate-500 leading-relaxed">
-                Only raw data cells in <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700 font-mono">MARAWI POP 2024</code> will be cleared. Any detected Excel formulas will remain intact, and you can add a new entry into this slot anytime.
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                This removes the entry from the active registry table while preserving any detected Excel formulas. You can add a new entry into this slot anytime.
             </p>
 
             <input type="hidden" id="nip-pop-delete-row-index" />
@@ -1176,22 +1216,22 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <div id="nip-pop-delete-feedback" class="hidden"></div>
         </div>
 
-        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2.5">
             <button type="button"
                     id="nip-pop-delete-cancel-btn"
-                    class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+                    class="cho-pressable min-h-[42px] inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
                 Cancel
             </button>
             <button type="button"
                     id="nip-btn-submit-pop-delete"
-                    class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 focus:ring-4 focus:ring-rose-300/40 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="cho-pressable min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-white bg-amber-700 hover:bg-amber-800 focus:ring-4 focus:ring-amber-300/40 rounded-xl shadow-xs transition-[background-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                 <div id="nip-btn-submit-pop-delete-spinner" role="status" class="hidden text-center">
-                    <svg aria-hidden="true" class="inline w-4 h-4 text-rose-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg aria-hidden="true" class="inline w-4 h-4 text-amber-200/40 animate-spin fill-white" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
                         <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
                     </svg>
                 </div>
-                <span id="nip-btn-submit-pop-delete-text">Delete Data</span>
+                <span id="nip-btn-submit-pop-delete-text">Archive Data</span>
             </button>
         </div>
     </div>
