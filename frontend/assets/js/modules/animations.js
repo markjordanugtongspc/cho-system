@@ -11,6 +11,9 @@
 
 import { Storage } from './storage.js';
 
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
 // START - ButtonAnimator: Handles dynamic state transitions, progress spinners, and morphing for action buttons
 class ButtonAnimator {
   /**
@@ -25,7 +28,7 @@ class ButtonAnimator {
     if (!btn) return;
 
     const {
-      duration = 600,
+      duration = 240,
       glow = true
     } = options;
 
@@ -41,18 +44,18 @@ class ButtonAnimator {
       'bg-emerald-600',
       'hover:bg-emerald-700',
       'text-white',
-      'transition-all',
-      'duration-500',
-      'scale-[1.01]'
+      'transition-[background-color,box-shadow,transform]',
+      'duration-200',
+      'ease-[var(--cho-ease-out)]'
     );
 
     if (glow) {
       btn.classList.add('shadow-lg', 'shadow-emerald-500/30', 'ring-4', 'ring-emerald-300/40');
     }
 
-    // Render centered verified check icon ONLY with smooth scale-in checkmark (no extra text)
+    // Render centered verified check icon ONLY (no extra text)
     btn.innerHTML = `
-      <span class="inline-flex items-center justify-center transform transition-all duration-300 ease-out scale-100">
+      <span class="inline-flex items-center justify-center">
         <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0 shadow-inner">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -61,6 +64,7 @@ class ButtonAnimator {
       </span>
     `;
 
+    if (prefersReducedMotion() || duration <= 0) return Promise.resolve();
     return new Promise((resolve) => setTimeout(resolve, duration));
   }
 
@@ -88,8 +92,7 @@ class ButtonAnimator {
   }
 
   /**
-   * Binds subtle hover + click emphasis (slight scale-up + bolder text) on target buttons,
-   * reverting cleanly back to static state when not hovered.
+   * Applies tactile press feedback and pointer-gated hover lift without mutating font-weight.
    * @param {string} selector
    */
   bindHoverEmphasis(selector = '[data-cho-drawer-target="drawer-nip-load"]:not(#cho-nip-action-load-card)') {
@@ -97,42 +100,7 @@ class ButtonAnimator {
     targets.forEach((btn) => {
       if (btn.dataset.choHoverEmphasisBound === '1') return;
       btn.dataset.choHoverEmphasisBound = '1';
-
-      btn.classList.add('transition-all', 'duration-200', 'ease-out');
-      const textEls = btn.querySelectorAll('h3, span, p');
-
-      const applyEmphasis = (scaleClass = 'scale-[1.02]') => {
-        btn.classList.remove('scale-[1.02]', 'scale-[1.04]');
-        btn.classList.add(scaleClass, 'shadow-md', 'font-extrabold');
-        textEls.forEach((el) => {
-          if (el.dataset.choOrigWeight === undefined) {
-            const orig = ['font-normal', 'font-medium', 'font-semibold', 'font-bold'].find((c) => el.classList.contains(c)) || '';
-            el.dataset.choOrigWeight = orig;
-          }
-          if (el.dataset.choOrigWeight) {
-            el.classList.remove(el.dataset.choOrigWeight);
-          }
-          el.classList.add('font-extrabold');
-        });
-      };
-
-      const clearEmphasis = () => {
-        btn.classList.remove('scale-[1.02]', 'scale-[1.04]', 'shadow-md', 'font-extrabold');
-        textEls.forEach((el) => {
-          el.classList.remove('font-extrabold');
-          if (el.dataset.choOrigWeight) {
-            el.classList.add(el.dataset.choOrigWeight);
-          }
-        });
-      };
-
-      btn.addEventListener('mouseenter', () => applyEmphasis('scale-[1.02]'));
-      btn.addEventListener('mousedown', () => applyEmphasis('scale-[1.04]'));
-      btn.addEventListener('mouseup', () => {
-        if (btn.matches(':hover')) applyEmphasis('scale-[1.02]');
-      });
-      btn.addEventListener('mouseleave', clearEmphasis);
-      btn.addEventListener('blur', clearEmphasis);
+      btn.classList.add('cho-pressable', 'cho-hover-lift');
     });
   }
 }
@@ -145,10 +113,11 @@ class IconMorpher {
    * @param {HTMLElement|string} element
    * @param {number} durationMs
    */
-  rotate(element, durationMs = 400) {
+  rotate(element, durationMs = 260) {
+    if (prefersReducedMotion()) return;
     const el = typeof element === 'string' ? document.querySelector(element) : element;
     if (!el) return;
-    el.style.transition = `transform ${durationMs}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+    el.style.transition = `transform ${durationMs}ms ${EASE_OUT}`;
     el.style.transform = 'rotate(360deg)';
     setTimeout(() => {
       el.style.transform = '';
@@ -160,10 +129,11 @@ class IconMorpher {
    * @param {HTMLElement|string} element
    */
   pulse(element) {
+    if (prefersReducedMotion()) return;
     const el = typeof element === 'string' ? document.querySelector(element) : element;
     if (!el) return;
     el.classList.add('animate-pulse');
-    setTimeout(() => el.classList.remove('animate-pulse'), 1500);
+    setTimeout(() => el.classList.remove('animate-pulse'), 1200);
   }
 }
 // END - IconMorpher
@@ -176,12 +146,18 @@ class ElementTransition {
    * @param {number} durationMs
    * @returns {Promise<void>}
    */
-  fadeOut(element, durationMs = 300) {
+  fadeOut(element, durationMs = 150) {
     const el = typeof element === 'string' ? document.querySelector(element) : element;
     if (!el) return Promise.resolve();
 
+    if (prefersReducedMotion()) {
+      el.style.opacity = '0';
+      el.classList.add('hidden');
+      return Promise.resolve();
+    }
+
     return new Promise((resolve) => {
-      el.style.transition = `opacity ${durationMs}ms ease-out`;
+      el.style.transition = `opacity ${durationMs}ms ${EASE_OUT}`;
       el.style.opacity = '0';
       setTimeout(() => {
         el.classList.add('hidden');
@@ -196,13 +172,18 @@ class ElementTransition {
    * @param {number} durationMs
    * @returns {Promise<void>}
    */
-  fadeIn(element, durationMs = 300) {
+  fadeIn(element, durationMs = 200) {
     const el = typeof element === 'string' ? document.querySelector(element) : element;
     if (!el) return Promise.resolve();
 
     el.classList.remove('hidden');
+    if (prefersReducedMotion()) {
+      el.style.opacity = '1';
+      return Promise.resolve();
+    }
+
     el.style.opacity = '0';
-    el.style.transition = `opacity ${durationMs}ms ease-in`;
+    el.style.transition = `opacity ${durationMs}ms ${EASE_OUT}`;
 
     return new Promise((resolve) => {
       requestAnimationFrame(() => {
@@ -227,7 +208,7 @@ class MoneyCounterRunner {
     if (!el) return;
 
     const {
-      duration = 750,
+      duration = 420,
       decimals = 0,
       prefix = '',
       suffix = '',
@@ -239,30 +220,37 @@ class MoneyCounterRunner {
 
     if (el._choRollRaf) {
       cancelAnimationFrame(el._choRollRaf);
+      el._choRollRaf = null;
     }
 
     el.classList.add('font-money');
+
+    const formatNum = (num) => (
+      decimals > 0
+        ? num.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : Math.round(num).toLocaleString()
+    );
+
+    if (prefersReducedMotion()) {
+      el.textContent = `${prefix}${formatNum(finalNum)}${suffix}`;
+      return;
+    }
+
+    const cappedDuration = Math.min(Math.max(duration, 120), 420);
     const startTime = performance.now();
 
     const step = (now) => {
       const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const progress = Math.min(elapsed / cappedDuration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
       const current = initialNum + (finalNum - initialNum) * eased;
 
-      const formatted = decimals > 0
-        ? current.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-        : Math.round(current).toLocaleString();
-
-      el.textContent = `${prefix}${formatted}${suffix}`;
+      el.textContent = `${prefix}${formatNum(current)}${suffix}`;
 
       if (progress < 1) {
         el._choRollRaf = requestAnimationFrame(step);
       } else {
-        const finalFormatted = decimals > 0
-          ? finalNum.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-          : Math.round(finalNum).toLocaleString();
-        el.textContent = `${prefix}${finalFormatted}${suffix}`;
+        el.textContent = `${prefix}${formatNum(finalNum)}${suffix}`;
         el._choRollRaf = null;
       }
     };
@@ -277,8 +265,12 @@ class BannerAnimator {
   // START - fadeIn: Smoothly reveals a banner with opacity + slight upward slide
   fadeIn(el) {
     if (!el) return;
-    el.classList.remove('hidden');
-    el.classList.add('opacity-0', 'translate-y-2', 'transition-all', 'duration-300', 'ease-out');
+    el.classList.remove('hidden', 'pointer-events-none', 'scale-95');
+    if (prefersReducedMotion()) {
+      el.classList.remove('opacity-0', 'translate-y-2');
+      return;
+    }
+    el.classList.add('opacity-0', 'translate-y-2', 'transition-[transform,opacity]', 'duration-[220ms]', 'ease-[var(--cho-ease-out)]');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         el.classList.remove('opacity-0', 'translate-y-2');
@@ -287,16 +279,21 @@ class BannerAnimator {
   }
   // END - fadeIn
 
-  // START - dissolveOut: Smoothly animates banner dismissal before callback
+  // START - dissolveOut: Smoothly animates banner dismissal before callback (faster exit)
   dissolveOut(el, onDone) {
     if (!el) {
       if (typeof onDone === 'function') onDone();
       return;
     }
-    el.classList.add('transition-all', 'duration-250', 'ease-in', 'opacity-0', 'translate-y-2', 'scale-95', 'pointer-events-none');
+    if (prefersReducedMotion()) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    el.classList.remove('duration-[220ms]');
+    el.classList.add('transition-[transform,opacity]', 'duration-[150ms]', 'ease-[var(--cho-ease-out)]', 'opacity-0', 'translate-y-2', 'pointer-events-none');
     window.setTimeout(() => {
       if (typeof onDone === 'function') onDone();
-    }, 260);
+    }, 160);
   }
   // END - dissolveOut
 }
@@ -324,6 +321,11 @@ class PlaceholderTyper {
     if (!input || input.dataset.choTyperBound === '1' || !phrases.length) return;
     input.dataset.choTyperBound = '1';
 
+    if (prefersReducedMotion()) {
+      input.setAttribute('placeholder', phrases[0]);
+      return;
+    }
+
     const typeSpeed = options.typeSpeed ?? 45;
     const deleteSpeed = options.deleteSpeed ?? 25;
     const pauseMs = options.pauseMs ?? 1200;
@@ -331,12 +333,33 @@ class PlaceholderTyper {
     let phraseIdx = 0;
     let charIdx = 0;
     let isDeleting = false;
+    let timerId = null;
+    let isIntersecting = true;
+
+    const clearTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    const canRun = () => (
+      !document.hidden
+      && isIntersecting
+      && input.offsetParent !== null
+      && document.activeElement !== input
+      && input.value.trim().length === 0
+    );
+
+    const schedule = (delay) => {
+      clearTimer();
+      if (!canRun()) return;
+      timerId = window.setTimeout(tick, delay);
+    };
 
     const tick = () => {
-      if (document.activeElement === input || input.value.trim().length > 0) {
-        window.setTimeout(tick, 350);
-        return;
-      }
+      timerId = null;
+      if (!canRun()) return;
 
       const current = phrases[phraseIdx];
       if (!isDeleting) {
@@ -345,55 +368,57 @@ class PlaceholderTyper {
         if (charIdx >= current.length) {
           input.setAttribute('placeholder', current);
           isDeleting = true;
-          window.setTimeout(tick, pauseMs);
+          schedule(pauseMs);
           return;
         }
-        window.setTimeout(tick, typeSpeed);
+        schedule(typeSpeed);
       } else {
         charIdx -= 1;
         input.setAttribute('placeholder', charIdx > 0 ? `${current.slice(0, charIdx)}|` : '');
         if (charIdx <= 0) {
           isDeleting = false;
           phraseIdx = (phraseIdx + 1) % phrases.length;
-          window.setTimeout(tick, 260);
+          schedule(260);
           return;
         }
-        window.setTimeout(tick, deleteSpeed);
+        schedule(deleteSpeed);
       }
     };
 
-    tick();
-  }
+    const syncState = () => {
+      if (canRun()) {
+        if (timerId === null) schedule(350);
+      } else {
+        clearTimer();
+      }
+    };
 
-  // START - runSearchSpinner: Shows a brief loading spinner on the search button before executing callback
-  runSearchSpinner(button, onComplete, duration = 380) {
-    const btn = typeof button === 'string' ? document.querySelector(button) : button;
-    if (!btn) {
-      if (typeof onComplete === 'function') onComplete();
-      return;
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver((entries) => {
+        isIntersecting = Boolean(entries[0]?.isIntersecting);
+        syncState();
+      });
+      io.observe(input);
     }
 
-    if (btn.dataset.choSpinning === '1') return;
-    btn.dataset.choSpinning = '1';
+    const hiddenContainer = input.closest('#cho-nip2-brgy-search-wrap');
+    if (hiddenContainer && typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(syncState);
+      mo.observe(hiddenContainer, { attributes: true, attributeFilter: ['class'] });
+    }
 
-    const originalHtml = btn.innerHTML;
-    btn.disabled = true;
-    btn.classList.add('opacity-90', 'cursor-wait');
-    btn.innerHTML = `
-      <svg class="w-3.5 h-3.5 animate-spin shrink-0 text-white" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-      </svg>
-      <span>Searching...</span>
-    `;
+    document.addEventListener('visibilitychange', syncState);
+    input.addEventListener('focus', syncState);
+    input.addEventListener('blur', syncState);
+    input.addEventListener('input', syncState);
 
-    window.setTimeout(() => {
-      if (typeof onComplete === 'function') onComplete();
-      btn.innerHTML = originalHtml;
-      btn.disabled = false;
-      btn.classList.remove('opacity-90', 'cursor-wait');
-      delete btn.dataset.choSpinning;
-    }, duration);
+    input.setAttribute('placeholder', phrases[0]);
+    syncState();
+  }
+
+  // START - runSearchSpinner: Executes search callback immediately with zero artificial delay
+  runSearchSpinner(_button, onComplete) {
+    if (typeof onComplete === 'function') onComplete();
   }
   // END - runSearchSpinner
 }
@@ -548,7 +573,7 @@ class ChartSlidebarAnimator {
 
     this.updateSeeMoreUI(visible);
 
-    if (!animate) {
+    if (!animate || prefersReducedMotion()) {
       this.slide2.classList.toggle('hidden', !visible);
       this.slide2.classList.toggle('opacity-100', visible);
       this.slide2.classList.toggle('opacity-0', !visible);
@@ -558,51 +583,47 @@ class ChartSlidebarAnimator {
       if (this.slide2Content) this.slide2Content.classList.remove('hidden');
       if (visible) {
         this.container?.dispatchEvent(new CustomEvent('cho:chart-slidebar-change', { detail: { index: 1, visible: true } }));
-        window.dispatchEvent(new Event('resize'));
       }
       return;
+    }
+
+    if (this._moreTimer) {
+      window.clearTimeout(this._moreTimer);
+      this._moreTimer = null;
     }
 
     this.isAnimating = true;
 
     if (visible) {
-      if (this.slide2Skeleton && this.slide2Content) {
-        this.slide2Skeleton.classList.remove('hidden');
-        this.slide2Content.classList.add('hidden');
-      }
+      if (this.slide2Skeleton) this.slide2Skeleton.classList.add('hidden');
+      if (this.slide2Content) this.slide2Content.classList.remove('hidden');
 
-      this.slide2.classList.remove('hidden', 'opacity-100');
-      this.slide2.classList.add('transition-all', 'duration-300', 'ease-out', 'opacity-0', 'translate-y-2', 'scale-[0.99]');
+      this.slide2.classList.remove('hidden', 'opacity-100', 'duration-[160ms]');
+      this.slide2.classList.add('transition-[transform,opacity]', 'duration-[220ms]', 'ease-[var(--cho-ease-out)]', 'opacity-0', 'translate-y-2', 'scale-[0.99]');
       this.slide2.setAttribute('aria-hidden', 'false');
 
-      window.dispatchEvent(new Event('resize'));
-      this.container?.dispatchEvent(new CustomEvent('cho:chart-slidebar-change', { detail: { index: 1, visible: true } }));
-
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          this.slide2.classList.remove('opacity-0', 'translate-y-2', 'scale-[0.99]');
-          this.slide2.classList.add('opacity-100');
-          window.setTimeout(() => {
-            if (this.slide2Skeleton && this.slide2Content) {
-              this.slide2Skeleton.classList.add('hidden');
-              this.slide2Content.classList.remove('hidden');
-            }
-            this.isAnimating = false;
-            window.dispatchEvent(new Event('resize'));
-          }, 260);
-        });
+        this.container?.dispatchEvent(new CustomEvent('cho:chart-slidebar-change', { detail: { index: 1, visible: true } }));
+        this.slide2.classList.remove('opacity-0', 'translate-y-2', 'scale-[0.99]');
+        this.slide2.classList.add('opacity-100');
+        this._moreTimer = window.setTimeout(() => {
+          this.isAnimating = false;
+          this._moreTimer = null;
+        }, 230);
       });
     } else {
-      this.slide2.classList.add('transition-all', 'duration-200', 'ease-in', 'opacity-0', 'translate-y-2', 'scale-[0.99]');
+      this.slide2.classList.remove('duration-[220ms]');
+      this.slide2.classList.add('transition-[transform,opacity]', 'duration-[160ms]', 'ease-[var(--cho-ease-out)]', 'opacity-0', 'translate-y-2', 'scale-[0.99]');
       this.slide2.classList.remove('opacity-100');
       this.slide2.setAttribute('aria-hidden', 'true');
 
-      window.setTimeout(() => {
+      this._moreTimer = window.setTimeout(() => {
         this.slide2.classList.add('hidden');
-        this.slide2.classList.remove('translate-y-2', 'scale-[0.99]', 'duration-200', 'ease-in');
+        this.slide2.classList.remove('translate-y-2', 'scale-[0.99]', 'duration-[160ms]');
         this.isAnimating = false;
+        this._moreTimer = null;
         this.container?.dispatchEvent(new CustomEvent('cho:chart-slidebar-change', { detail: { index: 0, visible: false } }));
-      }, 200);
+      }, 170);
     }
   }
   // END - applyMoreState
