@@ -65,8 +65,7 @@ export class BaseQuarterlyEngine {
   // START - loadFromStorage: Loads quarterly data from Storage.nipQuarterlyCache or seeds empty-start year-scoped structure
   loadFromStorage() {
     let cached = Storage.nipQuarterlyCache?.get?.();
-    const isStaleSeed = cached?.source_file === MOCK_NIP_QUARTERLY_DATA.source_file
-      && cached?.updatedAt !== MOCK_NIP_QUARTERLY_DATA.updatedAt;
+    const isStaleSeed = cached?.source_file !== MOCK_NIP_QUARTERLY_DATA.source_file;
 
     if (!cached || !Array.isArray(cached.barangays) || cached.barangays.length === 0 || isStaleSeed) {
       cached = structuredClone(MOCK_NIP_QUARTERLY_DATA);
@@ -318,10 +317,8 @@ export class BaseQuarterlyEngine {
       const antigens = [];
       for (const ag of NIP_ANTIGENS) {
         const pair = effectiveRec[ag.id];
-        if (!Array.isArray(pair)) continue;
-        const mVal = Number(pair[0] || 0);
-        const fVal = Number(pair[1] || 0);
-        if (mVal === 0 && fVal === 0) continue;
+        const mVal = Array.isArray(pair) ? Number(pair[0] || 0) : 0;
+        const fVal = Array.isArray(pair) ? Number(pair[1] || 0) : 0;
         const tVal = mVal + fVal;
         antigens.push({
           id: ag.id,
@@ -908,7 +905,7 @@ export class QuarterlyReportsTable extends BaseQuarterlyEngine {
       const active = btn.dataset.nipTabBtn === this.activeTab;
       btn.className = active
         ? 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs transition-colors duration-150 cursor-pointer whitespace-nowrap cho-pressable'
-        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cursor-pointer whitespace-nowrap cho-pressable';
+        : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-150 cursor-pointer whitespace-nowrap cho-pressable';
     });
   }
   // END - updateTabButtonsUI
@@ -1498,9 +1495,9 @@ export class NipTallyEncodeDrawer {
                     id="${dropdownId}-opt-${this.tableController.escapeHtml(item.value)}"
                     data-dropdown-val="${this.tableController.escapeHtml(item.value)}"
                     data-dropdown-label="${this.tableController.escapeHtml(item.label)}"
-                    class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between cursor-pointer">
+                    class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between cursor-pointer">
               <span>${this.tableController.escapeHtml(item.label)}</span>
-              <span class="text-xs text-slate-400">${this.tableController.escapeHtml(item.meta || '')}</span>
+              <span class="text-xs text-slate-400 dark:text-slate-400">${this.tableController.escapeHtml(item.meta || '')}</span>
             </button>
           `).join('')
         : `<div id="${dropdownId}-empty" class="px-3.5 py-3 text-sm text-slate-400 text-center">No matching option found</div>`;
@@ -1990,23 +1987,23 @@ export class NipTallyEncodeDrawer {
       const total = Number(male) + Number(female);
       const pct = qTargetExact > 0 ? Math.round((total / qTargetExact) * 100) : 0;
       return `
-        <div id="nip-tally-antigen-row-${ag.id}" class="grid grid-cols-12 items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div id="nip-tally-antigen-label-${ag.id}" class="col-span-4 text-xs font-semibold text-slate-800 truncate" title="${this.tableController.escapeHtml(ag.label)}">
+        <div id="nip-tally-antigen-row-${ag.id}" class="grid grid-cols-12 items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+          <div id="nip-tally-antigen-label-${ag.id}" class="col-span-4 text-xs font-semibold text-slate-800 dark:text-slate-100 truncate" title="${this.tableController.escapeHtml(ag.label)}">
             ${this.tableController.escapeHtml(ag.label)}
           </div>
           <div id="nip-tally-male-wrap-${ag.id}" class="col-span-2">
             <input type="number" min="0" id="nip-tally-input-${ag.id}-m" data-tally-ag="${ag.id}" data-tally-sex="m" value="${male}"
-                   class="w-full px-2 py-1.5 text-xs font-mono text-right bg-white border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600"
+                   class="w-full px-2 py-1.5 text-xs font-mono text-right bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600"
                    aria-label="${this.tableController.escapeHtml(ag.name)} Male" />
           </div>
           <div id="nip-tally-female-wrap-${ag.id}" class="col-span-2">
             <input type="number" min="0" id="nip-tally-input-${ag.id}-f" data-tally-ag="${ag.id}" data-tally-sex="f" value="${female}"
-                   class="w-full px-2 py-1.5 text-xs font-mono text-right bg-white border border-slate-300 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600"
+                   class="w-full px-2 py-1.5 text-xs font-mono text-right bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600"
                    aria-label="${this.tableController.escapeHtml(ag.name)} Female" />
           </div>
           <div id="nip-tally-total-wrap-${ag.id}" class="col-span-2 text-right">
             <span id="nip-tally-total-${ag.id}" data-tally-total="${ag.id}"
-                  class="inline-block px-2 py-1 text-xs font-mono font-bold text-slate-800 bg-slate-100 border border-slate-200 rounded-lg select-none">
+                  class="inline-block px-2 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg select-none">
               ${total.toLocaleString()}
             </span>
           </div>

@@ -643,53 +643,6 @@ class ChartSlidebarAnimator {
 }
 // END - ChartSlidebarAnimator
 
-// START - ReadabilityHoverZoom: Global accessibility bold + zoom hover toggle (enabled by default, ready for Settings)
-class ReadabilityHoverZoom {
-  constructor() {
-    this.storageKey = 'cho_hover_zoom_enabled';
-    this.enabled = true;
-  }
-
-  // START - init: Loads persisted preference (default ON) and applies data-cho-hover-zoom on <html>
-  init() {
-    try {
-      const saved = localStorage.getItem(this.storageKey);
-      this.enabled = saved === null ? true : saved === 'true';
-    } catch {
-      this.enabled = true;
-    }
-    this.apply();
-  }
-  // END - init
-
-  // START - apply: Syncs root data-cho-hover-zoom attribute used by global CSS rules
-  apply() {
-    document.documentElement.dataset.choHoverZoom = this.enabled ? 'on' : 'off';
-  }
-  // END - apply
-
-  // START - setEnabled: Enables or disables global hover bold + zoom and persists preference
-  setEnabled(value) {
-    this.enabled = Boolean(value);
-    try {
-      localStorage.setItem(this.storageKey, String(this.enabled));
-    } catch {}
-    this.apply();
-    window.dispatchEvent(new CustomEvent('cho:hover-zoom-changed', {
-      detail: { enabled: this.enabled }
-    }));
-  }
-  // END - setEnabled
-
-  // START - toggle: Flips global hover bold + zoom state and returns the new boolean value
-  toggle() {
-    this.setEnabled(!this.enabled);
-    return this.enabled;
-  }
-  // END - toggle
-}
-// END - ReadabilityHoverZoom
-
 // START - Animations: Master OOP orchestrator containing subchild functionality
 class Animations {
   constructor() {
@@ -700,14 +653,12 @@ class Animations {
     this.banner = new BannerAnimator();
     this.placeholderTyper = new PlaceholderTyper();
     this.chartSlidebar = new ChartSlidebarAnimator();
-    this.readabilityZoom = new ReadabilityHoverZoom();
   }
 
   init() {
     this.button.bindHoverEmphasis('[data-cho-drawer-target="drawer-nip-load"]:not(#cho-nip-action-load-card)');
     this.placeholderTyper.bind('#cho-nip2-brgy-search');
     this.chartSlidebar.init('#cho-nip-chart-slidebar');
-    this.readabilityZoom.init();
   }
 }
 // END - Animations

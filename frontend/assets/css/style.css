@@ -192,6 +192,105 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   #cho-exports-panel-csv {
     display: none !important;
   }
+
+  #cho-exports-print-sheet,
+  #cho-exports-print-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  #cho-exports-main-container,
+  #cho-exports-preview-stage,
+  #cho-exports-panel-print,
+  #cho-exports-print-sheet,
+  #cho-exports-print-sections,
+  #cho-exports-print-sections .overflow-x-auto {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  #cho-exports-print-sections > div:first-child {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+
+  #cho-exports-print-sections > div:not(:first-child) {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-top: 0.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  #cho-exports-print-sections thead {
+    display: table-header-group;
+  }
+
+  #cho-exports-print-sections table {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 8.5px !important;
+    table-layout: fixed !important;
+  }
+
+  #cho-exports-print-sections th,
+  #cho-exports-print-sections td {
+    padding: 3px 4px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #cho-exports-print-sections th svg {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  #cho-exports-print-sections tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Automatically rotate Newborns (TCL) sheets to Landscape & force 100% fit */
+  @page cho-landscape {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  #cho-exports-print-sections .cho-print-newborns {
+    page: cho-landscape;
+  }
+
+  #cho-exports-print-sections .cho-print-newborns table {
+    font-size: 7.5px !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
+  #cho-exports-print-sections .cho-print-newborns th,
+  #cho-exports-print-sections .cho-print-newborns td {
+    padding: 2.5px 2px !important;
+  }
+
+  #cho-exports-print-sections .cho-print-newborns th span {
+    gap: 2px !important;
+    justify-content: center !important;
+  }
+
+  #cho-exports-print-sections .cho-print-newborns td span {
+    padding: 1px 3px !important;
+    font-size: 6.5px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
 }
 
 /* =====================================================================
@@ -401,12 +500,6 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   .cho-kpi-card:hover [id^="cho-stat-overlay-"] {
     opacity: 0 !important;
   }
-  html[data-cho-hover-zoom="on"] table tbody tr:hover,
-  html[data-cho-hover-zoom="on"] table thead th[scope="col"]:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
 }
 
 /* Guarantee crisp ApexCharts axis label contrast in explicit dark mode */
@@ -469,13 +562,8 @@ html.dark .apexcharts-legend-text {
   .cho-kpi-card:hover > img,
   .cho-kpi-card:hover > svg,
   .cho-hover-lift:hover,
-  .cho-pressable:active,
-  html[data-cho-hover-zoom="on"] table thead th[scope="col"]:hover,
-  html[data-cho-hover-zoom="on"] table tbody tr:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap thead th:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
+  .cho-pressable:active {
+    transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease !important;
     transform: none !important;
   }
 }
@@ -484,68 +572,6 @@ html.dark .apexcharts-legend-text {
   .cho-responsive-sheet[data-drawer-open="true"] {
     transform: translateY(0) !important;
   }
-}
-
-/* CHO Accessibility Readability Hover (GPU-only lift & elevation, zero layout reflow) — controlled by AppAnimations.readabilityZoom (excluded on /exports/) */
-@media (hover: hover) and (pointer: fine) {
-  html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) thead th[scope="col"],
-  html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) tbody tr,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap thead th,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr {
-    transition: transform 160ms var(--cho-ease-out), box-shadow 160ms var(--cho-ease-out), background-color 160ms var(--cho-ease-out);
-  }
-
-  html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) thead th[scope="col"]:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap thead th:hover {
-    position: relative;
-    z-index: 20;
-    transform: scale(1.03);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
-  }
-
-  html[data-cho-hover-zoom="on"] table:not(#cho-exports-main-container table) tbody tr:hover,
-  html[data-cho-hover-zoom="on"] #nip-tally-view-table-wrap tbody tr:hover {
-    position: relative;
-    z-index: 10;
-    transform: scale(1.012);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
-  }
-
-  html[data-cho-hover-zoom="on"] #nip-tally-view-compare-stats > div:hover {
-    position: relative;
-    z-index: 15;
-    transform: scale(1.03);
-    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
-  }
-
-  html[data-cho-hover-zoom="on"] #cho-exports-main-container table thead th:hover,
-  html[data-cho-hover-zoom="on"] #cho-exports-main-container table tbody tr:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  /* Keep carousel wrapper static; apply GPU hover lift to individual antigen slides */
-  html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide {
-    transition: transform 160ms var(--cho-ease-out), box-shadow 160ms var(--cho-ease-out), border-color 160ms var(--cho-ease-out);
-  }
-  html[data-cho-hover-zoom="on"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
-    position: relative;
-    z-index: 20;
-    transform: scale(1.03);
-    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
-  }
-}
-
-html[data-cho-hover-zoom="off"] table thead th[scope="col"]:hover,
-html[data-cho-hover-zoom="off"] table tbody tr:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-stats > div:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-compare-stats > div:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap thead th:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-table-wrap tbody tr:hover,
-html[data-cho-hover-zoom="off"] #nip-tally-view-carousel-track .nip-tally-antigen-slide:hover {
-  transform: none !important;
-  box-shadow: none !important;
 }
 
 /* Hidden scrollbar utility for draggable/wheel-scrollable carousels */

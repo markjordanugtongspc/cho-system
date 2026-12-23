@@ -124,7 +124,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <label for="cho-nip-q-year-filter" data-i18n="nip.quarterly.yearLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Year:</label>
             <select id="cho-nip-q-year-filter"
                     aria-label="Report Year"
-                    class="bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-1.5 cursor-pointer">
+                    class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-1.5 cursor-pointer">
                 <?php
                 $curY = (int) date('Y');
                 for ($y = 2024; $y <= 2028; $y++):
@@ -137,9 +137,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- View Mode Tabs -->
         <div id="cho-nip-q-view-tabs" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto cho-no-scrollbar pb-0.5 sm:pb-0">
             <button type="button" id="cho-nip-q-btn-tab-monthly" data-nip-tab-btn="monthly" data-i18n="nip.quarterly.tabMonthly" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-xs transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">1. Monthly Tally Input</button>
-            <button type="button" id="cho-nip-q-btn-tab-top" data-nip-tab-btn="top" data-i18n="nip.quarterly.tabTop" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">2. Quarterly TOP</button>
-            <button type="button" id="cho-nip-q-btn-tab-annual" data-nip-tab-btn="annual" data-i18n="nip.quarterly.tabAnnual" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">3. Annual (Jan&ndash;Dec)</button>
-            <button type="button" id="cho-nip-q-btn-tab-hl" data-nip-tab-btn="hl" data-i18n="nip.quarterly.tabHl" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">4. High&ndash;Low Ranking</button>
+            <button type="button" id="cho-nip-q-btn-tab-top" data-nip-tab-btn="top" data-i18n="nip.quarterly.tabTop" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">2. Quarterly TOP</button>
+            <button type="button" id="cho-nip-q-btn-tab-annual" data-nip-tab-btn="annual" data-i18n="nip.quarterly.tabAnnual" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">3. Annual (Jan&ndash;Dec)</button>
+            <button type="button" id="cho-nip-q-btn-tab-hl" data-nip-tab-btn="hl" data-i18n="nip.quarterly.tabHl" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">4. High&ndash;Low Ranking</button>
         </div>
     </div>
 
@@ -227,22 +227,22 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- RIGHT DRAWER: VIEW BARANGAY ANTIGEN TALLY DETAILS (#drawer-nip-tally-view) -->
 <div id="drawer-nip-tally-view"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[540px] md:w-[600px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-800 rounded-l-2xl w-full sm:w-[540px] md:w-[600px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-tally-view-label"
      aria-hidden="true">
 
     <div id="nip-tally-view-body" class="space-y-4">
-        <div id="nip-tally-view-header" class="pb-3 border-b border-slate-200 space-y-2.5">
+        <div id="nip-tally-view-header" class="pb-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
             <div class="flex items-center justify-between gap-3">
-                <h5 id="drawer-nip-tally-view-label" class="text-lg sm:text-xl font-black text-slate-900 truncate">
+                <h5 id="drawer-nip-tally-view-label" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white truncate">
                     Barangay Name
                 </h5>
                 <button type="button"
                         id="nip-tally-view-close-btn"
                         data-cho-drawer-hide="drawer-nip-tally-view"
                         aria-controls="drawer-nip-tally-view"
-                        class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                        class="text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer shrink-0">
                     <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                     </svg>
@@ -251,8 +251,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
             <!-- Left / Right Non-Wrapping Metadata Bar -->
             <div id="nip-tally-view-meta-bar" class="flex items-center justify-between gap-2 flex-nowrap text-xs">
-                <div class="inline-flex items-center gap-1.5 font-bold text-slate-700 whitespace-nowrap shrink-0">
-                    <svg class="w-3.5 h-3.5 text-cho-blue-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <div class="inline-flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">
+                    <svg class="w-3.5 h-3.5 text-cho-blue-800 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                     <span id="nip-tally-view-period">JANUARY 2026</span>
@@ -260,7 +260,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <div class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
                     <span id="nip-tally-view-quarter" class="hidden inline-flex items-center px-2 py-0.5 text-[11px] font-extrabold uppercase rounded-full bg-cho-blue-900 text-white whitespace-nowrap">
                     </span>
-                    <span id="nip-tally-view-catchment" class="inline-flex items-center px-2 py-0.5 text-[11px] font-bold uppercase rounded-full bg-sky-100 text-sky-800 whitespace-nowrap">
+                    <span id="nip-tally-view-catchment" class="inline-flex items-center px-2 py-0.5 text-[11px] font-bold uppercase rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300 whitespace-nowrap">
                         CHO A
                     </span>
                 </div>
@@ -270,9 +270,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- Antigen Summary Carousel (Flowbite-style overlapping, draggable & wheel-scrollable, no visible scrollbar) -->
         <div id="nip-tally-view-stats" class="space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="font-bold uppercase tracking-wider text-slate-500">Antigen Breakdown</span>
+                <span class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Antigen Breakdown</span>
                 <div class="inline-flex items-center gap-2">
-                    <span id="nip-tally-view-carousel-meta" class="font-semibold text-slate-500">0 antigens</span>
+                    <span id="nip-tally-view-carousel-meta" class="font-semibold text-slate-500 dark:text-slate-400">0 antigens</span>
                     <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-slate-400">
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-5 5 5 5m8-10l5 5-5 5"/>
@@ -292,7 +292,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <button type="button"
                         id="nip-tally-view-carousel-prev"
                         aria-label="Previous antigen slide"
-                        class="absolute top-1/2 -translate-y-1/2 start-1 z-30 flex items-center justify-center w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 shadow-md border border-slate-200/80 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer disabled:opacity-0 disabled:pointer-events-none">
+                        class="absolute top-1/2 -translate-y-1/2 start-1 z-30 flex items-center justify-center w-8 h-8 rounded-full bg-white/85 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-md border border-slate-200/80 dark:border-slate-700 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer disabled:opacity-0 disabled:pointer-events-none">
                     <svg class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
                     </svg>
@@ -300,7 +300,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <button type="button"
                         id="nip-tally-view-carousel-next"
                         aria-label="Next antigen slide"
-                        class="absolute top-1/2 -translate-y-1/2 end-1 z-30 flex items-center justify-center w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 shadow-md border border-slate-200/80 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer disabled:opacity-0 disabled:pointer-events-none">
+                        class="absolute top-1/2 -translate-y-1/2 end-1 z-30 flex items-center justify-center w-8 h-8 rounded-full bg-white/85 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-md border border-slate-200/80 dark:border-slate-700 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer disabled:opacity-0 disabled:pointer-events-none">
                     <svg class="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
                     </svg>
@@ -315,13 +315,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         id="nip-tally-view-compare-btn"
                         aria-expanded="false"
                         aria-controls="nip-tally-view-compare-panel"
-                        class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 hover:text-indigo-900 hover:underline underline-offset-4 cursor-pointer transition-colors">
+                        class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-200 hover:underline underline-offset-4 cursor-pointer transition-colors">
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0-4-4m4 4-4 4m0 6H4m0 0 4 4m-4-4 4-4"/>
                     </svg>
                     <span id="nip-tally-view-compare-btn-text">Compare with Local Population</span>
                 </button>
-                <span id="nip-tally-view-compare-badge" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 whitespace-nowrap">
+                <span id="nip-tally-view-compare-badge" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 whitespace-nowrap">
                     Local Pop Basis
                 </span>
             </div>
@@ -366,15 +366,15 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </div>
                     </div>
                 </div>
-                <div id="nip-tally-view-compare-summary" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-indigo-900">
+                <div id="nip-tally-view-compare-summary" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/80 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-indigo-900 dark:text-indigo-200">
                         <span>FIC Progress vs Local Population</span>
-                        <span id="nip-tally-cmp-delta" class="font-money font-extrabold text-indigo-950">&mdash;</span>
+                        <span id="nip-tally-cmp-delta" class="font-money font-extrabold text-indigo-950 dark:text-white">&mdash;</span>
                     </div>
-                    <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden border border-indigo-200/80">
+                    <div class="w-full h-2.5 bg-indigo-100 dark:bg-indigo-900/60 rounded-full overflow-hidden border border-indigo-200/80 dark:border-indigo-800">
                         <div id="nip-tally-cmp-progress-bar" class="h-full w-full bg-indigo-600 rounded-full cho-progress-fill" style="transform: scaleX(0)"></div>
                     </div>
-                    <div class="flex items-center justify-between text-[10px] font-bold text-indigo-700">
+                    <div class="flex items-center justify-between text-[10px] font-bold text-indigo-700 dark:text-indigo-300">
                         <span id="nip-tally-cmp-pct">0.0% FIC of local population</span>
                         <span id="nip-tally-cmp-remaining">&mdash; pending</span>
                     </div>
@@ -383,14 +383,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <!-- Antigen Breakdown Table -->
-        <div id="nip-tally-view-table-wrap" class="border border-slate-200 rounded-xl overflow-hidden">
+        <div id="nip-tally-view-table-wrap" class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
             <div class="px-3.5 py-2 bg-cho-blue-900 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-between">
                 <span>Antigen Breakdown</span>
                 <span id="nip-tally-view-antigen-count" class="text-sky-200 font-semibold">0 antigens</span>
             </div>
-            <div class="overflow-x-auto max-h-[50dvh] sm:max-h-[52dvh] overflow-y-auto bg-white">
+            <div class="overflow-x-auto max-h-[50dvh] sm:max-h-[52dvh] overflow-y-auto bg-white dark:bg-slate-900">
                 <table class="w-full text-xs text-center border-collapse">
-                    <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-bold sticky top-0 border-b border-slate-200">
+                    <thead class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase text-[10px] font-bold sticky top-0 border-b border-slate-200 dark:border-slate-700">
                         <tr>
                             <th class="px-3 py-2 text-left">Antigen</th>
                             <th class="px-2 py-2">Male</th>
@@ -399,7 +399,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <th class="px-2 py-2">Cov. %</th>
                         </tr>
                     </thead>
-                    <tbody id="nip-tally-view-tbody" class="divide-y divide-slate-100"></tbody>
+                    <tbody id="nip-tally-view-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
                 </table>
             </div>
         </div>
@@ -414,7 +414,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </button>
     </div>
 
-    <div id="nip-tally-view-footer" class="border-t border-slate-200 pt-3 text-[11px] text-slate-400 text-center">
+    <div id="nip-tally-view-footer" class="border-t border-slate-200 dark:border-slate-800 pt-3 text-[11px] text-slate-400 text-center">
         City Health Office Marawi &bull; NIP Quarterly Tally Viewer
     </div>
 </div>
@@ -422,25 +422,25 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 <!-- RIGHT DRAWER: ENCODE MONTHLY BARANGAY TALLY (#drawer-nip-tally-encode) -->
 <div id="drawer-nip-tally-encode"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[600px] md:w-[680px] lg:w-[740px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform duration-[240ms] ease-[var(--cho-ease-drawer)] translate-x-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-800 rounded-l-2xl w-full sm:w-[600px] md:w-[680px] lg:w-[740px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
      aria-labelledby="drawer-nip-tally-label"
      aria-hidden="true">
 
     <div id="nip-tally-drawer-body" class="space-y-4">
-        <div id="nip-tally-drawer-header" class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-tally-label" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-                <svg id="nip-tally-drawer-title-icon" class="w-5 h-5 text-cho-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div id="nip-tally-drawer-header" class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <h5 id="drawer-nip-tally-label" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                <svg id="nip-tally-drawer-title-icon" class="w-5 h-5 text-cho-blue-900 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
-                <span id="nip-tally-drawer-title-text">Encode Monthly Barangay Tally</span>
+                <span id="nip-tally-drawer-title-text" data-i18n="nip.tallyDrawer.title">Encode Monthly Barangay Tally</span>
             </h5>
             <div id="nip-tally-drawer-header-actions" class="inline-flex items-center gap-1.5">
                 <button type="button"
                         id="nip-tally-drawer-expand-btn"
                         aria-label="Toggle drawer width"
                         title="Expand / Collapse drawer width"
-                        class="hidden sm:inline-flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 transition-colors cursor-pointer">
+                        class="hidden sm:inline-flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm w-8 h-8 transition-colors cursor-pointer">
                     <svg id="nip-tally-drawer-expand-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
                     </svg>
@@ -449,7 +449,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         id="nip-tally-drawer-close-btn"
                         data-cho-drawer-hide="drawer-nip-tally-encode"
                         aria-controls="drawer-nip-tally-encode"
-                        class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                        class="text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
                     <svg id="nip-tally-drawer-close-icon" class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                     </svg>
@@ -458,7 +458,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
         </div>
 
-        <p id="nip-tally-drawer-subtitle" class="text-xs text-slate-500 leading-relaxed">
+        <p id="nip-tally-drawer-subtitle" data-i18n="nip.tallyDrawer.subtitle" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             Input Male &amp; Female counts; Total, Coverage %, TOP, FHSIS M1, and H-L recalculate automatically.
         </p>
 
@@ -466,9 +466,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <div id="nip-tally-period-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <!-- Year Selector -->
                 <div id="nip-tally-year-wrap">
-                    <label id="nip-tally-year-label" for="nip-tally-year-select" class="block mb-1.5 text-sm font-semibold text-slate-700">Year</label>
+                    <label id="nip-tally-year-label" for="nip-tally-year-select" data-i18n="nip.tallyDrawer.year" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Year</label>
                     <select id="nip-tally-year-select"
-                            class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 cursor-pointer">
+                            class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 cursor-pointer">
                         <?php for ($y = 2024; $y <= 2028; $y++): ?>
                             <option value="<?= $y ?>" <?= $y === (int) date('Y') ? 'selected' : '' ?>><?= $y ?></option>
                         <?php endfor; ?>
@@ -478,28 +478,28 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 <!-- Optional Quarter Assignment (Radio Chips — Default None) -->
                 <div id="nip-tally-quarter-wrap" class="relative sm:col-span-3 order-last">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                        <span id="nip-tally-quarter-label" class="text-xs font-semibold text-slate-700">Assign to Quarter <span class="text-slate-400 font-normal">(Optional)</span></span>
-                        <span id="nip-tally-quarter-selected-hint" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">None (Monthly Only)</span>
+                        <span id="nip-tally-quarter-label" class="text-xs font-semibold text-slate-700 dark:text-slate-200"><span data-i18n="nip.tallyDrawer.assignQuarter">Assign to Quarter</span> <span data-i18n="nip.tallyDrawer.optional" class="text-slate-400 font-normal">(Optional)</span></span>
+                        <span id="nip-tally-quarter-selected-hint" data-i18n="nip.tallyDrawer.noneMonthly" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">None (Monthly Only)</span>
                     </div>
                     <input type="hidden" id="nip-tally-quarter-select" value="" />
                     <div id="nip-tally-quarter-input-wrap" class="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Optional Quarter assignment">
-                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
+                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
                             <input type="radio" name="nip_tally_quarter_radio" value="" checked class="sr-only" />
                             <span>None</span>
                         </label>
-                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
+                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
                             <input type="radio" name="nip_tally_quarter_radio" value="Q1" class="sr-only" />
                             <span>Q1</span>
                         </label>
-                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
+                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
                             <input type="radio" name="nip_tally_quarter_radio" value="Q2" class="sr-only" />
                             <span>Q2</span>
                         </label>
-                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
+                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
                             <input type="radio" name="nip_tally_quarter_radio" value="Q3" class="sr-only" />
                             <span>Q3</span>
                         </label>
-                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
+                        <label class="flex items-center justify-center px-2 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 has-[:checked]:bg-cho-blue-900 has-[:checked]:text-white has-[:checked]:border-cho-blue-900 cursor-pointer transition-colors">
                             <input type="radio" name="nip_tally_quarter_radio" value="Q4" class="sr-only" />
                             <span>Q4</span>
                         </label>
@@ -508,7 +508,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
                 <!-- Searchable Month Dropdown (mirrors tcl-add-barangay design) -->
                 <div id="nip-tally-month-wrap" class="relative">
-                    <label id="nip-tally-month-label" for="nip-tally-month-search" class="block mb-1.5 text-sm font-semibold text-slate-700">Month</label>
+                    <label id="nip-tally-month-label" for="nip-tally-month-search" data-i18n="nip.tallyDrawer.month" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Month</label>
                     <input type="hidden" id="nip-tally-month-select" value="JANUARY" />
                     <div id="nip-tally-month-input-wrap" class="relative">
                         <div id="nip-tally-month-icon-wrap" class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -519,29 +519,30 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         <input type="text"
                                id="nip-tally-month-search"
                                autocomplete="off"
+                               data-i18n-placeholder="nip.tallyDrawer.searchMonth"
                                placeholder="Search month..."
                                value="JANUARY"
                                required
-                               class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                               class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
                         <button type="button"
                                 id="nip-tally-month-toggle"
                                 aria-label="Toggle month list"
-                                class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                                class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
                             <svg id="nip-tally-month-toggle-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
                     </div>
                     <div id="nip-tally-month-dropdown"
-                         class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                         class="hidden absolute left-0 right-0 mt-1 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/80">
                     </div>
                 </div>
 
                 <!-- Catchment Filter / Display -->
                 <div id="nip-tally-catchment-wrap">
-                    <label id="nip-tally-catchment-label" for="nip-tally-catchment-select" class="block mb-1.5 text-sm font-semibold text-slate-700">Catchment</label>
+                    <label id="nip-tally-catchment-label" for="nip-tally-catchment-select" data-i18n="nip.tallyDrawer.catchment" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Catchment</label>
                     <select id="nip-tally-catchment-select"
-                            class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 cursor-pointer">
+                            class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 cursor-pointer">
                         <option value="ALL">All (8 CHO)</option>
                     </select>
                 </div>
@@ -549,7 +550,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <!-- Searchable Marawi City Barangay with Flowbite Dropdown -->
             <div id="nip-tally-brgy-wrap" class="relative">
-                <label id="nip-tally-brgy-label" for="nip-tally-brgy-search" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality (Marawi City)</label>
+                <label id="nip-tally-brgy-label" for="nip-tally-brgy-search" data-i18n="nip.tallyDrawer.barangayLabel" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
                 <input type="hidden" id="nip-tally-brgy-select" value="" />
                 <div id="nip-tally-brgy-input-wrap" class="relative">
                     <div id="nip-tally-brgy-icon-wrap" class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -560,20 +561,21 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     <input type="text"
                            id="nip-tally-brgy-search"
                            autocomplete="off"
+                           data-i18n-placeholder="nip.tallyDrawer.searchBarangays"
                            placeholder="Search Marawi City barangays..."
                            required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                           class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
                     <button type="button"
                             id="nip-tally-brgy-toggle"
                             aria-label="Toggle barangay list"
-                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
                         <svg id="nip-tally-brgy-toggle-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
                 <div id="nip-tally-brgy-dropdown"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/80">
                 </div>
             </div>
 
@@ -610,11 +612,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </div>
             </div>
 
-            <div id="nip-tally-antigens-header" class="grid grid-cols-12 items-center gap-2 px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <div id="nip-tally-col-antigen" class="col-span-4">Antigen Indicator</div>
-                <div id="nip-tally-col-male" class="col-span-2 text-right">Male</div>
-                <div id="nip-tally-col-female" class="col-span-2 text-right">Female</div>
-                <div id="nip-tally-col-total" class="col-span-2 text-right">Total</div>
+            <div id="nip-tally-antigens-header" class="grid grid-cols-12 items-center gap-2 px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div id="nip-tally-col-antigen" data-i18n="nip.tallyDrawer.colAntigen" class="col-span-4">Antigen Indicator</div>
+                <div id="nip-tally-col-male" data-i18n="nip.tallyDrawer.colMale" class="col-span-2 text-right">Male</div>
+                <div id="nip-tally-col-female" data-i18n="nip.tallyDrawer.colFemale" class="col-span-2 text-right">Female</div>
+                <div id="nip-tally-col-total" data-i18n="nip.tallyDrawer.colTotal" class="col-span-2 text-right">Total</div>
                 <div id="nip-tally-col-pct" class="col-span-2 text-right">%</div>
             </div>
 
@@ -622,13 +624,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <button type="submit"
                     id="nip-tally-submit-btn"
+                    data-i18n="nip.tallyDrawer.submit"
                     class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-cho-blue-900 hover:bg-cho-blue-950 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
                 Save Tallies &amp; Recalculate Reports
             </button>
         </form>
     </div>
 
-    <div id="nip-tally-drawer-footer" class="border-t border-slate-200 pt-3 text-[11px] text-slate-400 text-center">
+    <div id="nip-tally-drawer-footer" data-i18n="nip.tallyDrawer.footer" class="border-t border-slate-200 dark:border-slate-800 pt-3 text-[11px] text-slate-400 text-center">
         City Health Office Marawi &bull; NIP Quarterly Engine
     </div>
 </div>

@@ -639,11 +639,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <input type="text"
                    id="cho-nip2-brgy-search"
                    autocomplete="off"
-                   class="block w-full ps-10 pe-40 py-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl shadow-xs focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400"
+                   class="block w-full ps-10 pe-40 py-3 text-sm text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl shadow-xs focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 placeholder-slate-400 dark:placeholder-slate-400"
                    placeholder="Search barangay..." />
             <button type="button"
                     id="cho-nip2-brgy-search-clear"
-                    class="hidden absolute inset-y-0 end-[122px] flex items-center px-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    class="hidden absolute inset-y-0 end-[122px] flex items-center px-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                     aria-label="Clear barangay search">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -651,7 +651,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
             <button type="button"
                     id="cho-nip2-brgy-toggle"
-                    class="absolute inset-y-0 end-[98px] flex items-center px-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    class="absolute inset-y-0 end-[98px] flex items-center px-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                     aria-label="Toggle barangay list">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
@@ -667,7 +667,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
         </div>
         <div id="cho-nip2-brgy-dropdown"
-             class="hidden absolute z-40 mt-1.5 w-full max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl divide-y divide-slate-100">
+             class="hidden absolute z-40 mt-1.5 w-full max-h-60 overflow-y-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl divide-y divide-slate-100 dark:divide-slate-700/80">
         </div>
     </div>
 
@@ -751,10 +751,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-generate" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-generate" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-generate" data-i18n="nip.actions.generateTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Update Population Registry
                         </h3>
-                        <p id="cho-nip-action-desc-generate" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-generate" data-i18n="nip.actions.generateDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Import .csv to update Regional Population table
                         </p>
                     </div>
@@ -778,10 +778,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-load" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-load" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-load" data-i18n="nip.actions.loadTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Fetch Regional to Population
                         </h3>
-                        <p id="cho-nip-action-desc-load" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-load" data-i18n="nip.actions.loadDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Fetch Regional data and update Local Population table
                         </p>
                     </div>
@@ -805,10 +805,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-reset" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-reset" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-reset" data-i18n="nip.actions.resetTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Quarter Input Reset Tool
                         </h3>
-                        <p id="cho-nip-action-desc-reset" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-reset" data-i18n="nip.actions.resetDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Clear Q1–Q4 raw entries safely by date
                         </p>
                     </div>
@@ -829,10 +829,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-download" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-download" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-download" data-i18n="nip.actions.downloadTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Save Workbook (.xlsx)
                         </h3>
-                        <p id="cho-nip-action-desc-download" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-download" data-i18n="nip.actions.downloadDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Save updated formula-intact Excel file
                         </p>
                     </div>
@@ -856,10 +856,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-upload" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-upload" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-upload" data-i18n="nip.actions.uploadTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             Upload Updated Workbook
                         </h3>
-                        <p id="cho-nip-action-desc-upload" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-upload" data-i18n="nip.actions.uploadDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             Sync raw inputs from health stations
                         </p>
                     </div>
@@ -879,10 +879,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </svg>
                     </div>
                     <div id="cho-nip-action-text-census" class="min-w-0 flex-1 sm:flex-none w-full">
-                        <h3 id="cho-nip-action-title-census" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
+                        <h3 id="cho-nip-action-title-census" data-i18n="nip.actions.censusTitle" class="text-[11.5px] leading-[1.25] sm:text-[15px] xl:text-base sm:leading-snug font-bold text-[#0b2a5b] dark:text-white sm:text-slate-900 group-hover:text-cho-blue-700 dark:group-hover:text-sky-300 transition-colors line-clamp-2">
                             74 Barangay Cohorts
                         </h3>
-                        <p id="cho-nip-action-desc-census" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
+                        <p id="cho-nip-action-desc-census" data-i18n="nip.actions.censusDesc" class="text-[10.5px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                             4 CHO Catchments &amp; Target Matrix
                         </p>
                     </div>

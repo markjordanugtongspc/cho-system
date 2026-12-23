@@ -40,10 +40,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
     <!-- Header Section -->
     <div id="cho-settings-header-box" class="border-b border-gray-200 dark:border-slate-800 pb-4 sm:pb-5">
-      <h1 id="cho-settings-main-heading" class="text-[22px] leading-tight sm:text-3xl font-extrabold font-heading text-[#0b2a5b] dark:text-white sm:text-gray-900 tracking-tight">
+      <h1 id="cho-settings-main-heading" data-i18n="settings.heading" class="text-[22px] leading-tight sm:text-3xl font-extrabold font-heading text-[#0b2a5b] dark:text-white sm:text-gray-900 tracking-tight">
         Portal Settings & Workstation Preferences
       </h1>
-      <p id="cho-settings-subheading" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+      <p id="cho-settings-subheading" data-i18n="settings.subheading" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         Customize visual contrast, accessible font sizing, navigation behaviors, and local workstation credentials.
       </p>
     </div>
@@ -56,8 +56,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
         </div>
         <div>
-          <h2 id="cho-settings-theme-title" class="text-base font-bold font-heading text-gray-900 dark:text-white">Visual Mode & Contrast</h2>
-          <p id="cho-settings-theme-desc" class="text-xs text-gray-500 dark:text-gray-400">Select your preferred color scheme. Synchronized across sessions via cookies.</p>
+          <h2 id="cho-settings-theme-title" data-i18n="settings.themeTitle" class="text-base font-bold font-heading text-gray-900 dark:text-white">Visual Mode & Contrast</h2>
+          <p id="cho-settings-theme-desc" data-i18n="settings.themeDesc" class="text-xs text-gray-500 dark:text-gray-400">Select your preferred color scheme. Synchronized across sessions via cookies.</p>
         </div>
       </div>
 
@@ -66,28 +66,28 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- Light Mode Button -->
         <button id="cho-theme-btn-light" type="button" data-theme-btn="light" class="p-4 rounded-2xl border text-left transition hover:shadow-xs focus:outline-none <?= $prefs['theme'] === 'light' ? 'border-cho-blue-800 bg-cho-blue-50/50 dark:bg-cho-blue-900/20 ring-2 ring-cho-blue-800' : 'border-gray-200 dark:border-slate-800 hover:border-gray-300' ?>">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-gray-900 dark:text-white">Clean Light</span>
+            <span data-i18n="settings.lightTitle" class="text-sm font-bold text-gray-900 dark:text-white">Clean Light</span>
             <span class="w-4 h-4 rounded-full bg-amber-400"></span>
           </div>
-          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">High clarity for daytime clinical documentation.</p>
+          <p data-i18n="settings.lightDesc" class="mt-2 text-xs text-gray-500 dark:text-gray-400">High clarity for daytime clinical documentation.</p>
         </button>
 
         <!-- Dark Mode Button -->
         <button id="cho-theme-btn-dark" type="button" data-theme-btn="dark" class="p-4 rounded-2xl border text-left transition hover:shadow-xs focus:outline-none <?= $prefs['theme'] === 'dark' ? 'border-cho-blue-800 bg-cho-blue-50/50 dark:bg-cho-blue-900/20 ring-2 ring-cho-blue-800' : 'border-gray-200 dark:border-slate-800 hover:border-gray-300' ?>">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-gray-900 dark:text-white">Hospital Dark</span>
+            <span data-i18n="settings.darkTitle" class="text-sm font-bold text-gray-900 dark:text-white">Hospital Dark</span>
             <span class="w-4 h-4 rounded-full bg-slate-900 border border-slate-700"></span>
           </div>
-          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Sleek dark interface reduced eye strain in night shifts.</p>
+          <p data-i18n="settings.darkDesc" class="mt-2 text-xs text-gray-500 dark:text-gray-400">Sleek dark interface reduced eye strain in night shifts.</p>
         </button>
 
         <!-- System Mode Button -->
         <button id="cho-theme-btn-system" type="button" data-theme-btn="system" class="p-4 rounded-2xl border text-left transition hover:shadow-xs focus:outline-none <?= $prefs['theme'] === 'system' ? 'border-cho-blue-800 bg-cho-blue-50/50 dark:bg-cho-blue-900/20 ring-2 ring-cho-blue-800' : 'border-gray-200 dark:border-slate-800 hover:border-gray-300' ?>">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-gray-900 dark:text-white">Auto System</span>
+            <span data-i18n="settings.systemTitle" class="text-sm font-bold text-gray-900 dark:text-white">Auto System</span>
             <span class="w-4 h-4 rounded-full bg-gradient-to-r from-amber-400 to-slate-800"></span>
           </div>
-          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Matches your operating system settings automatically.</p>
+          <p data-i18n="settings.systemDesc" class="mt-2 text-xs text-gray-500 dark:text-gray-400">Matches your operating system settings automatically.</p>
         </button>
 
       </div>
@@ -102,38 +102,38 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 5v14m6-7h6m-3 0v7"/></svg>
         </div>
         <div>
-          <h2 id="cho-settings-type-title" class="text-base font-bold font-heading text-gray-900 dark:text-white">Accessible Font Sizing</h2>
-          <p id="cho-settings-type-desc" class="text-xs text-gray-500 dark:text-gray-400">Designed for 35+ senior physicians and healthcare workers. Instantly scales typography across the entire system.</p>
+          <h2 id="cho-settings-type-title" data-i18n="settings.fontTitle" class="text-base font-bold font-heading text-gray-900 dark:text-white">Accessible Font Sizing</h2>
+          <p id="cho-settings-type-desc" data-i18n="settings.fontDesc" class="text-xs text-gray-500 dark:text-gray-400">Designed for 35+ senior physicians and healthcare workers. Instantly scales typography across the entire system.</p>
         </div>
       </div>
 
       <div id="cho-font-size-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         
         <button id="cho-font-size-option-sm" type="button" data-font-size-btn="sm" class="p-3 text-center rounded-xl border border-gray-200 dark:border-slate-800 hover:border-cho-blue-800 transition">
-          <span class="block text-xs font-bold text-gray-900 dark:text-white">Small (14px)</span>
-          <span class="block text-[11px] text-gray-500 mt-1">Compact views</span>
+          <span data-i18n="settings.fontSm" class="block text-xs font-bold text-gray-900 dark:text-white">Small (14px)</span>
+          <span data-i18n="settings.fontSmDesc" class="block text-[11px] text-gray-500 mt-1">Compact views</span>
         </button>
 
         <button id="cho-font-size-option-md" type="button" data-font-size-btn="md" class="p-3 text-center rounded-xl border border-gray-200 dark:border-slate-800 hover:border-cho-blue-800 transition">
-          <span class="block text-sm font-bold text-gray-900 dark:text-white">Medium (16px)</span>
-          <span class="block text-[11px] text-gray-500 mt-1">Default balanced</span>
+          <span data-i18n="settings.fontMd" class="block text-sm font-bold text-gray-900 dark:text-white">Medium (16px)</span>
+          <span data-i18n="settings.fontMdDesc" class="block text-[11px] text-gray-500 mt-1">Default balanced</span>
         </button>
 
         <button id="cho-font-size-option-lg" type="button" data-font-size-btn="lg" class="p-3 text-center rounded-xl border border-gray-200 dark:border-slate-800 hover:border-cho-blue-800 transition">
-          <span class="block text-base font-bold text-gray-900 dark:text-white">Large (18px)</span>
-          <span class="block text-[11px] text-gray-500 mt-1">Enhanced reading</span>
+          <span data-i18n="settings.fontLg" class="block text-base font-bold text-gray-900 dark:text-white">Large (18px)</span>
+          <span data-i18n="settings.fontLgDesc" class="block text-[11px] text-gray-500 mt-1">Enhanced reading</span>
         </button>
 
         <button id="cho-font-size-option-xl" type="button" data-font-size-btn="xl" class="p-3 text-center rounded-xl border border-gray-200 dark:border-slate-800 hover:border-cho-blue-800 transition">
-          <span class="block text-lg font-bold text-gray-900 dark:text-white">Extra Large (20px)</span>
-          <span class="block text-[11px] text-gray-500 mt-1">Maximum accessibility</span>
+          <span data-i18n="settings.fontXl" class="block text-lg font-bold text-gray-900 dark:text-white">Extra Large (20px)</span>
+          <span data-i18n="settings.fontXlDesc" class="block text-[11px] text-gray-500 mt-1">Maximum accessibility</span>
         </button>
 
       </div>
 
       <!-- Live Text Preview -->
       <div id="cho-font-preview-box" class="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700">
-        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">Live Text Scale Preview:</span>
+        <span data-i18n="settings.previewLabel" class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">Live Text Scale Preview:</span>
         <p id="cho-font-preview-text" class="text-gray-800 dark:text-gray-200 font-medium">
           "The City Health Office of Marawi delivers Universal Health Care across 96 barangays and transitional resettlement sites with patient dignity and cultural integration."
         </p>
@@ -149,8 +149,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
         </div>
         <div>
-          <h2 id="cho-settings-nav-title" class="text-base font-bold font-heading text-gray-900 dark:text-white">Sidebar & Menu Preferences</h2>
-          <p id="cho-settings-nav-desc" class="text-xs text-gray-500 dark:text-gray-400">Configure how multi-level service menus behave on navigation.</p>
+          <h2 id="cho-settings-nav-title" data-i18n="settings.navTitle" class="text-base font-bold font-heading text-gray-900 dark:text-white">Sidebar & Menu Preferences</h2>
+          <p id="cho-settings-nav-desc" data-i18n="settings.navDesc" class="text-xs text-gray-500 dark:text-gray-400">Configure how multi-level service menus behave on navigation.</p>
         </div>
       </div>
 
@@ -159,8 +159,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- Dropdowns Open by Default Toggle -->
         <div id="cho-toggle-dropdowns-row" class="flex items-center justify-between p-3 rounded-2xl bg-gray-50/70 dark:bg-slate-800/40">
           <div>
-            <span class="block text-sm font-semibold text-gray-900 dark:text-white">Expand Clinical Service Dropdowns by Default</span>
-            <span class="block text-xs text-gray-500 dark:text-gray-400">Keep Outpatient, MCHN, and Surveillance sub-menus open for fast access without clicking.</span>
+            <span data-i18n="settings.expandTitle" class="block text-sm font-semibold text-gray-900 dark:text-white">Expand Clinical Service Dropdowns by Default</span>
+            <span data-i18n="settings.expandDesc" class="block text-xs text-gray-500 dark:text-gray-400">Keep Outpatient, MCHN, and Surveillance sub-menus open for fast access without clicking.</span>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="cho-pref-dropdowns-toggle" type="checkbox" class="sr-only peer" <?= $prefs['dropdownsOpen'] ? 'checked' : '' ?> onchange="CHO.Storage.preferences.set('dropdownsOpen', this.checked); CHO.Notifications.toast('Dropdown preference saved to cookies.', 'success');">
@@ -171,8 +171,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- Synthesized Audio Chimes Toggle -->
         <div id="cho-toggle-audio-row" class="flex items-center justify-between p-3 rounded-2xl bg-gray-50/70 dark:bg-slate-800/40">
           <div>
-            <span class="block text-sm font-semibold text-gray-900 dark:text-white">Synthesized Audio Notifications</span>
-            <span class="block text-xs text-gray-500 dark:text-gray-400">Play pleasant audio confirmation chimes for patient admission, alerts, and saves.</span>
+            <span data-i18n="settings.soundTitle" class="block text-sm font-semibold text-gray-900 dark:text-white">Synthesized Audio Notifications</span>
+            <span data-i18n="settings.soundDesc" class="block text-xs text-gray-500 dark:text-gray-400">Play pleasant audio confirmation chimes for patient admission, alerts, and saves.</span>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="cho-pref-sounds-toggle" type="checkbox" class="sr-only peer" checked onchange="CHO.Storage.preferences.set('soundEffects', this.checked); CHO.Notifications.playSound('success');">
@@ -192,19 +192,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
         <div>
-          <h2 id="cho-settings-sec-title" class="text-base font-bold font-heading text-gray-900 dark:text-white">Workstation Credentials & Privacy (RA 10173)</h2>
-          <p id="cho-settings-sec-desc" class="text-xs text-gray-500 dark:text-gray-400">Manage 'Remember Me' cookies stored on this local terminal.</p>
+          <h2 id="cho-settings-sec-title" data-i18n="settings.securityTitle" class="text-base font-bold font-heading text-gray-900 dark:text-white">Workstation Credentials & Privacy (RA 10173)</h2>
+          <p id="cho-settings-sec-desc" data-i18n="settings.securityDesc" class="text-xs text-gray-500 dark:text-gray-400">Manage 'Remember Me' cookies stored on this local terminal.</p>
         </div>
       </div>
 
       <div id="cho-credentials-management-box" class="p-4 rounded-2xl border border-amber-200 bg-amber-50/60 dark:bg-amber-950/30 dark:border-amber-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="block text-sm font-semibold text-amber-950 dark:text-amber-200">Local 'Remember Me' Workstation Cookies</span>
-          <p class="text-xs text-amber-800 dark:text-amber-400 mt-0.5">
+          <span data-i18n="settings.rememberTitle" class="block text-sm font-semibold text-amber-950 dark:text-amber-200">Local 'Remember Me' Workstation Cookies</span>
+          <p data-i18n="settings.rememberDesc" class="text-xs text-amber-800 dark:text-amber-400 mt-0.5">
             If you signed in on a shared terminal, purge stored login cookies to prevent unauthorized sign-in.
           </p>
         </div>
-        <button id="cho-btn-purge-credentials" type="button" class="shrink-0 px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition" onclick="CHO.Storage.credentials.clear(); CHO.Notifications.toast('Stored workstation credentials have been completely wiped.', 'success');">
+        <button id="cho-btn-purge-credentials" type="button" data-i18n="settings.purgeBtn" class="shrink-0 px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition" onclick="CHO.Storage.credentials.clear(); CHO.Notifications.toast('Stored workstation credentials have been completely wiped.', 'success');">
           Wipe Remembered Login
         </button>
       </div>

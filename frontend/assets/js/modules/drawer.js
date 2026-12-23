@@ -2933,10 +2933,13 @@ export class TclInfantDrawer extends BaseDrawerController {
       const isActive = btn.dataset.tclTab === tabKey;
       btn.setAttribute('aria-selected', String(isActive));
       btn.classList.toggle('bg-white', isActive);
+      btn.classList.toggle('dark:bg-slate-900', isActive);
       btn.classList.toggle('text-slate-900', isActive);
+      btn.classList.toggle('dark:text-white', isActive);
       btn.classList.toggle('font-bold', isActive);
       btn.classList.toggle('shadow-xs', isActive);
       btn.classList.toggle('text-slate-500', !isActive);
+      btn.classList.toggle('dark:text-slate-400', !isActive);
       btn.classList.toggle('font-semibold', !isActive);
     });
 
@@ -3115,7 +3118,7 @@ export class TclInfantDrawer extends BaseDrawerController {
 
 // =============================================================================
 // SUBCHILD CLASS 6B: NipPopAddDrawer2
-// Handles adding a new Target Client List (0-12 Months) row (#drawer-nip-pop-add2)
+// Handles adding a new Target Client List (0-12 Months) row (#drawer-nip-newborn-add)
 // =============================================================================
 function bindBarangayDropdown(inputId, toggleId, dropdownId) {
   const input = document.getElementById(inputId);
@@ -3407,7 +3410,7 @@ function renderTclRowCells(tr, record) {
 export class NipPopAddDrawer2 extends BaseDrawerController {
   // START - constructor
   constructor() {
-    super('drawer-nip-pop-add2');
+    super('drawer-nip-newborn-add');
     this.resetSexDropdown = () => { };
   }
   // END - constructor
@@ -3420,7 +3423,7 @@ export class NipPopAddDrawer2 extends BaseDrawerController {
     bindVaccineDateSync('tcl-add');
     this.hydrateFromIndexedDb();
 
-    const form = document.getElementById('nip-pop-add-form2');
+    const form = document.getElementById('nip-newborn-add-form');
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -3488,8 +3491,8 @@ export class NipPopAddDrawer2 extends BaseDrawerController {
       }).catch(() => { });
     }
 
-    document.getElementById('nip-pop-add-form2')?.reset();
-    Drawers.drafts?.clearFormDraft('nip-pop-add-form2');
+    document.getElementById('nip-newborn-add-form')?.reset();
+    Drawers.drafts?.clearFormDraft('nip-newborn-add-form');
     this.resetSexDropdown('Male');
     this.hide();
     Drawers.drafts?.clearFormDraft('nip-pop-edit-form2');
@@ -3935,7 +3938,7 @@ export class DrawerDraftCache {
     this.FORM_IDS = [
       'nip-pop-add-form',
       'nip-pop-edit-form',
-      'nip-pop-add-form2',
+      'nip-newborn-add-form',
       'nip-pop-edit-form2'
     ];
   }
@@ -4006,7 +4009,7 @@ export class DrawerDraftCache {
         else el.value = val;
       });
 
-      if (form.id === 'nip-pop-add-form2' && parsed.fields?.['tcl-add-sex']) {
+      if (form.id === 'nip-newborn-add-form' && parsed.fields?.['tcl-add-sex']) {
         Drawers.popAdd2?.resetSexDropdown?.(parsed.fields['tcl-add-sex']);
       }
       if (form.id === 'nip-pop-edit-form2' && parsed.fields?.['tcl-edit-sex']) {
@@ -4134,7 +4137,7 @@ export class LoggerEditDrawer extends BaseDrawerController {
 export class ExportsConfigDrawer extends BaseDrawerController {
   constructor() {
     super('drawer-exports-config');
-    this.defaultCategory = 'regional';
+    this.defaultCategory = 'all';
   }
 
   // START - init: Binds category radios, dynamic option panels, quarter/month sync, chart day clear & submit
@@ -4166,11 +4169,68 @@ export class ExportsConfigDrawer extends BaseDrawerController {
       this.handleApply();
     });
 
+    this.bindAdvancedToggle();
+    this.bindNewbornChildPicker();
     this.syncQuarterMonths();
     this.syncQuarterlyPeriodControls();
     this.syncPanels();
   }
   // END - init
+
+  // START - bindAdvancedToggle: Collapses/expands Advanced Options (Sex Columns & Preview Row Limit)
+  bindAdvancedToggle() {
+    const toggleBtn = document.getElementById('exports-config-advanced-toggle');
+    const panel = document.getElementById('exports-config-advanced-panel');
+    const chevron = document.getElementById('exports-config-advanced-chevron');
+    if (!toggleBtn || !panel || toggleBtn.dataset.bound === '1') return;
+
+    toggleBtn.dataset.bound = '1';
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = panel.classList.toggle('hidden');
+      toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+      chevron?.classList.toggle('rotate-180', !isHidden);
+    });
+  }
+  // END - bindAdvancedToggle
+
+  // START - bindNewbornChildPicker: Populates and live-filters the specific child selector inside Advanced Config
+  bindNewbornChildPicker() {
+    const searchEl = document.getElementById('exports-cfg-nb-child-search');
+    const selectEl = document.getElementById('exports-cfg-nb-child-id');
+    if (!selectEl || selectEl.dataset.bound === '1') return;
+
+    selectEl.dataset.bound = '1';
+
+    const renderOptions = (query = '') => {
+      const q = String(query || '').trim().toLowerCase();
+      const records = window.CHO?.Exports?.getNewbornRecords?.() || [];
+      const currentVal = selectEl.value || 'ALL';
+      const filtered = q
+        ? records.filter((rec) => {
+            const label = `#${rec.id} ${rec.barangay || ''} ${rec.sex || ''} ${rec.reg_date || ''} ${rec.child || ''}`.toLowerCase();
+            return label.includes(q);
+          })
+        : records;
+
+      selectEl.innerHTML = `<option value="ALL">All Children (Filtered • ${records.length})</option>` +
+        filtered.map((rec) => {
+          const name = rec.child || `Record #${rec.id}`;
+          const meta = [rec.barangay, rec.sex, rec.age_months != null ? `${rec.age_months} mos` : ''].filter(Boolean).join(' • ');
+          return `<option value="${String(rec.id)}">${name} (${meta})</option>`;
+        }).join('');
+
+      if ([...selectEl.options].some((o) => o.value === currentVal)) {
+        selectEl.value = currentVal;
+      }
+    };
+
+    renderOptions('');
+    searchEl?.addEventListener('input', () => renderOptions(searchEl.value));
+    this.drawerEl?.addEventListener('click', () => {
+      if (selectEl.options.length <= 1) renderOptions(searchEl?.value || '');
+    });
+  }
+  // END - bindNewbornChildPicker
 
   // START - getSelectedCategory: Reads currently selected radio category value
   getSelectedCategory() {
@@ -4185,8 +4245,14 @@ export class ExportsConfigDrawer extends BaseDrawerController {
     const chartsPanel = document.getElementById('exports-cfg-panel-charts');
     const qPanel = document.getElementById('exports-cfg-panel-quarterly');
     const nbPanel = document.getElementById('exports-cfg-panel-newborns');
+    const advPopSexWrap = document.getElementById('exports-cfg-adv-pop-sex-wrap');
+    const advNbModeWrap = document.getElementById('exports-cfg-adv-nb-mode-wrap');
 
+    const isPop = cat === 'regional' || cat === 'population' || cat === 'all';
+    const isNb = cat === 'newborns' || cat === 'all';
     popPanel?.classList.toggle('hidden', !(cat === 'regional' || cat === 'population'));
+    advPopSexWrap?.classList.toggle('hidden', !isPop);
+    advNbModeWrap?.classList.toggle('hidden', !isNb);
     chartsPanel?.classList.toggle('hidden', cat !== 'charts');
     qPanel?.classList.toggle('hidden', cat !== 'quarterly');
     nbPanel?.classList.toggle('hidden', cat !== 'newborns');
@@ -4304,6 +4370,8 @@ export class ExportsConfigDrawer extends BaseDrawerController {
       nbYear: document.getElementById('exports-cfg-nb-year')?.value || 'ALL',
       nbFrom: document.getElementById('exports-cfg-nb-from')?.value || '',
       nbTo: document.getElementById('exports-cfg-nb-to')?.value || '',
+      nbPrintMode: document.getElementById('exports-cfg-nb-print-mode')?.value || 'table',
+      nbChildId: document.getElementById('exports-cfg-nb-child-id')?.value || 'ALL',
       previewLimit: document.getElementById('exports-config-preview-limit')?.value || '15'
     };
   }
@@ -4687,6 +4755,7 @@ export class NipTallyViewDrawer extends BaseDrawerController {
     tbodyEl?.querySelectorAll('tr[data-antigen-label]').forEach((tr) => {
       const match = tr.dataset.antigenLabel === antigen.label;
       tr.classList.toggle('bg-sky-50', match);
+      tr.classList.toggle('dark:bg-sky-900/30', match);
       tr.classList.toggle('ring-1', match);
       tr.classList.toggle('ring-inset', match);
       tr.classList.toggle('ring-sky-300', match);
@@ -4745,15 +4814,15 @@ export class NipTallyViewDrawer extends BaseDrawerController {
       } else {
         tbodyEl.innerHTML = antigens.map((ag) => {
           const pct = Number(ag.pct || 0);
-          let badgeCls = 'bg-rose-100 text-rose-800';
-          if (pct >= 95) badgeCls = 'bg-emerald-100 text-emerald-800';
-          else if (pct >= 80) badgeCls = 'bg-amber-100 text-amber-800';
+          let badgeCls = 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300';
+          if (pct >= 95) badgeCls = 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300';
+          else if (pct >= 80) badgeCls = 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300';
           return `
-            <tr data-antigen-label="${this.escapeHtml(ag.label)}" class="hover:bg-sky-50/60 cursor-pointer">
-              <td class="px-3 py-2 text-left font-semibold text-slate-800 whitespace-nowrap">${this.escapeHtml(ag.label)}</td>
-              <td class="px-2 py-2 font-money text-slate-700">${Number(ag.male || 0).toLocaleString()}</td>
-              <td class="px-2 py-2 font-money text-slate-700">${Number(ag.female || 0).toLocaleString()}</td>
-              <td class="px-2 py-2 font-money font-bold text-cho-blue-900">${Number(ag.total || 0).toLocaleString()}</td>
+            <tr data-antigen-label="${this.escapeHtml(ag.label)}" class="hover:bg-sky-50/60 dark:hover:bg-slate-800/80 cursor-pointer">
+              <td class="px-3 py-2 text-left font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">${this.escapeHtml(ag.label)}</td>
+              <td class="px-2 py-2 font-money text-slate-700 dark:text-slate-300">${Number(ag.male || 0).toLocaleString()}</td>
+              <td class="px-2 py-2 font-money text-slate-700 dark:text-slate-300">${Number(ag.female || 0).toLocaleString()}</td>
+              <td class="px-2 py-2 font-money font-bold text-cho-blue-900 dark:text-sky-300">${Number(ag.total || 0).toLocaleString()}</td>
               <td class="px-2 py-2"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold ${badgeCls}">${Math.round(pct)}%</span></td>
             </tr>
           `;

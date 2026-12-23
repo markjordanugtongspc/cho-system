@@ -908,14 +908,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 items-end">
                 <div>
                     <div class="flex items-center min-h-[24px] mb-1.5">
-                        <label for="nip-pop-add-psgc10" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">PSGC10 Code</label>
+                        <label for="nip-pop-add-psgc10" data-i18n="nip.popDrawer.psgc10" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">PSGC10 Code</label>
                     </div>
                     <input type="text" id="nip-pop-add-psgc10" placeholder="e.g. 1903617144" required
                            class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div class="relative">
                     <div class="flex items-center justify-between gap-2 min-h-[24px] mb-1.5">
-                        <label for="nip-pop-add-year-btn" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">Census Year</label>
+                        <label for="nip-pop-add-year-btn" data-i18n="nip.popDrawer.censusYear" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">Census Year</label>
                         <button type="button" id="nip-pop-add-year-trigger-btn"
                                 data-tooltip-target="nip-pop-add-year-tooltip"
                                 data-tooltip-placement="top"
@@ -937,7 +937,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             aria-haspopup="listbox"
                             aria-expanded="false"
                             class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 w-full px-3 flex items-center justify-between gap-2 cursor-pointer transition-colors">
-                        <span id="nip-pop-add-year-display" class="truncate text-slate-400 dark:text-slate-500">Select year...</span>
+                        <span id="nip-pop-add-year-display" data-i18n="nip.popDrawer.selectYear" class="truncate text-slate-400 dark:text-slate-500">Select year...</span>
                         <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
@@ -963,7 +963,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <!-- Searchable Marawi City Barangay with Dropdown -->
             <div class="relative">
-                <label for="nip-pop-add-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
+                <label for="nip-pop-add-barangay" data-i18n="nip.popDrawer.barangayLabel" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                         <svg class="w-4 h-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -973,6 +973,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     <input type="text"
                            id="nip-pop-add-barangay"
                            autocomplete="off"
+                           data-i18n-placeholder="nip.popDrawer.searchBarangays"
                            placeholder="Search Marawi barangays..."
                            required
                            class="h-[42px] bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-9" />
@@ -992,12 +993,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <div>
-                    <label id="nip-pop-add-total-pop-label" for="nip-pop-add-total-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Male</label>
+                    <label id="nip-pop-add-total-pop-label" for="nip-pop-add-total-pop" data-i18n="nip.popDrawer.male" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Male</label>
                     <input type="number" min="0" id="nip-pop-add-total-pop" placeholder="e.g. 625" required
                            class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-household-pop-label" for="nip-pop-add-household-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Female</label>
+                    <label id="nip-pop-add-household-pop-label" for="nip-pop-add-household-pop" data-i18n="nip.popDrawer.female" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Female</label>
                     <input type="number" min="0" id="nip-pop-add-household-pop" placeholder="e.g. 672" required
                            class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
@@ -1007,17 +1008,17 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 items-end">
                 <div class="col-span-2 sm:col-span-1">
-                    <label id="nip-pop-add-nip-pop-label" for="nip-pop-add-nip-pop" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">All Ages - Total Pop (Optional)</label>
+                    <label id="nip-pop-add-nip-pop-label" for="nip-pop-add-nip-pop" data-i18n="nip.popDrawer.allAgesTotal" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">All Ages - Total Pop (Optional)</label>
                     <input type="number" min="0" id="nip-pop-add-nip-pop" value="0"
                            class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-q-target-label" for="nip-pop-add-q-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Q Target (Optional)</label>
+                    <label id="nip-pop-add-q-target-label" for="nip-pop-add-q-target" data-i18n="nip.popDrawer.qTarget" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Q Target (Optional)</label>
                     <input type="number" min="0" step="1" id="nip-pop-add-q-target" value="0" placeholder="e.g. 2"
                            class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>
                 <div>
-                    <label id="nip-pop-add-annual-target-label" for="nip-pop-add-annual-target" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Annual Target (Optional)</label>
+                    <label id="nip-pop-add-annual-target-label" for="nip-pop-add-annual-target" data-i18n="nip.popDrawer.annualTarget" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Annual Target (Optional)</label>
                     <input type="number" min="0" step="any" id="nip-pop-add-annual-target" value="0" placeholder="e.g. 9"
                            class="h-[42px] font-money bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base sm:text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3" />
                 </div>

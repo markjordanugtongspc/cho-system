@@ -228,9 +228,11 @@ export class ExportsMockAggregator {
     const yearFilter = options.nbYear || 'ALL';
     const fromDate = options.nbFrom || '';
     const toDate = options.nbTo || '';
+    const childIdFilter = String(options.nbChildId || 'ALL');
 
     const raw = Array.isArray(MOCK_NIP_NEWBORNS_RECORDS) ? MOCK_NIP_NEWBORNS_RECORDS : [];
     const filtered = raw.filter((rec) => {
+      if (childIdFilter !== 'ALL' && String(rec.id) !== childIdFilter) return false;
       const sex = rec.sex || (rec.id % 2 === 0 ? 'Female' : 'Male');
       if (sexFilter !== 'ALL' && sex !== sexFilter) return false;
 
@@ -251,6 +253,7 @@ export class ExportsMockAggregator {
       return [
         idx + 1,
         rec.id,
+        rec.child || `Child #${rec.id}`,
         rec.barangay || '',
         rec.reg_date || '',
         `${rec.age_months ?? 0} mos`,
@@ -266,7 +269,7 @@ export class ExportsMockAggregator {
     return {
       id: 'newborns_tcl',
       sheetName: 'Newborns (TCL)',
-      headers: ['#', 'Record ID', 'Barangay', 'Reg Date', 'Age', 'Sex', 'HepB', 'BCG', 'DPT1', 'MCV1', 'MCV2'],
+      headers: ['#', 'Record ID', 'Child Name', 'Barangay', 'Reg Date', 'Age', 'Sex', 'HepB', 'BCG', 'DPT1', 'MCV1', 'MCV2'],
       rows
     };
   }
@@ -431,7 +434,16 @@ export class ExportsMockAggregator {
     const sheets = [];
     let categoryLabel = 'Regional Population';
 
-    if (category === 'regional') {
+    if (category === 'all') {
+      categoryLabel = 'All / General Report (Complete)';
+      if (popScope === 'all_ages' || popScope === 'both') sheets.push(this.buildPopulationSheet(popData, u1Data, popSex));
+      if (popScope === 'under_1' || popScope === 'both') sheets.push(this.buildUnderOneSheet(u1Data, 'Local', popSex));
+      if (popScope === 'all_ages' || popScope === 'both') sheets.push(this.buildRegionalSheet(regData, popSex));
+      if (popScope === 'under_1' || popScope === 'both') sheets.push(this.buildUnderOneSheet(regU1Data, 'Regional', popSex));
+      sheets.push(this.buildNewbornsSheet(config));
+      sheets.push(this.buildFhsisM1Sheet(popData, u1Data, qData, { ...config, periodMode: qPeriods[0] || 'quarterly', qYear, regData }));
+      sheets.push(this.buildQuarterlySheet(popData, u1Data, qData, { ...config, periodMode: qPeriods[0] || 'quarterly', qYear, regData }));
+    } else if (category === 'regional') {
       categoryLabel = `Regional Population (${popSex === 'both' ? 'Male & Female' : popSex})`;
       if (popScope === 'all_ages' || popScope === 'both') sheets.push(this.buildRegionalSheet(regData, popSex));
       if (popScope === 'under_1' || popScope === 'both') sheets.push(this.buildUnderOneSheet(regU1Data, 'Regional', popSex));
@@ -461,14 +473,28 @@ export class ExportsMockAggregator {
 
     const totalRows = sheets.reduce((sum, s) => sum + s.rows.length, 0);
 
+    const now = new Date();
+    const datePart = now.toLocaleDateString('en-US', {
+      timeZone: 'Asia/Manila',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    }).toUpperCase();
+    const timePart = now.toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Manila',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
     return {
-      generatedAt: new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }),
+      generatedAt: `${datePart} • ${timePart} GMT+08`,
       category,
       categoryLabel,
       quarter,
       qYear,
       chartsDay,
       selectedCharts,
+      nbPrintMode: config.nbPrintMode || 'table',
       sheets,
       totalRows
     };
@@ -524,6 +550,177 @@ export class ExportsPreviewRenderer {
   }
   // END - colLetter
 
+  // START - formatPrintHeaderCell: Maps table column headers to colored SVG icons matching NIP/population
+  formatPrintHeaderCell(header) {
+    const raw = String(header ?? '').trim();
+    const h = raw.toUpperCase();
+    let icon = '';
+
+    if (/\bMALE\b|COL\.?\s*3/.test(h) && !/FEMALE/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 2a1.5 1.5 0 1 0 0 3h1.379l-3.09 3.09a6.5 6.5 0 1 0 2.121 2.121L19 7.121V8.5a1.5 1.5 0 0 0 3 0V3.5A1.5 1.5 0 0 0 20.5 2h-5ZM10.5 18a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>';
+    } else if (/FEMALE|COL\.?\s*4/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-pink-400 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6.5 6.5 0 0 0-1.5 12.826V17H9a1.5 1.5 0 0 0 0 3h1.5v1.5a1.5 1.5 0 0 0 3 0V20H15a1.5 1.5 0 0 0 0-3h-1.5v-2.174A6.5 6.5 0 0 0 12 2Zm0 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"/></svg>';
+    } else if (/BARANGAY|LOCALITY|ADDRESS|CATCHMENT/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-teal-300 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.707 2.293a1 1 0 0 0-1.414 0l-7 7a1 1 0 0 0 1.414 1.414L4 10.414V17a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-6.586l.293.293a1 1 0 0 0 1.414-1.414l-7-7Z"/></svg>';
+    } else if (/ALL AGES|TOTAL|POPULATION|ELIGIBLE|COL\.?\s*5/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM14 15a4 4 0 0 0-8 0v3h8v-3ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 18v-3a5.972 5.972 0 0 0-.75-2.906A3.005 3.005 0 0 1 19 15v3h-3ZM4.75 12.094A5.973 5.973 0 0 0 4 15v3H1v-3a3 3 0 0 1 3.75-2.906Z"/></svg>';
+    } else if (/TARGET|Q\s*TARGET/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-3a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-3a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" clip-rule="evenodd"/></svg>';
+    } else if (/PSGC|CODE/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/></svg>';
+    } else if (/DATE|YEAR|MONTH|BIRTH|REG/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-indigo-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>';
+    } else if (/CHILD|NAME|MOTHER|GUARDIAN|INFANT/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z"/></svg>';
+    } else if (/SEX/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-fuchsia-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 0v10m-3-3h6"/></svg>';
+    } else if (/STATUS|FIC|CIC|COMPLETED/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-lime-300 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>';
+    } else if (/%|COV|RATE|PCT/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-yellow-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 5 5 19M9 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>';
+    } else if (/ANTIGEN|INDICATOR|VACCINE|BCG|OPV|IPV|PCV|MCV|HEPB|DPT/.test(h)) {
+      icon = '<svg class="w-3.5 h-3.5 text-rose-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>';
+    }
+
+    return `<span class="inline-flex items-center gap-1.5">${icon}<span>${this.escapeHtml(raw)}</span></span>`;
+  }
+  // END - formatPrintHeaderCell
+
+  // START - formatPrintBodyCell: Adds colored pill badges for Sex, Status/FIC, and Coverage % cells
+  formatPrintBodyCell(cell, header) {
+    const val = String(cell ?? '').trim();
+    const h = String(header ?? '').toUpperCase();
+    const vUpper = val.toUpperCase();
+
+    if (/SEX/.test(h)) {
+      if (vUpper === 'MALE' || vUpper === 'M') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-sky-600 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+      }
+      if (vUpper === 'FEMALE' || vUpper === 'F') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-pink-600 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+      }
+    }
+
+    if (/STATUS|FIC|CIC|COMPLETED|INJECT|IMMUN/.test(h) && val !== '' && !/^\d+$/.test(val)) {
+      if (/INJECT|COMPLETE|FIC|YES|DONE|FULL|GIVEN/.test(vUpper)) {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-emerald-600 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+      }
+      if (/NOT\s*YET|PENDING|INCOMPLETE|FOLLOW|NO\b|MISSING/.test(vUpper)) {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-amber-500 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+      }
+    }
+
+    // Fallback badge detection for standalone "Injected" / "Not Yet" cells in any Newborns column
+    if (vUpper === 'INJECTED' || vUpper === 'COMPLETED') {
+      return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-emerald-600 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+    }
+    if (vUpper === 'NOT YET' || vUpper === 'PENDING') {
+      return `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-amber-500 text-white rounded-none shadow-2xs">${this.escapeHtml(val)}</span>`;
+    }
+
+    if ((/%|COV|PCT/.test(h) || /^\d+(\.\d+)?%$/.test(val)) && /\d/.test(val)) {
+      const num = parseFloat(val);
+      if (Number.isFinite(num)) {
+        const cls = num >= 95
+          ? 'bg-emerald-600 text-white'
+          : num >= 80
+            ? 'bg-amber-500 text-white'
+            : 'bg-rose-600 text-white';
+        return `<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-extrabold rounded-none ${cls}">${this.escapeHtml(val)}</span>`;
+      }
+    }
+
+    return this.escapeHtml(val);
+  }
+  // END - formatPrintBodyCell
+
+  // START - buildNewbornChildCardsHtml: Renders Page 1 with full child personal info + vertical vaccine table directly below (flows naturally across pages)
+  buildNewbornChildCardsHtml(sheet, rows) {
+    const headers = sheet.headers || [];
+    const findIdx = (rx) => headers.findIndex((h) => rx.test(String(h || '').toUpperCase()));
+
+    const idxId = findIdx(/RECORD\s*ID|^ID$|^#$/);
+    const idxChild = findIdx(/CHILD|NAME|INFANT/);
+    const idxBrgy = findIdx(/BARANGAY|LOCALITY|ADDRESS/);
+    const idxReg = findIdx(/REG\s*DATE|DATE/);
+    const idxAge = findIdx(/\bAGE\b/);
+    const idxSex = findIdx(/\bSEX\b/);
+
+    const metaSet = new Set([idxId, idxChild, idxBrgy, idxReg, idxAge, idxSex, 0].filter((i) => i >= 0));
+    const vaccineCols = headers
+      .map((h, i) => ({ label: String(h || ''), idx: i }))
+      .filter(({ idx }) => !metaSet.has(idx));
+
+    return `
+      <div class="space-y-5">
+        ${rows.map((row, rIdx) => {
+          const recId = idxId >= 0 ? String(row[idxId] ?? '') : String(row[0] ?? rIdx + 1);
+          const childName = idxChild >= 0 ? String(row[idxChild] ?? `Child Record #${recId}`) : `Child Record #${recId}`;
+          const brgy = idxBrgy >= 0 ? String(row[idxBrgy] ?? '—') : '—';
+          const regDate = idxReg >= 0 ? String(row[idxReg] ?? '—') : '—';
+          const age = idxAge >= 0 ? String(row[idxAge] ?? '—') : '—';
+          const sexRaw = idxSex >= 0 ? String(row[idxSex] ?? '—') : '—';
+          const sexBadge = this.formatPrintBodyCell(sexRaw, 'SEX');
+
+          const totalInjected = vaccineCols.filter(({ idx }) => /INJECT|COMPLETE|YES|DONE|GIVEN/i.test(String(row[idx] ?? ''))).length;
+          const totalVax = vaccineCols.length;
+          const isComplete = totalVax > 0 && totalInjected === totalVax;
+          const statusBadge = isComplete
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase bg-emerald-600 text-white rounded-none">FULLY INJECTED</span>'
+            : `<span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-extrabold uppercase bg-amber-500 text-white rounded-none">${totalInjected}/${totalVax} INJECTED</span>`;
+
+          const pageBreakCls = rIdx > 0 ? 'print:break-before-page' : '';
+
+          return `
+            <div class="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-none p-4 sm:p-5 space-y-4 ${pageBreakCls}">
+              <!-- Top Header: Full Child Personal Information -->
+              <div class="flex flex-wrap items-start justify-between gap-2 border-b-2 border-cho-blue-900 dark:border-sky-500 pb-2.5">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Personal Immunization Data Sheet &bull; Record #${this.escapeHtml(recId)}</div>
+                  <h4 class="text-lg font-black text-cho-blue-900 dark:text-sky-300 uppercase truncate">${this.escapeHtml(childName)}</h4>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${sexBadge}
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3">
+                <div><span class="block text-[9.5px] font-bold uppercase text-slate-400">Barangay</span><span class="font-bold text-slate-800 dark:text-slate-100">${this.escapeHtml(brgy)}</span></div>
+                <div><span class="block text-[9.5px] font-bold uppercase text-slate-400">Registration Date</span><span class="font-bold text-slate-800 dark:text-slate-100">${this.escapeHtml(regDate)}</span></div>
+                <div><span class="block text-[9.5px] font-bold uppercase text-slate-400">Age</span><span class="font-bold text-slate-800 dark:text-slate-100">${this.escapeHtml(age)}</span></div>
+                <div><span class="block text-[9.5px] font-bold uppercase text-slate-400">Record ID</span><span class="font-money font-bold text-slate-800 dark:text-slate-100">${this.escapeHtml(recId)}</span></div>
+              </div>
+
+              <!-- Directly below on the same page: Vertical Immunization Status Table (auto-flows to next page if long) -->
+              <div class="overflow-x-auto border border-slate-300 dark:border-slate-700">
+                <table class="w-full text-xs text-center border-collapse">
+                  <thead class="bg-cho-blue-900 text-white uppercase text-[10px]">
+                    <tr>
+                      <th class="px-3 py-2 font-bold border-r border-cho-blue-800 w-12">#</th>
+                      <th class="px-3 py-2 font-bold border-r border-cho-blue-800 text-left">${this.formatPrintHeaderCell('Vaccine / Antigen')}</th>
+                      <th class="px-3 py-2 font-bold">${this.formatPrintHeaderCell('Status')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    ${vaccineCols.map(({ label, idx }, vIdx) => `
+                      <tr class="odd:bg-white even:bg-slate-50/70 dark:odd:bg-slate-900 dark:even:bg-slate-800/50 break-inside-avoid">
+                        <td class="px-3 py-2 font-money text-slate-500 border-r border-slate-200 dark:border-slate-700">${vIdx + 1}</td>
+                        <td class="px-3 py-2 text-left font-bold text-slate-800 dark:text-slate-100 border-r border-slate-200 dark:border-slate-700">${this.escapeHtml(label)}</td>
+                        <td class="px-3 py-2 text-center">${this.formatPrintBodyCell(row[idx], 'STATUS')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+  // END - buildNewbornChildCardsHtml
+
   // START - renderPrintPreview: Populates #cho-exports-print-sheet KPIs & sections
   renderPrintPreview(bundle, previewLimit = '25') {
     const dateEl = document.getElementById('cho-exports-print-date');
@@ -533,50 +730,75 @@ export class ExportsPreviewRenderer {
     const sectionsEl = document.getElementById('cho-exports-print-sections');
     if (!sectionsEl) return;
 
-    const scopeLabel = bundle.categoryLabel || 'Regional Population';
+    const scopeLabel = bundle.categoryLabel || 'Local Population';
 
     if (dateEl) dateEl.textContent = bundle.generatedAt;
     if (scopeEl) scopeEl.textContent = scopeLabel;
     if (totalEl) totalEl.textContent = bundle.totalRows.toLocaleString();
 
+    const kpiThemes = [
+      'bg-[#0f3b82] border-[#0b2a5b] text-white',
+      'bg-[#007a64] border-[#006347] text-white',
+      'bg-[#d97706] border-[#b45309] text-white',
+      'bg-[#be123c] border-[#9f1239] text-white',
+      'bg-[#0284c7] border-[#0369a1] text-white',
+      'bg-[#4338ca] border-[#3730a3] text-white'
+    ];
+
     if (kpisEl) {
-      kpisEl.innerHTML = bundle.sheets.map((s) => `
-        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">${this.escapeHtml(s.sheetName)}</div>
-          <div class="text-xl font-black font-money text-cho-blue-900 mt-0.5">${s.rows.length.toLocaleString()}</div>
-          <div class="text-[10px] font-medium text-slate-400">rows ready to export</div>
-        </div>
-      `).join('');
+      const totalSheets = bundle.sheets.length;
+      kpisEl.innerHTML = bundle.sheets.map((s, idx) => {
+        const theme = kpiThemes[idx % kpiThemes.length];
+        const spanFull = totalSheets % 2 === 1 && idx === totalSheets - 1 ? 'col-span-2' : '';
+        return `
+          <div class="p-4 sm:p-5 rounded-none border ${theme} ${spanFull} shadow-xs flex flex-col justify-between min-h-[104px]">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-white/90 truncate">${this.escapeHtml(s.sheetName)}</div>
+            <div class="text-2xl sm:text-3xl font-black font-money text-white tracking-tight mt-1">${s.rows.length.toLocaleString()}</div>
+            <div class="text-[11px] font-medium text-white/80 mt-0.5">rows ready to export</div>
+          </div>
+        `;
+      }).join('');
     }
 
+    const isCenteredCol = (hdr) => /SEX|STATUS|FIC|CIC|COMPLETED|INJECT|HEPB|BCG|DPT|OPV|IPV|PCV|MCV|%|COV|PCT/.test(String(hdr || '').toUpperCase());
+
     const limitNum = previewLimit === 'ALL' ? Infinity : Number(previewLimit || 15);
-    sectionsEl.innerHTML = bundle.sheets.map((sheet) => {
+    sectionsEl.innerHTML = bundle.sheets.map((sheet, sheetIdx) => {
       const slice = sheet.rows.slice(0, limitNum);
       const hiddenCount = Math.max(0, sheet.rows.length - slice.length);
-      return `
-        <div class="space-y-2 break-inside-avoid">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-black uppercase tracking-wide text-cho-blue-900">${this.escapeHtml(sheet.sheetName)}</h3>
-            <span class="text-[11px] font-semibold text-slate-500">
-              Showing ${slice.length} of ${sheet.rows.length} rows
-            </span>
-          </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-lg">
-            <table class="w-full text-xs text-left border-collapse">
-              <thead class="bg-cho-blue-900 text-white uppercase text-[10px]">
+      const pageBreakCls = sheetIdx > 0 ? 'print:break-before-page print:pt-4' : '';
+      const isNewbornsSheet = /NEWBORN|TCL/i.test(sheet.sheetName);
+      const useNbCards = isNewbornsSheet && (bundle.nbPrintMode === 'cards');
+      const sectionCls = isNewbornsSheet && !useNbCards ? 'cho-print-newborns' : '';
+      const bodyHtml = useNbCards
+        ? this.buildNewbornChildCardsHtml(sheet, slice)
+        : `
+          <div class="w-full overflow-x-auto border border-slate-300 dark:border-slate-700 rounded-none print:overflow-visible">
+            <table class="w-full text-[11px] text-center border-collapse table-auto print:text-[9px]">
+              <thead class="bg-cho-blue-900 text-white uppercase text-[9.5px] leading-tight">
                 <tr>
-                  ${sheet.headers.map((h) => `<th class="px-2.5 py-2 font-bold whitespace-nowrap border-r border-cho-blue-800 last:border-r-0">${this.escapeHtml(h)}</th>`).join('')}
+                  ${sheet.headers.map((h) => `<th class="px-2 py-2 font-bold border-r border-cho-blue-800 last:border-r-0 break-words align-middle text-center">${this.formatPrintHeaderCell(h)}</th>`).join('')}
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 bg-white">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
                 ${slice.map((row) => `
-                  <tr class="odd:bg-white even:bg-slate-50/70">
-                    ${row.map((cell) => `<td class="px-2.5 py-1.5 whitespace-nowrap text-slate-700 border-r border-slate-100 last:border-r-0">${this.escapeHtml(cell)}</td>`).join('')}
+                  <tr class="odd:bg-white even:bg-slate-50/70 dark:odd:bg-slate-900 dark:even:bg-slate-800/50 hover:bg-sky-50/60 dark:hover:bg-slate-800 transition-colors">
+                    ${row.map((cell, cIdx) => `<td class="px-2 py-1.5 text-slate-700 dark:text-slate-200 border-r border-slate-200/80 dark:border-slate-800 last:border-r-0 break-words align-middle text-center">${this.formatPrintBodyCell(cell, sheet.headers[cIdx])}</td>`).join('')}
                   </tr>
                 `).join('')}
               </tbody>
             </table>
           </div>
+        `;
+      return `
+        <div class="space-y-2 break-inside-avoid-page ${pageBreakCls} ${sectionCls}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black uppercase tracking-wide text-cho-blue-900 dark:text-sky-300">${this.escapeHtml(sheet.sheetName)}</h3>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              Showing ${slice.length} of ${sheet.rows.length} rows
+            </span>
+          </div>
+          ${bodyHtml}
           ${hiddenCount > 0 ? `<p class="text-[11px] text-slate-400 italic">+ ${hiddenCount.toLocaleString()} more row(s) included in full Excel &amp; CSV download.</p>` : ''}
         </div>
       `;
@@ -1140,10 +1362,22 @@ export class ExportsFileExporter {
   }
   // END - exportCsv
 
-  // START - directPrint: Switches to print preview layout and opens browser print dialog
-  directPrint(switchToPrintFn) {
+  // START - directPrint: Expands print layout to ALL rows, opens print dialog, then restores fast preview limit
+  directPrint(switchToPrintFn, expandAllFn, restorePreviewFn) {
     switchToPrintFn?.();
-    setTimeout(() => window.print(), 120);
+    expandAllFn?.();
+
+    const cleanup = () => {
+      window.removeEventListener('afterprint', cleanup);
+      restorePreviewFn?.();
+    };
+    window.addEventListener('afterprint', cleanup, { once: true });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.print();
+      });
+    });
   }
   // END - directPrint
 }
@@ -1159,7 +1393,7 @@ export const ExportsDataModule = {
   exporter: new ExportsFileExporter(),
   activeTab: 'print',
   config: {
-    category: 'regional',
+    category: 'all',
     popScope: 'both',
     popSex: 'both',
     charts: ['outpatient', 'barangay', 'services', 'antigens'],
@@ -1184,10 +1418,46 @@ export const ExportsDataModule = {
   init() {
     if (!document.getElementById('cho-exports-main-container')) return;
     this.bindEvents();
+    this.bindCategoryTabs();
     this.refreshAll();
     window.addEventListener('cho:local-population-updated', () => this.refreshAll());
   },
   // END - init
+
+  // START - bindCategoryTabs: Syncs straight Flowbite category tabs with #drawer-exports-config & refreshes preview
+  bindCategoryTabs() {
+    const tabBtns = document.querySelectorAll('[data-export-cat-tab]');
+    if (!tabBtns.length) return;
+
+    const updateTabUI = (activeCat) => {
+      tabBtns.forEach((btn) => {
+        const isActive = btn.dataset.exportCatTab === activeCat;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'inline-flex items-center px-4 py-2.5 border-b-2 border-cho-blue-900 text-cho-blue-900 dark:border-sky-400 dark:text-sky-300 whitespace-nowrap cursor-pointer transition-colors'
+          : 'inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors';
+      });
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.exportCatTab || 'population';
+        this.config.category = cat;
+        updateTabUI(cat);
+
+        // Keep #drawer-exports-config radio in sync without modifying its flow
+        const drawerRadio = document.querySelector(`#drawer-exports-config input[name="export_category"][value="${cat}"]`);
+        if (drawerRadio) {
+          drawerRadio.checked = true;
+          drawerRadio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        this.refreshAll();
+      });
+    });
+
+    updateTabUI(this.config.category);
+  },
+  // END - bindCategoryTabs
 
   // START - bindEvents: Wires preview tabs, Direct Print, Excel, CSV, and Copy buttons
   bindEvents() {
@@ -1196,7 +1466,19 @@ export const ExportsDataModule = {
     });
 
     document.getElementById('cho-exports-btn-print')?.addEventListener('click', () => {
-      this.exporter.directPrint(() => this.switchTab('print'));
+      this.exporter.directPrint(
+        () => this.switchTab('print'),
+        () => {
+          if (this.currentBundle) {
+            this.renderer.renderPrintPreview(this.currentBundle, 'ALL');
+          }
+        },
+        () => {
+          if (this.currentBundle) {
+            this.renderer.renderPrintPreview(this.currentBundle, this.config.previewLimit || '15');
+          }
+        }
+      );
     });
 
     document.getElementById('cho-exports-btn-excel')?.addEventListener('click', async (e) => {
@@ -1255,9 +1537,44 @@ export const ExportsDataModule = {
   },
   // END - switchTab
 
-  // START - applyConfig: Updates active export configuration and refreshes all 3 previews
+  // START - getNewbornRecords: Returns raw newborn TCL records for the Advanced Config child search picker
+  getNewbornRecords() {
+    return Array.isArray(MOCK_NIP_NEWBORNS_RECORDS) ? MOCK_NIP_NEWBORNS_RECORDS : [];
+  },
+  // END - getNewbornRecords
+
+  // START - syncCategoryTabFromConfig: Moves user to the configured category tab and disables All / General when a specific category is active
+  syncCategoryTabFromConfig(activeCat) {
+    const tabBtns = document.querySelectorAll('[data-export-cat-tab]');
+    const allTabBtn = document.getElementById('cho-exports-cat-tab-all');
+    const isSpecific = activeCat && activeCat !== 'all';
+
+    if (allTabBtn) {
+      allTabBtn.disabled = isSpecific;
+      allTabBtn.setAttribute('aria-disabled', String(isSpecific));
+      allTabBtn.title = isSpecific
+        ? 'Disabled while a specific category is configured — choose All / General Report in Configure to unlock.'
+        : '';
+    }
+
+    tabBtns.forEach((btn) => {
+      const isActive = btn.dataset.exportCatTab === activeCat;
+      btn.setAttribute('aria-selected', String(isActive));
+      if (btn.disabled) {
+        btn.className = 'inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-300 dark:text-slate-600 whitespace-nowrap opacity-50 cursor-not-allowed transition-colors';
+      } else if (isActive) {
+        btn.className = 'inline-flex items-center px-4 py-2.5 border-b-2 border-cho-blue-900 text-cho-blue-900 dark:border-sky-400 dark:text-sky-300 whitespace-nowrap cursor-pointer transition-colors';
+      } else {
+        btn.className = 'inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors';
+      }
+    });
+  },
+  // END - syncCategoryTabFromConfig
+
+  // START - applyConfig: Updates active export configuration, syncs category tab lock state, and refreshes all 3 previews
   applyConfig(nextConfig) {
     this.config = { ...this.config, ...nextConfig };
+    this.syncCategoryTabFromConfig(this.config.category);
     this.refreshAll();
   },
   // END - applyConfig

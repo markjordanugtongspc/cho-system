@@ -180,7 +180,7 @@ export class FlowbiteSelectDropdown {
     button.id = btnId;
     button.setAttribute('aria-haspopup', 'listbox');
     button.setAttribute('aria-expanded', 'false');
-    button.className = 'w-full inline-flex items-center justify-between gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer transition-colors';
+    button.className = 'w-full inline-flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium rounded-lg focus:ring-2 focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2.5 cursor-pointer transition-colors';
     button.innerHTML = `
       <span id="${labelId}" class="truncate text-left"></span>
       <svg class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -191,11 +191,11 @@ export class FlowbiteSelectDropdown {
     const menu = document.createElement('div');
     menu.id = menuId;
     menu.dataset.popoverOpen = 'false';
-    menu.className = 'z-50 hidden absolute left-0 mt-1.5 min-w-full w-max max-w-[280px] bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden cho-popover-menu';
+    menu.className = 'z-50 hidden absolute left-0 mt-1.5 min-w-full w-max max-w-[280px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden cho-popover-menu';
 
     const ul = document.createElement('ul');
     ul.id = listId;
-    ul.className = 'p-1.5 text-xs sm:text-sm text-slate-700 font-medium max-h-60 overflow-y-auto space-y-0.5';
+    ul.className = 'p-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium max-h-60 overflow-y-auto space-y-0.5';
     ul.setAttribute('aria-labelledby', btnId);
     menu.appendChild(ul);
 
@@ -231,9 +231,9 @@ export class FlowbiteSelectDropdown {
             <button type="button"
                     id="${escapeHtml(optId)}"
                     data-select-opt-val="${escapeHtml(opt.value)}"
-                    class="w-full inline-flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${isSelected ? 'bg-cho-blue-50 text-cho-blue-900 font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-cho-blue-800'}">
+                    class="w-full inline-flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${isSelected ? 'bg-cho-blue-50 dark:bg-cho-blue-900/50 text-cho-blue-900 dark:text-sky-200 font-semibold' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-cho-blue-800 dark:hover:text-white'}">
               <span class="truncate">${escapeHtml(opt.textContent)}</span>
-              ${isSelected ? '<svg class="w-3.5 h-3.5 text-cho-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>' : ''}
+              ${isSelected ? '<svg class="w-3.5 h-3.5 text-cho-blue-700 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>' : ''}
             </button>
           </li>
         `;

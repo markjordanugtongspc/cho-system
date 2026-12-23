@@ -34,8 +34,8 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-cho-drawer-target="drawer-exports-config"
                     data-drawer-placement="right"
                     aria-controls="drawer-exports-config"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
-                <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-xl shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
+                <svg class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m-6 8a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4"/>
                 </svg>
                 <span data-i18n="exports.configure">Configure</span>
@@ -88,7 +88,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-i18n="exports.tabExcel"
                     role="tab"
                     aria-selected="false"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-colors duration-150 cho-pressable cursor-pointer">
+                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-cho-blue-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">
                 Excel Preview
             </button>
             <button type="button"
@@ -97,18 +97,63 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-i18n="exports.tabCsv"
                     role="tab"
                     aria-selected="false"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-cho-blue-900 hover:bg-white transition-colors duration-150 cho-pressable cursor-pointer">
+                    class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-cho-blue-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors duration-150 cho-pressable cursor-pointer whitespace-nowrap">
                 CSV Preview
             </button>
         </div>
 
-        <span id="cho-exports-status-text" data-i18n="exports.loadingSnapshot" class="text-xs font-medium text-slate-500">
+        <span id="cho-exports-status-text" data-i18n="exports.loadingSnapshot" class="text-xs font-medium text-slate-500 dark:text-slate-400">
             Loading portal data snapshot...
         </span>
     </div>
 
-    <!-- MODULAR EXPORT PREVIEW LAYOUTS -->
-    <div id="cho-exports-preview-stage" class="space-y-4">
+    <!-- FLOWBITE CATEGORY TABS (Default: Local Population) -->
+    <div id="cho-exports-category-tabs-wrap" class="border-b border-slate-300 dark:border-slate-700 print:hidden">
+        <ul id="cho-exports-category-tabs"
+            role="tablist"
+            aria-label="Export report categories"
+            class="flex flex-nowrap -mb-px text-xs sm:text-sm font-bold text-center overflow-x-auto cho-no-scrollbar">
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-all" data-export-cat-tab="all" role="tab" aria-selected="true"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-cho-blue-900 text-cho-blue-900 dark:border-sky-400 dark:text-sky-300 whitespace-nowrap cursor-pointer transition-colors">
+                    All / General
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-population" data-export-cat-tab="population" role="tab" aria-selected="false"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors">
+                    Local Population
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-regional" data-export-cat-tab="regional" role="tab" aria-selected="false"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors">
+                    Regional Population
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-charts" data-export-cat-tab="charts" role="tab" aria-selected="false"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors">
+                    Dashboard Charts
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-newborns" data-export-cat-tab="newborns" role="tab" aria-selected="false"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors">
+                    Newborns (TCL)
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" id="cho-exports-cat-tab-quarterly" data-export-cat-tab="quarterly" role="tab" aria-selected="false"
+                        class="inline-flex items-center px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-cho-blue-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-white dark:hover:border-slate-600 whitespace-nowrap cursor-pointer transition-colors">
+                    Quarterly Reports
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- MODULAR EXPORT PREVIEW LAYOUTS (Responsive frame adapting to print-sheet size) -->
+    <div id="cho-exports-preview-stage" class="w-full overflow-x-auto rounded-none border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900/60 p-2 sm:p-4 space-y-4 print:p-0 print:m-0 print:border-0 print:bg-transparent print:overflow-visible">
         <?php require BASE_PATH . '/frontend/layouts/exports/print_preview.php'; ?>
         <?php require BASE_PATH . '/frontend/layouts/exports/excel_preview.php'; ?>
         <?php require BASE_PATH . '/frontend/layouts/exports/csv_preview.php'; ?>

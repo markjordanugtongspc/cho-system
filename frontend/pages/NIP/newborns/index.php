@@ -29,9 +29,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div id="cho-nip-pop-badge-wrap2" class="flex items-center gap-2">
             <button type="button"
                     id="cho-nip-pop-btn-add2"
-                    data-cho-drawer-target="drawer-nip-pop-add2"
+                    data-cho-drawer-target="drawer-nip-newborn-add"
                     data-drawer-placement="right"
-                    aria-controls="drawer-nip-pop-add2"
+                    aria-controls="drawer-nip-newborn-add"
                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#0c2854] hover:bg-[#091e40] sm:bg-cho-blue-900 sm:hover:bg-cho-blue-950 active:bg-cho-blue-950 focus:ring-4 focus:ring-cho-blue-300/40 rounded-full sm:rounded-xl shadow-xs transition-colors cursor-pointer cho-pressable">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -1626,28 +1626,28 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
 </div>
 
 <!-- =============================================================================
-     FLOWBITE RIGHT DRAWER 1: ADD BARANGAY POPULATION ENTRY
+     FLOWBITE RIGHT DRAWER 1: ADD INFANT / CHILD ENTRY (NEWBORN TCL)
      ============================================================================= -->
-<div id="drawer-nip-pop-add2"
+<div id="drawer-nip-newborn-add"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-800 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
      tabindex="-1"
-     aria-labelledby="drawer-nip-pop-add-label2"
+     aria-labelledby="drawer-nip-newborn-add-label"
      aria-hidden="true">
 
     <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-pop-add-label2" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
-                <svg class="w-5 h-5 text-cho-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <h5 id="drawer-nip-newborn-add-label" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                <svg class="w-5 h-5 text-cho-blue-900 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
-                Add Infant / Child Entry
+                <span data-i18n="nip.newbornDrawer.title">Add Infant / Child Entry</span>
             </h5>
             <button type="button"
                     id="tcl-add-close"
-                    data-cho-drawer-hide="drawer-nip-pop-add2"
-                    aria-controls="drawer-nip-pop-add2"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                    data-cho-drawer-hide="drawer-nip-newborn-add"
+                    aria-controls="drawer-nip-newborn-add"
+                    class="text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
                 <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
@@ -1655,20 +1655,20 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
         </div>
 
-        <p class="text-xs text-slate-500 leading-relaxed">
-            Adds a new infant or child record (0&ndash;12 months) to the <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700 font-mono">Target Client List</code> registry.
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <span data-i18n="nip.newbornDrawer.subtitlePrefix">Adds a new infant or child record (0&ndash;12 months) to the</span> <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-700 dark:text-slate-200 font-mono">Target Client List</code> <span data-i18n="nip.newbornDrawer.subtitleSuffix">registry.</span>
         </p>
 
-        <form id="nip-pop-add-form2" class="space-y-3.5">
+        <form id="nip-newborn-add-form" class="space-y-3.5">
             <div>
-                <label for="tcl-add-child" class="block mb-1.5 text-sm font-semibold text-slate-700">Name of Child</label>
+                <label for="tcl-add-child" data-i18n="nip.newbornDrawer.childName" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Name of Child</label>
                 <input type="text" id="tcl-add-child" placeholder="e.g. Al-Amin M. Macaraya" required
-                       class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                       class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
             </div>
 
             <!-- Searchable Marawi City Barangay with Flowbite Dropdown -->
             <div class="relative">
-                <label for="tcl-add-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality (Marawi City)</label>
+                <label for="tcl-add-barangay" data-i18n="nip.newbornDrawer.barangayLabel" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1678,46 +1678,47 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     <input type="text"
                            id="tcl-add-barangay"
                            autocomplete="off"
+                           data-i18n-placeholder="nip.newbornDrawer.searchBarangays"
                            placeholder="Search 96 Marawi City barangays..."
                            required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                     <button type="button"
                             id="tcl-brgy-toggle"
                             aria-label="Toggle barangay list"
-                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer dark:hover:text-slate-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
                 <div id="tcl-brgy-dropdown"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:divide-slate-700/80">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label for="tcl-add-reg-date" class="block mb-1.5 text-sm font-semibold text-slate-700">Date of Registration</label>
+                    <label for="tcl-add-reg-date" data-i18n="nip.newbornDrawer.regDate" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Date of Registration</label>
                     <input type="date" id="tcl-add-reg-date" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                 </div>
                 <div>
-                    <label for="tcl-add-dob" class="block mb-1.5 text-sm font-semibold text-slate-700">Date of Birth</label>
+                    <label for="tcl-add-dob" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Date of Birth</label>
                     <input type="date" id="tcl-add-dob" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                 </div>
             </div>
 
             <!-- Sex Flowbite Dropdown with Colored SVG Icon -->
             <div class="relative">
-                <label for="tcl-sex-btn" class="block mb-1.5 text-sm font-semibold text-slate-700">Sex</label>
+                <label for="tcl-sex-btn" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Sex</label>
                 <input type="hidden" id="tcl-add-sex" value="Male" />
                 <button type="button"
                         id="tcl-sex-btn"
                         aria-haspopup="listbox"
                         aria-expanded="false"
-                        class="w-full flex items-center justify-between bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2 cursor-pointer">
-                    <span id="tcl-sex-display" class="inline-flex items-center gap-2 font-medium text-slate-900">
+                        class="w-full flex items-center justify-between bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2 cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                    <span id="tcl-sex-display" class="inline-flex items-center gap-2 font-medium text-slate-900 dark:text-white">
                         <svg class="w-4 h-4 text-sky-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M19 5l-5.4 5.4" />
@@ -1732,9 +1733,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </button>
                 <div id="tcl-sex-dropdown"
                      role="listbox"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-1 space-y-0.5">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-1 space-y-0.5 dark:bg-slate-900 dark:border-slate-800">
                     <button type="button" id="tcl-sex-opt-male" data-sex-value="Male"
-                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer">
+                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer dark:text-slate-100 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-sky-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M19 5l-5.4 5.4" />
@@ -1744,7 +1745,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         <span>Male</span>
                     </button>
                     <button type="button" id="tcl-sex-opt-female" data-sex-value="Female"
-                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer">
+                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer dark:text-slate-100 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-pink-500 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M12 14v7" />
@@ -1756,315 +1757,315 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
 
             <!-- At-Birth Vaccines -->
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2.5">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2.5 dark:bg-slate-800 dark:border-slate-800">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">At-Birth Vaccines</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">At-Birth Vaccines</span>
                     <span class="text-[11px] font-medium text-slate-400">Immunization I</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label for="tcl-add-bcg" class="block mb-1.5 text-sm font-semibold text-slate-700">BCG Status</label>
+                        <label for="tcl-add-bcg" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">BCG Status</label>
                         <select id="tcl-add-bcg"
-                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5">
+                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                             <option value="NOT YET">NOT YET</option>
                             <option value="INJECTED">INJECTED</option>
                         </select>
                     </div>
                     <div>
-                        <label for="tcl-add-vax-date" class="block mb-1.5 text-sm font-semibold text-slate-700">BCG Date</label>
+                        <label for="tcl-add-vax-date" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">BCG Date</label>
                         <input type="date" id="tcl-add-vax-date"
-                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                     </div>
                 </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                            <label for="tcl-add-hepa" class="block mb-1.5 text-sm font-semibold text-slate-700">Hepa - B Status</label>
+                            <label for="tcl-add-hepa" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Hepa - B Status</label>
                             <select id="tcl-add-hepa"
-                                    class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5">
+                                    class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-hepa-date" class="block mb-1.5 text-sm font-semibold text-slate-700">Hepa - B Date</label>
+                            <label for="tcl-add-hepa-date" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Hepa - B Date</label>
                             <input type="date" id="tcl-add-hepa-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
             </div>
 
             <!-- Routine Infant Doses -->
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3 dark:bg-slate-800 dark:border-slate-800">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Routine Infant Doses</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Routine Infant Doses</span>
                     <span class="text-[11px] font-medium text-slate-400">Immunization II</span>
                 </div>
 
                 <!-- DPT-HiB-HepB -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">DPT-HiB-HepB</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">DPT-HiB-HepB</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-dpt1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
+                            <label for="tcl-add-dpt1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
                             <select id="tcl-add-dpt1"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-dpt1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
+                            <label for="tcl-add-dpt1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
                             <input type="date" id="tcl-add-dpt1-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-dpt2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
+                            <label for="tcl-add-dpt2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
                             <select id="tcl-add-dpt2"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-dpt2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
+                            <label for="tcl-add-dpt2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
                             <input type="date" id="tcl-add-dpt2-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-dpt3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
+                            <label for="tcl-add-dpt3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
                             <select id="tcl-add-dpt3"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-dpt3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
+                            <label for="tcl-add-dpt3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
                             <input type="date" id="tcl-add-dpt3-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- OPV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">OPV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">OPV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-opv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
+                            <label for="tcl-add-opv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
                             <select id="tcl-add-opv1"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-opv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
+                            <label for="tcl-add-opv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
                             <input type="date" id="tcl-add-opv1-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-opv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
+                            <label for="tcl-add-opv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
                             <select id="tcl-add-opv2"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-opv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
+                            <label for="tcl-add-opv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
                             <input type="date" id="tcl-add-opv2-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-opv3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
+                            <label for="tcl-add-opv3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
                             <select id="tcl-add-opv3"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-opv3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
+                            <label for="tcl-add-opv3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
                             <input type="date" id="tcl-add-opv3-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- PCV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">PCV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">PCV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-pcv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
+                            <label for="tcl-add-pcv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
                             <select id="tcl-add-pcv1"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-pcv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
+                            <label for="tcl-add-pcv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
                             <input type="date" id="tcl-add-pcv1-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-pcv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
+                            <label for="tcl-add-pcv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
                             <select id="tcl-add-pcv2"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-pcv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
+                            <label for="tcl-add-pcv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
                             <input type="date" id="tcl-add-pcv2-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-pcv3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
+                            <label for="tcl-add-pcv3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
                             <select id="tcl-add-pcv3"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-pcv3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
+                            <label for="tcl-add-pcv3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
                             <input type="date" id="tcl-add-pcv3-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- IPV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">IPV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">IPV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-ipv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
+                            <label for="tcl-add-ipv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
                             <select id="tcl-add-ipv1"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-ipv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
+                            <label for="tcl-add-ipv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
                             <input type="date" id="tcl-add-ipv1-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-ipv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
+                            <label for="tcl-add-ipv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
                             <select id="tcl-add-ipv2"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-ipv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
+                            <label for="tcl-add-ipv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
                             <input type="date" id="tcl-add-ipv2-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- MCV1 (9 mos) -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">MCV1 (9 mos)</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">MCV1 (9 mos)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-mcv1" class="block mb-1 text-xs font-semibold text-slate-600">Dose Status</label>
+                            <label for="tcl-add-mcv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Status</label>
                             <select id="tcl-add-mcv1"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-mcv1-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
+                            <label for="tcl-add-mcv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
                             <input type="date" id="tcl-add-mcv1-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- MCV2 (12 mos) -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">MCV2 (12 mos)</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">MCV2 (12 mos)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-mcv2" class="block mb-1 text-xs font-semibold text-slate-600">Dose Status</label>
+                            <label for="tcl-add-mcv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Status</label>
                             <select id="tcl-add-mcv2"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-mcv2-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
+                            <label for="tcl-add-mcv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
                             <input type="date" id="tcl-add-mcv2-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- CPAB (Child Protected at Birth) -->
-                <div class="space-y-1.5 pt-2 border-t border-slate-200/80">
-                    <div class="text-xs font-semibold text-slate-700">CPAB (Child Protected at Birth)</div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">CPAB (Child Protected at Birth)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-cpab" class="block mb-1 text-xs font-semibold text-slate-600">CPAB Status</label>
+                            <label for="tcl-add-cpab" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">CPAB Status</label>
                             <select id="tcl-add-cpab"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="9a">TT2/Td2 given to the mother a month prior to delivery (for mother pregnant for the first time) (9a)</option>
                                 <option value="9b">TT3/Td3 to TT5/Td5 (or TT1/Td1 to TT5/Td5) given to the mother anytime prior to delivery (9b)</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-cpab-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
+                            <label for="tcl-add-cpab-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
                             <input type="date" id="tcl-add-cpab-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- FIC (Fully Immunized Children - Auto-detected, Editable) -->
-                <div class="space-y-1.5 pt-2 border-t border-slate-200/80">
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-700">FIC (Fully Immunized Children)</span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">FIC (Fully Immunized Children)</span>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Auto-Sync</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-add-fic" class="block mb-1 text-xs font-semibold text-slate-600">FIC Status</label>
+                            <label for="tcl-add-fic" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">FIC Status</label>
                             <select id="tcl-add-fic"
-                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="COMPLETED">COMPLETED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-add-fic-date" class="block mb-1 text-xs font-semibold text-slate-600">Completion Date</label>
+                            <label for="tcl-add-fic-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Completion Date</label>
                             <input type="date" id="tcl-add-fic-date"
-                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                                   class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
@@ -2085,7 +2086,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </form>
     </div>
 
-    <div class="border-t border-slate-200 pt-3 text-xs text-slate-400 text-center">
+    <div class="border-t border-slate-200 pt-3 text-xs text-slate-400 text-center dark:border-slate-800">
         City Health Office Marawi &bull; Target Client List (0&ndash;12 Months)
     </div>
 </div>
@@ -2095,14 +2096,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-nip-pop-edit2"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[520px] md:w-[560px] max-w-full shadow-2xl flex flex-col justify-between dark:bg-slate-900 dark:border-slate-800"
      tabindex="-1"
      aria-labelledby="drawer-nip-pop-edit-label2"
      aria-hidden="true">
 
     <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h5 id="drawer-nip-pop-edit-label2" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <h5 id="drawer-nip-pop-edit-label2" class="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                 <svg class="w-5 h-5 text-cho-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                 </svg>
@@ -2112,7 +2113,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     id="tcl-edit-close"
                     data-cho-drawer-hide="drawer-nip-pop-edit2"
                     aria-controls="drawer-nip-pop-edit2"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer dark:hover:bg-slate-700 dark:hover:text-white">
                 <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
@@ -2120,22 +2121,22 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </button>
         </div>
 
-        <p class="text-xs text-slate-500 leading-relaxed">
-            Updates child details &amp; immunization doses for <span id="nip-pop-edit-row-badge2" class="font-semibold text-slate-700">Record #--</span> in the Target Client List.
+        <p class="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
+            Updates child details &amp; immunization doses for <span id="nip-pop-edit-row-badge2" class="font-semibold text-slate-700 dark:text-slate-200">Record #--</span> in the Target Client List.
         </p>
 
         <form id="nip-pop-edit-form2" class="space-y-3.5">
             <input type="hidden" id="tcl-edit-row-id" />
 
             <div>
-                <label for="tcl-edit-child" class="block mb-1.5 text-sm font-semibold text-slate-700">Name of Child</label>
+                <label for="tcl-edit-child" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Name of Child</label>
                 <input type="text" id="tcl-edit-child" placeholder="e.g. Al-Amin M. Macaraya" required
-                       class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                       class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
             </div>
 
             <!-- Searchable Marawi City Barangay with Flowbite Dropdown -->
             <div class="relative">
-                <label for="tcl-edit-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700">Barangay / Locality (Marawi City)</label>
+                <label for="tcl-edit-barangay" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Barangay / Locality (Marawi City)</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2147,44 +2148,44 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                            autocomplete="off"
                            placeholder="Search 96 Marawi City barangays..."
                            required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full ps-9 pe-8 py-2 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                     <button type="button"
                             id="tcl-edit-brgy-toggle"
                             aria-label="Toggle barangay list"
-                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+                            class="absolute inset-y-0 end-0 flex items-center pe-2.5 text-slate-400 hover:text-slate-700 cursor-pointer dark:hover:text-slate-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                 </div>
                 <div id="tcl-edit-brgy-dropdown"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:divide-slate-700/80">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label for="tcl-edit-reg-date" class="block mb-1.5 text-sm font-semibold text-slate-700">Date of Registration</label>
+                    <label for="tcl-edit-reg-date" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Date of Registration</label>
                     <input type="date" id="tcl-edit-reg-date" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                 </div>
                 <div>
-                    <label for="tcl-edit-dob" class="block mb-1.5 text-sm font-semibold text-slate-700">Date of Birth</label>
+                    <label for="tcl-edit-dob" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Date of Birth</label>
                     <input type="date" id="tcl-edit-dob" required
-                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                           class="bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
                 </div>
             </div>
 
             <!-- Sex Flowbite Dropdown with Colored SVG Icon -->
             <div class="relative">
-                <label for="tcl-edit-sex-btn" class="block mb-1.5 text-sm font-semibold text-slate-700">Sex</label>
+                <label for="tcl-edit-sex-btn" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Sex</label>
                 <input type="hidden" id="tcl-edit-sex" value="Male" />
                 <button type="button"
                         id="tcl-edit-sex-btn"
                         aria-haspopup="listbox"
                         aria-expanded="false"
-                        class="w-full flex items-center justify-between bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2 cursor-pointer">
-                    <span id="tcl-edit-sex-display" class="inline-flex items-center gap-2 font-medium text-slate-900">
+                        class="w-full flex items-center justify-between bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 px-3 py-2 cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                    <span id="tcl-edit-sex-display" class="inline-flex items-center gap-2 font-medium text-slate-900 dark:text-white">
                         <svg class="w-4 h-4 text-sky-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M19 5l-5.4 5.4" />
@@ -2199,9 +2200,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                 </button>
                 <div id="tcl-edit-sex-dropdown"
                      role="listbox"
-                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-1 space-y-0.5">
+                     class="hidden absolute left-0 right-0 mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-1 space-y-0.5 dark:bg-slate-900 dark:border-slate-800">
                     <button type="button" id="tcl-edit-sex-opt-male" data-sex-value="Male"
-                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer">
+                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer dark:text-slate-100 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-sky-600 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M19 5l-5.4 5.4" />
@@ -2211,7 +2212,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         <span>Male</span>
                     </button>
                     <button type="button" id="tcl-edit-sex-opt-female" data-sex-value="Female"
-                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer">
+                            class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer dark:text-slate-100 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-pink-500 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
                             <path d="M12 14v7" />
@@ -2223,285 +2224,285 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
 
             <!-- At-Birth Vaccines -->
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2.5">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2.5 dark:bg-slate-800 dark:border-slate-800">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">At-Birth Vaccines</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">At-Birth Vaccines</span>
                     <span class="text-[11px] font-medium text-slate-400">Immunization I</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label for="tcl-edit-bcg" class="block mb-1.5 text-sm font-semibold text-slate-700">BCG Status</label>
+                        <label for="tcl-edit-bcg" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">BCG Status</label>
                         <select id="tcl-edit-bcg"
-                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5">
+                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                             <option value="NOT YET">NOT YET</option>
                             <option value="INJECTED">INJECTED</option>
                         </select>
                     </div>
                     <div>
-                        <label for="tcl-edit-vax-date" class="block mb-1.5 text-sm font-semibold text-slate-700">BCG Date</label>
+                        <label for="tcl-edit-vax-date" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">BCG Date</label>
                         <input type="date" id="tcl-edit-vax-date"
-                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label for="tcl-edit-hepa" class="block mb-1.5 text-sm font-semibold text-slate-700">Hepa - B Status</label>
+                        <label for="tcl-edit-hepa" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Hepa - B Status</label>
                         <select id="tcl-edit-hepa"
-                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5">
+                                class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                             <option value="NOT YET">NOT YET</option>
                             <option value="INJECTED">INJECTED</option>
                         </select>
                     </div>
                     <div>
-                        <label for="tcl-edit-hepa-date" class="block mb-1.5 text-sm font-semibold text-slate-700">Hepa - B Date</label>
+                        <label for="tcl-edit-hepa-date" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">Hepa - B Date</label>
                         <input type="date" id="tcl-edit-hepa-date"
-                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5" />
+                               class="bg-white border border-slate-300 text-slate-900 text-base rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3.5 py-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                     </div>
                 </div>
             </div>
 
             <!-- Routine Infant Doses -->
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3 dark:bg-slate-800 dark:border-slate-800">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Routine Infant Doses</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Routine Infant Doses</span>
                     <span class="text-[11px] font-medium text-slate-400">Immunization II</span>
                 </div>
 
                 <!-- DPT-HiB-HepB -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">DPT-HiB-HepB</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">DPT-HiB-HepB</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-dpt1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
-                            <select id="tcl-edit-dpt1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-dpt1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
+                            <select id="tcl-edit-dpt1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-dpt1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
-                            <input type="date" id="tcl-edit-dpt1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-dpt1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
+                            <input type="date" id="tcl-edit-dpt1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-dpt2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
-                            <select id="tcl-edit-dpt2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-dpt2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
+                            <select id="tcl-edit-dpt2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-dpt2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
-                            <input type="date" id="tcl-edit-dpt2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-dpt2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
+                            <input type="date" id="tcl-edit-dpt2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-dpt3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
-                            <select id="tcl-edit-dpt3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-dpt3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
+                            <select id="tcl-edit-dpt3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-dpt3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
-                            <input type="date" id="tcl-edit-dpt3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-dpt3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
+                            <input type="date" id="tcl-edit-dpt3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- OPV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">OPV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">OPV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-opv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
-                            <select id="tcl-edit-opv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-opv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
+                            <select id="tcl-edit-opv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-opv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
-                            <input type="date" id="tcl-edit-opv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-opv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
+                            <input type="date" id="tcl-edit-opv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-opv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
-                            <select id="tcl-edit-opv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-opv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
+                            <select id="tcl-edit-opv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-opv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
-                            <input type="date" id="tcl-edit-opv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-opv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
+                            <input type="date" id="tcl-edit-opv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-opv3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
-                            <select id="tcl-edit-opv3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-opv3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
+                            <select id="tcl-edit-opv3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-opv3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
-                            <input type="date" id="tcl-edit-opv3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-opv3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
+                            <input type="date" id="tcl-edit-opv3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- PCV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">PCV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">PCV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-pcv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
-                            <select id="tcl-edit-pcv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-pcv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
+                            <select id="tcl-edit-pcv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-pcv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
-                            <input type="date" id="tcl-edit-pcv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-pcv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
+                            <input type="date" id="tcl-edit-pcv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-pcv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
-                            <select id="tcl-edit-pcv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-pcv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
+                            <select id="tcl-edit-pcv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-pcv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
-                            <input type="date" id="tcl-edit-pcv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-pcv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
+                            <input type="date" id="tcl-edit-pcv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-pcv3" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Status</label>
-                            <select id="tcl-edit-pcv3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-pcv3" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Status</label>
+                            <select id="tcl-edit-pcv3" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-pcv3-date" class="block mb-1 text-xs font-semibold text-slate-600">3rd Dose Date</label>
-                            <input type="date" id="tcl-edit-pcv3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-pcv3-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">3rd Dose Date</label>
+                            <input type="date" id="tcl-edit-pcv3-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- IPV -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">IPV</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">IPV</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-ipv1" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Status</label>
-                            <select id="tcl-edit-ipv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-ipv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Status</label>
+                            <select id="tcl-edit-ipv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-ipv1-date" class="block mb-1 text-xs font-semibold text-slate-600">1st Dose Date</label>
-                            <input type="date" id="tcl-edit-ipv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-ipv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">1st Dose Date</label>
+                            <input type="date" id="tcl-edit-ipv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-ipv2" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Status</label>
-                            <select id="tcl-edit-ipv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-ipv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Status</label>
+                            <select id="tcl-edit-ipv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-ipv2-date" class="block mb-1 text-xs font-semibold text-slate-600">2nd Dose Date</label>
-                            <input type="date" id="tcl-edit-ipv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-ipv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">2nd Dose Date</label>
+                            <input type="date" id="tcl-edit-ipv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- MCV1 (9 mos) -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">MCV1 (9 mos)</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">MCV1 (9 mos)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-mcv1" class="block mb-1 text-xs font-semibold text-slate-600">Dose Status</label>
-                            <select id="tcl-edit-mcv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-mcv1" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Status</label>
+                            <select id="tcl-edit-mcv1" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-mcv1-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
-                            <input type="date" id="tcl-edit-mcv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-mcv1-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
+                            <input type="date" id="tcl-edit-mcv1-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- MCV2 (12 mos) -->
                 <div class="space-y-1.5">
-                    <div class="text-xs font-semibold text-slate-700">MCV2 (12 mos)</div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">MCV2 (12 mos)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-mcv2" class="block mb-1 text-xs font-semibold text-slate-600">Dose Status</label>
-                            <select id="tcl-edit-mcv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-mcv2" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Status</label>
+                            <select id="tcl-edit-mcv2" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="INJECTED">INJECTED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-mcv2-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
-                            <input type="date" id="tcl-edit-mcv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-mcv2-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
+                            <input type="date" id="tcl-edit-mcv2-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- CPAB (Child Protected at Birth) -->
-                <div class="space-y-1.5 pt-2 border-t border-slate-200/80">
-                    <div class="text-xs font-semibold text-slate-700">CPAB (Child Protected at Birth)</div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">CPAB (Child Protected at Birth)</div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-cpab" class="block mb-1 text-xs font-semibold text-slate-600">CPAB Status</label>
-                            <select id="tcl-edit-cpab" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-cpab" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">CPAB Status</label>
+                            <select id="tcl-edit-cpab" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="9a">TT2/Td2 given to the mother a month prior to delivery (for mother pregnant for the first time) (9a)</option>
                                 <option value="9b">TT3/Td3 to TT5/Td5 (or TT1/Td1 to TT5/Td5) given to the mother anytime prior to delivery (9b)</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-cpab-date" class="block mb-1 text-xs font-semibold text-slate-600">Dose Date</label>
-                            <input type="date" id="tcl-edit-cpab-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-cpab-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Dose Date</label>
+                            <input type="date" id="tcl-edit-cpab-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
 
                 <!-- FIC (Fully Immunized Children - Auto-detected, Editable) -->
-                <div class="space-y-1.5 pt-2 border-t border-slate-200/80">
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-700">FIC (Fully Immunized Children)</span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">FIC (Fully Immunized Children)</span>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Auto-Sync</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="tcl-edit-fic" class="block mb-1 text-xs font-semibold text-slate-600">FIC Status</label>
-                            <select id="tcl-edit-fic" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2">
+                            <label for="tcl-edit-fic" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">FIC Status</label>
+                            <select id="tcl-edit-fic" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white">
                                 <option value="NOT YET">NOT YET</option>
                                 <option value="COMPLETED">COMPLETED</option>
                             </select>
                         </div>
                         <div>
-                            <label for="tcl-edit-fic-date" class="block mb-1 text-xs font-semibold text-slate-600">Completion Date</label>
-                            <input type="date" id="tcl-edit-fic-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2" />
+                            <label for="tcl-edit-fic-date" class="block mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">Completion Date</label>
+                            <input type="date" id="tcl-edit-fic-date" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-cho-blue-600 focus:border-cho-blue-600 block w-full px-3 py-2 dark:bg-slate-900 dark:border-slate-700 dark:text-white" />
                         </div>
                     </div>
                 </div>
@@ -2522,7 +2523,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </form>
     </div>
 
-    <div class="border-t border-slate-200 pt-3 text-xs text-slate-400 text-center">
+    <div class="border-t border-slate-200 pt-3 text-xs text-slate-400 text-center dark:border-slate-800">
         City Health Office Marawi &bull; Target Client List (0&ndash;12 Months)
     </div>
 </div>
@@ -2534,9 +2535,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      tabindex="-1"
      aria-hidden="true"
      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 sm:backdrop-blur-xs">
-    <div class="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-            <div class="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
+    <div class="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden dark:bg-slate-900 dark:border-slate-800">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <div class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                 <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -2547,7 +2548,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <button type="button"
                     id="nip-pop-delete-close-btn2"
                     aria-label="Close modal"
-                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                    class="text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer dark:hover:bg-slate-700 dark:hover:text-white">
                 <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
@@ -2555,11 +2556,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         </div>
 
         <div class="p-5 space-y-3">
-            <p class="text-sm text-slate-700 leading-relaxed">
-                Are you sure you want to delete <strong id="nip-pop-delete-barangay-name2" class="text-slate-900">--</strong> (<span id="nip-pop-delete-row-badge2" class="font-mono text-xs text-slate-600">Row --</span>)?
+            <p class="text-sm text-slate-700 leading-relaxed dark:text-slate-200">
+                Are you sure you want to delete <strong id="nip-pop-delete-barangay-name2" class="text-slate-900 dark:text-white">--</strong> (<span id="nip-pop-delete-row-badge2" class="font-mono text-xs text-slate-600 dark:text-slate-300">Row --</span>)?
             </p>
-            <p class="text-xs text-slate-500 leading-relaxed">
-                Only raw data cells in <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700 font-mono">MARAWI POP 2024</code> will be cleared. Any detected Excel formulas will remain intact, and you can add a new entry into this slot anytime.
+            <p class="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
+                Only raw data cells in <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700 font-mono dark:bg-slate-800 dark:text-slate-200">MARAWI POP 2024</code> will be cleared. Any detected Excel formulas will remain intact, and you can add a new entry into this slot anytime.
             </p>
 
             <input type="hidden" id="nip-pop-delete-row-index2" />
@@ -2569,10 +2570,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <div id="nip-pop-delete-feedback2" class="hidden"></div>
         </div>
 
-        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 dark:bg-slate-800 dark:border-slate-800">
             <button type="button"
                     id="nip-pop-delete-cancel-btn2"
-                    class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+                    class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700">
                 Cancel
             </button>
             <button type="button"
@@ -2595,19 +2596,19 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
      ============================================================================= -->
 <div id="drawer-tcl-infant2"
      data-cho-nip-drawer
-     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[500px] md:w-[540px] max-w-full shadow-2xl flex flex-col justify-between"
+     class="fixed top-0 right-0 z-50 h-dvh p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto transition-transform translate-x-full bg-white border-l border-slate-200 rounded-l-2xl w-full sm:w-[500px] md:w-[540px] max-w-full shadow-2xl flex flex-col justify-between dark:bg-slate-900 dark:border-slate-800"
      tabindex="-1"
      aria-labelledby="tcl-drawer-child-name2"
      aria-hidden="true">
 
     <div id="tcl-drawer-body2" class="space-y-5">
         <!-- Drawer Top Header: Child Name Title + Barangay Subtitle + Top-Right Close Button -->
-        <div id="tcl-drawer-header2" class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
+        <div id="tcl-drawer-header2" class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
             <div id="tcl-drawer-title-wrap2" class="min-w-0">
-                <h5 id="tcl-drawer-child-name2" class="text-lg sm:text-xl font-black font-heading text-slate-900 tracking-tight truncate">
+                <h5 id="tcl-drawer-child-name2" class="text-lg sm:text-xl font-black font-heading text-slate-900 tracking-tight truncate dark:text-white">
                     --
                 </h5>
-                <p id="tcl-drawer-child-meta2" class="text-xs text-slate-500 font-medium mt-0.5 flex items-center gap-1">
+                <p id="tcl-drawer-child-meta2" class="text-xs text-slate-500 font-medium mt-0.5 flex items-center gap-1 dark:text-slate-400">
                     --
                 </p>
             </div>
@@ -2615,7 +2616,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     id="drawer-tcl-infant-close-btn2"
                     data-cho-drawer-hide="drawer-tcl-infant2"
                     aria-controls="drawer-tcl-infant2"
-                    class="shrink-0 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer">
+                    class="shrink-0 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm w-8 h-8 inline-flex items-center justify-center transition-colors cursor-pointer dark:hover:bg-slate-700 dark:hover:text-white">
                 <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                 </svg>
@@ -2627,14 +2628,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <div id="tcl-drawer-tabs2"
              role="tablist"
              aria-label="Infant record sections"
-             class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 border border-slate-200/80 rounded-xl">
+             class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 border border-slate-200/80 rounded-xl dark:bg-slate-800 dark:border-slate-700/80">
             <button type="button"
                     id="tcl-tab-btn-overview2"
                     role="tab"
                     data-tcl-tab="overview"
                     aria-selected="true"
                     aria-controls="tcl-tab-panel-overview2"
-                    class="px-3 py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition-colors duration-150 cho-pressable cursor-pointer">
+                    class="px-3 py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition-colors duration-150 cho-pressable cursor-pointer dark:bg-slate-900 dark:text-white">
                 Overview
             </button>
             <button type="button"
@@ -2643,7 +2644,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-tcl-tab="imm1"
                     aria-selected="false"
                     aria-controls="tcl-tab-panel-imm1-2"
-                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer">
+                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer dark:text-slate-400 dark:hover:text-white">
                 Immunization I
             </button>
             <button type="button"
@@ -2652,16 +2653,16 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     data-tcl-tab="imm2"
                     aria-selected="false"
                     aria-controls="tcl-tab-panel-imm2-2"
-                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer">
+                    class="px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition-colors duration-150 cho-pressable cursor-pointer dark:text-slate-400 dark:hover:text-white">
                 Immunization II
             </button>
         </div>
 
         <!-- TAB PANEL 1: OVERVIEW (Default) -->
         <div id="tcl-tab-panel-overview2" role="tabpanel" aria-labelledby="tcl-tab-btn-overview2" class="space-y-4">
-            <div id="tcl-overview-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-3">
-                <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/80">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <div id="tcl-overview-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-3 dark:bg-slate-800/60 dark:border-slate-700">
+                <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/80 dark:border-slate-700/80">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                         Client Demographics
                         <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
@@ -2670,7 +2671,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </span>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white border border-slate-200/80 rounded-lg p-3">
+                    <div class="bg-white border border-slate-200/80 rounded-lg p-3 dark:bg-slate-900 dark:border-slate-700/80">
                         <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Sex</span>
                             <span id="tcl-overview-sex-icon2" class="inline-flex items-center">
@@ -2686,7 +2687,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <span id="tcl-overview-sex-badge2"></span>
                         </div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-lg p-3">
+                    <div class="bg-white border border-slate-200/80 rounded-lg p-3 dark:bg-slate-900 dark:border-slate-700/80">
                         <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Age</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2694,9 +2695,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M12 7v5l3 3" />
                             </svg>
                         </div>
-                        <div id="tcl-overview-age2" class="font-bold text-slate-900 mt-1.5">--</div>
+                        <div id="tcl-overview-age2" class="font-bold text-slate-900 mt-1.5 dark:text-white">--</div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-lg p-3">
+                    <div class="bg-white border border-slate-200/80 rounded-lg p-3 dark:bg-slate-900 dark:border-slate-700/80">
                         <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Date of Registration</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2707,9 +2708,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M9 15l2 2l4 -4" />
                             </svg>
                         </div>
-                        <div id="tcl-overview-reg2" class="font-bold text-slate-900 mt-1.5">--</div>
+                        <div id="tcl-overview-reg2" class="font-bold text-slate-900 mt-1.5 dark:text-white">--</div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-lg p-3">
+                    <div class="bg-white border border-slate-200/80 rounded-lg p-3 dark:bg-slate-900 dark:border-slate-700/80">
                         <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Date of Birth</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2718,14 +2719,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z" />
                             </svg>
                         </div>
-                        <div id="tcl-overview-dob2" class="font-bold text-slate-900 mt-1.5">--</div>
+                        <div id="tcl-overview-dob2" class="font-bold text-slate-900 mt-1.5 dark:text-white">--</div>
                     </div>
                 </div>
             </div>
 
-            <div id="tcl-overview-progress-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 space-y-2.5">
+            <div id="tcl-overview-progress-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-slate-700">
+                    <span class="inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                         Immunization Progress
                         <svg class="w-3.5 h-3.5 text-emerald-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M9 12l2 2l4 -4" />
@@ -2734,18 +2735,18 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                     </span>
                     <span id="tcl-overview-progress-count2" class="font-mono font-bold text-emerald-600">0 / 10 Doses</span>
                 </div>
-                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-800">
                     <div id="tcl-overview-progress-bar2" class="h-full w-full bg-emerald-600 rounded-full cho-progress-fill" style="transform: scaleX(0)"></div>
                 </div>
-                <p id="tcl-overview-progress-note2" class="text-[11px] text-slate-500">
+                <p id="tcl-overview-progress-note2" class="text-[11px] text-slate-500 dark:text-slate-400">
                     Switch to Immunization I or II above to inspect individual vaccine doses and vaccination dates.
                 </p>
             </div>
 
             <!-- Read-Only Clinical Notes Card (Editable via Edit Action) -->
-            <div id="tcl-overview-notes-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+            <div id="tcl-overview-notes-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 dark:bg-slate-800/60 dark:border-slate-700">
                 <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                         Health Worker Notes
                         <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
@@ -2754,11 +2755,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <path d="M9 16h6" />
                         </svg>
                     </span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-400">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-400 dark:bg-slate-900 dark:border-slate-800">
                         Read-only &bull; Edit via Action
                     </span>
                 </div>
-                <div id="tcl-overview-notes-text2" class="min-h-[125px] whitespace-pre-line text-xs text-slate-700 leading-relaxed bg-white border border-slate-200/80 rounded-lg p-3.5">
+                <div id="tcl-overview-notes-text2" class="min-h-[125px] whitespace-pre-line text-xs text-slate-700 leading-relaxed bg-white border border-slate-200/80 rounded-lg p-3.5 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-200">
                     --
                 </div>
             </div>
@@ -2767,7 +2768,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- TAB PANEL 2: IMMUNIZATION I (2x2 Grid: BCG & Hepa B-BD | Badge & Date) -->
         <div id="tcl-tab-panel-imm1-2" role="tabpanel" aria-labelledby="tcl-tab-btn-imm1-2" class="hidden space-y-3">
             <div class="flex items-center justify-between px-1">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                     At-Birth Vaccines
                     <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M17 3l4 4" />
@@ -2783,7 +2784,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
             <div id="tcl-imm1-grid2" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Cell 1: BCG Status -->
-                <div id="tcl-imm1-bcg-card2" class="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-center justify-between gap-2 shadow-xs">
+                <div id="tcl-imm1-bcg-card2" class="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-center justify-between gap-2 shadow-xs dark:bg-slate-900 dark:border-slate-700">
                     <div>
                         <div class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Vaccine</span>
@@ -2793,12 +2794,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M3 21l3 -3" />
                             </svg>
                         </div>
-                        <div class="text-sm font-black text-slate-900 mt-0.5">BCG</div>
+                        <div class="text-sm font-black text-slate-900 mt-0.5 dark:text-white">BCG</div>
                     </div>
                     <span id="tcl-imm1-bcg-badge2"></span>
                 </div>
                 <!-- Cell 2: BCG Date -->
-                <div id="tcl-imm1-bcg-date-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-3.5 flex flex-col justify-center">
+                <div id="tcl-imm1-bcg-date-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-3.5 flex flex-col justify-center dark:bg-slate-800/60 dark:border-slate-700">
                     <div class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         <span>Date of Vaccination</span>
                         <svg class="w-3 h-3 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2808,10 +2809,10 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <path d="M4 11h16" />
                         </svg>
                     </div>
-                    <div id="tcl-imm1-bcg-date2" class="text-sm font-bold text-slate-800 mt-0.5">&mdash;</div>
+                    <div id="tcl-imm1-bcg-date2" class="text-sm font-bold text-slate-800 mt-0.5 dark:text-slate-100">&mdash;</div>
                 </div>
                 <!-- Cell 3: Hepa B-BD Status -->
-                <div id="tcl-imm1-hepa-card2" class="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-center justify-between gap-2 shadow-xs">
+                <div id="tcl-imm1-hepa-card2" class="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-center justify-between gap-2 shadow-xs dark:bg-slate-900 dark:border-slate-700">
                     <div>
                         <div class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             <span>Vaccine</span>
@@ -2821,12 +2822,12 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                                 <path d="M3 21l3 -3" />
                             </svg>
                         </div>
-                        <div class="text-sm font-black text-slate-900 mt-0.5">Hepa - B</div>
+                        <div class="text-sm font-black text-slate-900 mt-0.5 dark:text-white">Hepa - B</div>
                     </div>
                     <span id="tcl-imm1-hepa-badge2"></span>
                 </div>
                 <!-- Cell 4: Hepa - B Date -->
-                <div id="tcl-imm1-hepa-date-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-3.5 flex flex-col justify-center">
+                <div id="tcl-imm1-hepa-date-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-3.5 flex flex-col justify-center dark:bg-slate-800/60 dark:border-slate-700">
                     <div class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         <span>Date of Vaccination</span>
                         <svg class="w-3 h-3 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2836,13 +2837,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <path d="M4 11h16" />
                         </svg>
                     </div>
-                    <div id="tcl-imm1-hepa-date2" class="text-sm font-bold text-slate-800 mt-0.5">&mdash;</div>
+                    <div id="tcl-imm1-hepa-date2" class="text-sm font-bold text-slate-800 mt-0.5 dark:text-slate-100">&mdash;</div>
                 </div>
 
                 <!-- Moved from Immunization II: DPT-HiB-HepB (1st, 2nd & 3rd Dose) -->
-                <div id="tcl-imm2-dpt-card2" class="sm:col-span-2 bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-dpt-card2" class="sm:col-span-2 bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>DPT-HiB-HepB</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M17 3l4 4" />
@@ -2852,13 +2853,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">3 Doses</span>
                     </div>
-                    <div id="tcl-imm2-dpt-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-dpt-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Moved from Immunization II: OPV (1st, 2nd & 3rd Dose) -->
-                <div id="tcl-imm2-opv-card2" class="sm:col-span-2 bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-opv-card2" class="sm:col-span-2 bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>OPV</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z" />
@@ -2866,14 +2867,14 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">3 Doses</span>
                     </div>
-                    <div id="tcl-imm2-opv-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-opv-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
             </div>
 
             <!-- Read-Only At-Birth Vaccine Notes Reader (Editable via Edit Action) -->
-            <div id="tcl-imm1-notes-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+            <div id="tcl-imm1-notes-card2" class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 dark:bg-slate-800/60 dark:border-slate-700">
                 <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                         At-Birth Immunization Notes
                         <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
@@ -2882,11 +2883,11 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                             <path d="M9 16h6" />
                         </svg>
                     </span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-400">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-400 dark:bg-slate-900 dark:border-slate-800">
                         Read-only &bull; Edit via Action
                     </span>
                 </div>
-                <div id="tcl-imm1-notes-text2" class="min-h-[125px] whitespace-pre-line text-xs text-slate-700 leading-relaxed bg-white border border-slate-200/80 rounded-lg p-3.5">
+                <div id="tcl-imm1-notes-text2" class="min-h-[125px] whitespace-pre-line text-xs text-slate-700 leading-relaxed bg-white border border-slate-200/80 rounded-lg p-3.5 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-200">
                     --
                 </div>
             </div>
@@ -2895,7 +2896,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
         <!-- TAB PANEL 3: IMMUNIZATION II (1x1 Big Grid Cards: DPT-HiB-HepB, OPV, PCV, IPV) -->
         <div id="tcl-tab-panel-imm2-2" role="tabpanel" aria-labelledby="tcl-tab-btn-imm2-2" class="hidden space-y-3">
             <div class="flex items-center justify-between px-1">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                     Routine Infant Doses
                     <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
@@ -2907,9 +2908,9 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             </div>
             <div id="tcl-imm2-grid2" class="grid grid-cols-1 gap-3">
                 <!-- Card 1: PCV (1st, 2nd & 3rd Dose) -->
-                <div id="tcl-imm2-pcv-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-pcv-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>PCV</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M17 3l4 4" />
@@ -2919,13 +2920,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">3 Doses</span>
                     </div>
-                    <div id="tcl-imm2-pcv-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-pcv-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Card 2: IPV (1st & 2nd Dose) -->
-                <div id="tcl-imm2-ipv-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-ipv-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>IPV</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
@@ -2934,13 +2935,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">2 Doses</span>
                     </div>
-                    <div id="tcl-imm2-ipv-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-ipv-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Card 3: MCV1 (9 mos) -->
-                <div id="tcl-imm2-mcv1-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-mcv1-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>MCV1 (9 mos)</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M17 3l4 4" />
@@ -2950,13 +2951,13 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">1 Dose</span>
                     </div>
-                    <div id="tcl-imm2-mcv1-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-mcv1-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Card 4: MCV2 (12 mos) -->
-                <div id="tcl-imm2-mcv2-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-mcv2-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>MCV2 (12 mos)</span>
                             <svg class="w-3.5 h-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M17 3l4 4" />
@@ -2966,35 +2967,35 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">1 Dose</span>
                     </div>
-                    <div id="tcl-imm2-mcv2-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-mcv2-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Card 5: CPAB (Child Protected at Birth) -->
-                <div id="tcl-imm2-cpab-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-cpab-card2" class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900 dark:border-slate-700">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
+                        <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
                             <span>CPAB (Child Protected at Birth)</span>
                         </h6>
                         <span class="text-[11px] font-semibold text-slate-400">Maternal TT/Td</span>
                     </div>
-                    <div id="tcl-imm2-cpab-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-cpab-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
 
                 <!-- Card 6: FIC (Fully Immunized Children) -->
-                <div id="tcl-imm2-fic-card2" class="bg-white border border-emerald-200/90 rounded-xl p-4 shadow-xs space-y-2.5">
+                <div id="tcl-imm2-fic-card2" class="bg-white border border-emerald-200/90 rounded-xl p-4 shadow-xs space-y-2.5 dark:bg-slate-900">
                     <div class="flex items-center justify-between pb-2 border-b border-emerald-100">
                         <h6 class="inline-flex items-center gap-1.5 text-sm font-black text-emerald-900">
                             <span>FIC (Fully Immunized Children)</span>
                         </h6>
                         <span class="text-[11px] font-semibold text-emerald-600">Completion Basis</span>
                     </div>
-                    <div id="tcl-imm2-fic-list2" class="divide-y divide-slate-100"></div>
+                    <div id="tcl-imm2-fic-list2" class="divide-y divide-slate-100 dark:divide-slate-700/80"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="tcl-drawer-footer2" class="border-t border-slate-200 pt-3 mt-5 text-[11px] text-slate-400 text-center">
+    <div id="tcl-drawer-footer2" class="border-t border-slate-200 pt-3 mt-5 text-[11px] text-slate-400 text-center dark:border-slate-800">
         City Health Office Marawi &bull; Target Client List (0&ndash;12 Months)
     </div>
 </div>
@@ -3014,7 +3015,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
             <h2 id="cho-nip-pop-mobile-filter-title2" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Filter Infants</h2>
             <div class="flex items-center gap-1.5">
                 <button type="button" id="cho-nip-pop-mobile-filter-reset2" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-cho-blue-800 dark:text-sky-300 hover:bg-cho-blue-50 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">Reset</button>
-                <button type="button" data-mobile-sheet-close aria-label="Close filter sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+                <button type="button" data-mobile-sheet-close aria-label="Close filter sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable dark:text-slate-400 dark:hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -3094,7 +3095,7 @@ require BASE_PATH . '/frontend/layouts/sidebar.php';
     <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-2.5" aria-hidden="true"></div>
     <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <h2 id="cho-nip-pop-mobile-order-title2" class="text-base font-extrabold text-[#0b2a5b] dark:text-sky-300">Order &amp; Date</h2>
-        <button type="button" data-mobile-sheet-close aria-label="Close order sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable">
+        <button type="button" data-mobile-sheet-close aria-label="Close order sheet" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer cho-pressable dark:text-slate-400 dark:hover:text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
     </div>
